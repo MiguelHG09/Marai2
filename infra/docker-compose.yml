@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: marai-db
+    restart: always
+    environment:
+      POSTGRES_USER: marai_admin
+      POSTGRES_PASSWORD: marai_password_segura
+      POSTGRES_DB: marai_db
+    ports:
+      - "5432:5432"
+    volumes:
+      # Recuerda cambiar esto a la ruta de tu SSD externo
+      - ./postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: 
+      context: ../backend
+    container_name: marai-api
+    restart: always
+    ports:
+      - "8000:8000" # Este es el puerto que Cloudflare está buscando
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://marai_admin:marai_password_segura@db:5432/marai_db
