@@ -89,11 +89,11 @@ Crear archivo .env.local y pegar alli las variables de entorno enviadas por un c
 Desarrollado por:
 
 **Grupo # 1**  
-- 20131001422 Abraham de Jesús Durón Ríos
 - 20141003192 Miguel
 - 20181002702 Allison
 - 20162001308 Sofia
 - 20162001308 Cristian
+- 20131001422 Abraham
 
 **Catedrático**
 - Ing. Jose Montero
