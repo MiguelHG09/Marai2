@@ -86,7 +86,7 @@ cd marai
 
 Crear archivo .env.local y pegar alli las variables de entorno enviadas por un canal seguro. 
 
-## 📚 Créditos
+## Créditos
 
 Desarrollado por:
 
