@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="expo.modules.asset-56.0.16-sources">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/marai-app/node_modules/.pnpm/expo-asset@56.0.16_expo@56.0.9_react-native@0.85.3_@babel+core@7.29.7_@types+react@19.2_52c4bc339b5e54cfc2a2231245125a5f/node_modules/expo-asset/local-maven-repo/expo/modules/asset/expo.modules.asset/56.0.16/expo.modules.asset-56.0.16-sources.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
