@@ -15,8 +15,6 @@
 - [Tecnologías Utilizadas](#tecnologías-utilizadas)
 - [Requisitos Previos](#requisitos-previos)
 - [Instalación y Configuración](#instalación-y-configuración)
-- [Uso del Sistema](#uso-del-sistema)
-- [Despliegue Automatizado](#despliegue-automatizado)
 - [Créditos](#créditos)
 
 ---
@@ -87,3 +85,20 @@ git clone https://github.com/MiguelHG09/marai.git
 cd marai
 
 Crear archivo .env.local y pegar alli las variables de entorno enviadas por un canal seguro. 
+
+## 📚 Créditos
+
+Desarrollado por:
+
+**Grupo #**  
+- 20131001422 Abraham de Jesús Durón Ríos
+- 20141003192 Miguel
+- 20181002702 Allison
+- 20162001308 Sofia
+- 20162001308 Cristian
+
+**Catedrático**
+- Ing. Jose Montero
+- IS - Ingenieria de Software  
+- Universidad Autónoma de Honduras  
+- Año: 2026
