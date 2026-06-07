@@ -79,8 +79,6 @@ Antes de comenzar, asegúrate de tener instalado:
 
 ## Instalación y Configuración
 
-### 1. Clonar el repositorio
-```bash
 git clone https://github.com/MiguelHG09/marai.git
 cd marai
 
@@ -90,7 +88,7 @@ Crear archivo .env.local y pegar alli las variables de entorno enviadas por un c
 
 Desarrollado por:
 
-**Grupo #**  
+**Grupo # 1**  
 - 20131001422 Abraham de Jesús Durón Ríos
 - 20141003192 Miguel
 - 20181002702 Allison
