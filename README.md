@@ -69,14 +69,6 @@ marai-project/
 
 ## Requisitos Previos
 
-### 1. Clonar el repositorio
-```bash
-git clone https://github.com/MiguelHG09/marai.git
-cd marai
-
-Crear archivo .env.local y pegar alli las variables de entorno enviadas por un canal seguro.
-
-### 2. Instalaciones
 Antes de comenzar, asegúrate de tener instalado:
 
 - **Node.js** (v18 o superior) y **pnpm** (recomendado) o npm
@@ -84,6 +76,15 @@ Antes de comenzar, asegúrate de tener instalado:
 - **Docker** y **Docker Compose** (para orquestación local)
 - **Expo CLI** (para desarrollo móvil)
 - **Git**
+
+## Instalación y Configuración
+
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/MiguelHG09/marai.git
+cd marai
+
+Crear archivo .env.local y pegar alli las variables de entorno enviadas por un canal seguro. 
 
 ## Créditos
 
