@@ -26,7 +26,7 @@ export default function App() {
         </Text>
       ) : (
         <Text style={styles.text}>
-          Bienvenido a Marai.app No hay sesión activa.
+          Bienvenido a Marai APP IOS y Android.  No hay sesión activa.
         </Text>
       )}
     </View>
