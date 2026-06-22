@@ -1,0 +1,305 @@
+// ============================================================
+// HistorialScreen — Historial de vibrancia con gráficas
+// ============================================================
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Dimensions,
+} from 'react-native';
+import { MaraiCard } from '../../components/common/MaraiCard';
+import { MaraiHeader } from '../../components/common/MaraiHeader';
+import { Colors } from '../../constants/colors';
+import { Theme } from '../../constants/theme';
+
+const { width } = Dimensions.get('window');
+
+type PeriodKey = '7d' | '30d' | '3m';
+
+// Datos mock del historial (serán reemplazados por datos del backend)
+const MOCK_HISTORY: Record<PeriodKey, { days: string[]; values: number[] }> = {
+  '7d': {
+    days: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+    values: [72, 65, 58, 80, 74, 88, 92],
+  },
+  '30d': {
+    days: ['S1', 'S2', 'S3', 'S4'],
+    values: [70, 75, 68, 82],
+  },
+  '3m': {
+    days: ['Ene', 'Feb', 'Mar'],
+    values: [71, 78, 82],
+  },
+};
+
+const MOCK_STATS = {
+  promedio: 74,
+  mejorDia: 'Domingo',
+  peorHora: '8:00 AM',
+};
+
+const MOCK_PATRON =
+  '"Los jueves por la mañana sueles estresarte más. ¿Probamos una rutina previa?"';
+
+// Mini gráfica de barras SVG-free con Views
+const BarChart = ({ data }: { data: { days: string[]; values: number[] } }) => {
+  const max = Math.max(...data.values);
+  const chartWidth = width - Theme.spacing.lg * 2 - Theme.spacing.lg * 2 - 24;
+  const barWidth = (chartWidth / data.days.length) * 0.6;
+
+  return (
+    <View style={chartStyles.container}>
+      {data.days.map((day, i) => {
+        const barHeight = (data.values[i] / max) * 100;
+        return (
+          <View key={day} style={chartStyles.barColumn}>
+            <Text style={chartStyles.value}>{data.values[i]}</Text>
+            <View style={chartStyles.barWrapper}>
+              <View
+                style={[
+                  chartStyles.bar,
+                  { height: barHeight, width: barWidth, backgroundColor: i === data.values.indexOf(max) ? Colors.primary : Colors.primaryLight },
+                ]}
+              />
+            </View>
+            <Text style={chartStyles.label}>{day}</Text>
+          </View>
+        );
+      })}
+    </View>
+  );
+};
+
+const chartStyles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-around',
+    height: 130,
+    marginVertical: Theme.spacing.md,
+  },
+  barColumn: {
+    alignItems: 'center',
+    flex: 1,
+  },
+  barWrapper: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+  bar: {
+    borderRadius: Theme.radius.sm,
+    minHeight: 4,
+  },
+  value: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.xs,
+    color: Colors.primary,
+    marginBottom: 2,
+  },
+  label: {
+    fontFamily: Theme.fonts.regular,
+    fontSize: 9,
+    color: Colors.textMuted,
+    marginTop: 4,
+  },
+});
+
+export default function HistorialScreen() {
+  const [period, setPeriod] = useState<PeriodKey>('7d');
+  const data = MOCK_HISTORY[period];
+
+  return (
+    <View style={styles.container}>
+      <MaraiHeader title="" />
+
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <Text style={styles.pageTitle}>Mi historial de Vibrancia</Text>
+
+        {/* Selector de período */}
+        <View style={styles.periodRow}>
+          {(['7d', '30d', '3m'] as PeriodKey[]).map((p) => (
+            <TouchableOpacity
+              key={p}
+              style={[styles.periodButton, period === p && styles.periodButtonActive]}
+              onPress={() => setPeriod(p)}
+            >
+              <Text style={[styles.periodText, period === p && styles.periodTextActive]}>
+                {p === '7d' ? '7 días' : p === '30d' ? '30 días' : '3 meses'}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* Gráfica */}
+        <MaraiCard style={styles.chartCard}>
+          <BarChart data={data} />
+        </MaraiCard>
+
+        {/* Estadísticas */}
+        <View style={styles.statsRow}>
+          <MaraiCard style={styles.statCard}>
+            <Text style={styles.statLabel}>Promedio</Text>
+            <Text style={styles.statValue}>{MOCK_STATS.promedio}</Text>
+          </MaraiCard>
+          <MaraiCard style={styles.statCard}>
+            <Text style={styles.statLabel}>Mejor día</Text>
+            <Text style={styles.statValue}>{MOCK_STATS.mejorDia}</Text>
+          </MaraiCard>
+          <MaraiCard style={styles.statCard}>
+            <Text style={styles.statLabel}>Peor hora</Text>
+            <Text style={styles.statValue}>{MOCK_STATS.peorHora}</Text>
+          </MaraiCard>
+        </View>
+
+        {/* Patrón detectado */}
+        <MaraiCard style={styles.patternCard} variant="plus">
+          <Text style={styles.patternTitle}>Patrón detectado</Text>
+          <Text style={styles.patternText}>{MOCK_PATRON}</Text>
+        </MaraiCard>
+
+        {/* Desglose de factores */}
+        <Text style={styles.sectionTitle}>Desglose de factores</Text>
+        <MaraiCard style={styles.desglosCard}>
+          {[
+            { label: 'Sueño', value: '+12', color: Colors.success },
+            { label: 'Tráfico', value: '-19', color: Colors.danger },
+            { label: 'Ejercicio', value: '+14', color: Colors.success },
+            { label: 'Reuniones', value: '-8', color: Colors.danger },
+            { label: 'Calendario', value: '+6', color: Colors.success },
+          ].map((factor) => (
+            <View key={factor.label} style={styles.factorRow}>
+              <Text style={styles.factorLabel}>{factor.label}</Text>
+              <View style={[styles.factorBar, { backgroundColor: factor.value.startsWith('+') ? Colors.successLight : Colors.dangerLight }]}>
+                <View style={[styles.factorFill, { width: `${Math.abs(parseInt(factor.value))}%`, backgroundColor: factor.color }]} />
+              </View>
+              <Text style={[styles.factorValue, { color: factor.color }]}>{factor.value}</Text>
+            </View>
+          ))}
+        </MaraiCard>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: Colors.background },
+  scrollContent: {
+    paddingHorizontal: Theme.spacing.md,
+    paddingTop: Theme.spacing.md,
+    paddingBottom: Theme.spacing.xxxl,
+  },
+  pageTitle: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.xl,
+    color: Colors.textPrimary,
+    textAlign: 'center',
+    marginBottom: Theme.spacing.lg,
+  },
+  periodRow: {
+    flexDirection: 'row',
+    gap: Theme.spacing.sm,
+    marginBottom: Theme.spacing.md,
+  },
+  periodButton: {
+    flex: 1,
+    paddingVertical: Theme.spacing.sm,
+    borderRadius: Theme.radius.full,
+    borderWidth: 1.5,
+    borderColor: Colors.border,
+    alignItems: 'center',
+    backgroundColor: Colors.surface,
+  },
+  periodButtonActive: {
+    backgroundColor: Colors.primaryPastel,
+    borderColor: Colors.primary,
+  },
+  periodText: {
+    fontFamily: Theme.fonts.semiBold,
+    fontSize: Theme.fontSize.sm,
+    color: Colors.textMuted,
+  },
+  periodTextActive: { color: Colors.primaryDark },
+  chartCard: { marginBottom: Theme.spacing.md, padding: Theme.spacing.md },
+  statsRow: {
+    flexDirection: 'row',
+    gap: Theme.spacing.sm,
+    marginBottom: Theme.spacing.md,
+  },
+  statCard: {
+    flex: 1,
+    padding: Theme.spacing.md,
+    alignItems: 'center',
+  },
+  statLabel: {
+    fontFamily: Theme.fonts.semiBold,
+    fontSize: Theme.fontSize.xs,
+    color: Colors.textMuted,
+    marginBottom: Theme.spacing.xs,
+    textAlign: 'center',
+  },
+  statValue: {
+    fontFamily: Theme.fonts.extraBold,
+    fontSize: Theme.fontSize.lg,
+    color: Colors.plus,
+    textAlign: 'center',
+  },
+  patternCard: {
+    padding: Theme.spacing.lg,
+    marginBottom: Theme.spacing.lg,
+  },
+  patternTitle: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.base,
+    color: Colors.plus,
+    marginBottom: Theme.spacing.sm,
+  },
+  patternText: {
+    fontFamily: Theme.fonts.regular,
+    fontSize: Theme.fontSize.sm,
+    color: Colors.textPrimary,
+    fontStyle: 'italic',
+  },
+  sectionTitle: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.lg,
+    color: Colors.textPrimary,
+    marginBottom: Theme.spacing.md,
+    textAlign: 'center',
+  },
+  desglosCard: { padding: Theme.spacing.md, marginBottom: Theme.spacing.md },
+  factorRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: Theme.spacing.sm,
+    gap: Theme.spacing.sm,
+  },
+  factorLabel: {
+    fontFamily: Theme.fonts.semiBold,
+    fontSize: Theme.fontSize.sm,
+    color: Colors.textSecondary,
+    width: 70,
+  },
+  factorBar: {
+    flex: 1,
+    height: 10,
+    borderRadius: Theme.radius.full,
+    overflow: 'hidden',
+  },
+  factorFill: {
+    height: '100%',
+    borderRadius: Theme.radius.full,
+  },
+  factorValue: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.sm,
+    width: 30,
+    textAlign: 'right',
+  },
+});

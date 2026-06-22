@@ -1,0 +1,169 @@
+// ============================================================
+// MaraiButton — Botón reutilizable de MARAI
+// ============================================================
+import React from 'react';
+import {
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+  ActivityIndicator,
+  ViewStyle,
+  TextStyle,
+  View,
+} from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Colors } from '../../constants/colors';
+import { Theme } from '../../constants/theme';
+
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost' | 'plus';
+
+interface MaraiButtonProps {
+  title: string;
+  onPress: () => void;
+  variant?: ButtonVariant;
+  loading?: boolean;
+  disabled?: boolean;
+  style?: ViewStyle;
+  textStyle?: TextStyle;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  fullWidth?: boolean;
+}
+
+export const MaraiButton: React.FC<MaraiButtonProps> = ({
+  title,
+  onPress,
+  variant = 'primary',
+  loading = false,
+  disabled = false,
+  style,
+  textStyle,
+  leftIcon,
+  rightIcon,
+  fullWidth = true,
+}) => {
+  const isDisabled = disabled || loading;
+
+  const getContainerStyle = (): ViewStyle => {
+    const base: ViewStyle = {
+      height: Theme.buttonHeight,
+      borderRadius: Theme.radius.full,
+      justifyContent: 'center',
+      alignItems: 'center',
+      flexDirection: 'row',
+      paddingHorizontal: Theme.spacing.xl,
+      opacity: isDisabled ? 0.6 : 1,
+      ...(fullWidth && { alignSelf: 'stretch' }),
+    };
+
+    switch (variant) {
+      case 'secondary':
+        return { ...base, backgroundColor: Colors.primaryLight };
+      case 'outline':
+        return {
+          ...base,
+          backgroundColor: 'transparent',
+          borderWidth: 1.5,
+          borderColor: Colors.primary,
+        };
+      case 'danger':
+        return { ...base, backgroundColor: Colors.danger };
+      case 'ghost':
+        return { ...base, backgroundColor: 'transparent' };
+      case 'plus':
+        return { ...base, backgroundColor: Colors.plus };
+      default:
+        return base; // primary usa gradient, se maneja abajo
+    }
+  };
+
+  const getTextStyle = (): TextStyle => {
+    const base: TextStyle = {
+      fontFamily: Theme.fonts.bold,
+      fontSize: Theme.fontSize.base,
+      letterSpacing: 0.3,
+    };
+
+    switch (variant) {
+      case 'outline':
+        return { ...base, color: Colors.primary };
+      case 'ghost':
+        return { ...base, color: Colors.primary };
+      case 'secondary':
+        return { ...base, color: Colors.primaryDark };
+      default:
+        return { ...base, color: Colors.white };
+    }
+  };
+
+  const content = (
+    <View style={styles.innerContent}>
+      {loading ? (
+        <ActivityIndicator color={variant === 'outline' || variant === 'ghost' ? Colors.primary : Colors.white} size="small" />
+      ) : (
+        <>
+          {leftIcon && <View style={styles.iconLeft}>{leftIcon}</View>}
+          <Text style={[getTextStyle(), textStyle]}>{title}</Text>
+          {rightIcon && <View style={styles.iconRight}>{rightIcon}</View>}
+        </>
+      )}
+    </View>
+  );
+
+  if (variant === 'primary' || variant === 'secondary') {
+    const gradientColors = variant === 'primary'
+      ? Colors.gradientPrimary
+      : ['#E7F3EB', '#BFECE0'] as const; // Light teal gradient for secondary button
+
+    return (
+      <TouchableOpacity
+        onPress={onPress}
+        disabled={isDisabled}
+        activeOpacity={0.85}
+        style={[{ borderRadius: Theme.radius.full, overflow: 'hidden', ...(fullWidth && { alignSelf: 'stretch' }), opacity: isDisabled ? 0.6 : 1 }, style]}
+      >
+        <LinearGradient
+          colors={gradientColors}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={[styles.gradientButton]}
+        >
+          {content}
+        </LinearGradient>
+      </TouchableOpacity>
+    );
+  }
+
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      disabled={isDisabled}
+      activeOpacity={0.8}
+      style={[getContainerStyle(), style]}
+    >
+      {content}
+    </TouchableOpacity>
+  );
+};
+
+const styles = StyleSheet.create({
+  gradientButton: {
+    height: Theme.buttonHeight,
+    borderRadius: Theme.radius.full,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: Theme.spacing.xl,
+  },
+  innerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Theme.spacing.sm,
+  },
+  iconLeft: {
+    marginRight: Theme.spacing.xs,
+  },
+  iconRight: {
+    marginLeft: Theme.spacing.xs,
+  },
+});
