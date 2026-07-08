@@ -21,6 +21,11 @@ const BENEFITS = [
   'Personalización avanzada mascota',
 ];
 
+/**
+ * Pantalla promocional y de suscripcion para "Marai Plus" (MaraiPlusScreen).
+ * Lista los beneficios exclusivos de la suscripcion premium, detalla el precio mensual
+ * y proporciona los botones para iniciar la suscripcion a través de la App Store o continuar gratis.
+ */
 export default function MaraiPlusScreen({ navigation }: Props) {
   // TODO: Conectar con backend / App Store - POST /subscriptions
   const handleSubscribe = () => {

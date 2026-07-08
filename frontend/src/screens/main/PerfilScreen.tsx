@@ -37,6 +37,12 @@ interface PerfilScreenProps {
   navigation: any;
 }
 
+/**
+ * Pantalla de perfil principal del usuario en MARAI.
+ * Muestra la seccion de avatar del usuario, su nombre, el tipo de plan contratado,
+ * un panel de conexiones rapidas de salud y una lista de opciones para navegar a las sub-pantallas
+ * del area de configuracion.
+ */
 export default function PerfilScreen({ navigation }: PerfilScreenProps) {
   const { user, logout } = useAuth();
 

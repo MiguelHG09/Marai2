@@ -22,6 +22,11 @@ type Props = {
   navigation: NativeStackNavigationProp<AuthStackParamList, 'Welcome'>;
 };
 
+/**
+ * Pantalla de bienvenida principal (WelcomeScreen) de la aplicacion MARAI.
+ * Muestra el eslogan de la marca y proporciona las opciones de acceso rapido
+ * para nuevos usuarios (registro/onboarding) o usuarios existentes (login).
+ */
 export default function WelcomeScreen({ navigation }: Props) {
   return (
     <View style={styles.container}>

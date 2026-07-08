@@ -21,10 +21,17 @@ import { useAuth } from '../../context/AuthContext';
 
 const { width } = Dimensions.get('window');
 
+/**
+ * Propiedades para el componente VibeCheckModal.
+ */
 interface VibeCheckModalProps {
+  /** Indica si el modal es visible */
   visible: boolean;
+  /** Funcion que se ejecuta para cerrar el modal */
   onClose: () => void;
-  initialMoodIndex?: number | null; // 0: Genial, 4: Estresado
+  /** Indice de animo inicial opcional (0: Genial, 4: Estresado) */
+  initialMoodIndex?: number | null;
+  /** Funcion de callback que se ejecuta al terminar el Vibe Check, devolviendo la vibrancia y el estado de la mascota */
   onComplete: (vibranciaChange: number, finalVibrancia: number, estadoMascota: string) => void;
 }
 
@@ -45,6 +52,12 @@ const FACTORS = [
   { id: 'estudio', label: 'Estudio/Tareas', type: 'estresor', value: -10 },
 ];
 
+/**
+ * Modal interactivo que guia al usuario a traves de un "Vibe Check" de tres pasos:
+ * 1. Seleccion del estado de animo del dia.
+ * 2. Seleccion de factores que influyen en su bienestar.
+ * 3. Visualizacion del resultado de la mascota (optimo, alerta, estres, critico) y guardado.
+ */
 export const VibeCheckModal: React.FC<VibeCheckModalProps> = ({
   visible,
   onClose,

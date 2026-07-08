@@ -22,17 +22,27 @@ import MaraiPlusScreen from '../screens/profile/MaraiPlusScreen';
 import { BottomTabBar } from '../components/navigation/BottomTabBar';
 import { Colors } from '../constants/colors';
 
+/**
+ * Lista de parametros y pantallas en la navegacion principal despues del Login.
+ */
 export type MainStackParamList = {
-  // Tabs
+  /** Pantalla de inicio que hospeda la vista principal con pestañas */
   Home: undefined;
+  /** Pantalla de historial de registros */
   Historial: undefined;
+  /** Pantalla de mapa de afiliados y profesionales */
   Afiliados: undefined;
+  /** Pantalla de perfil del usuario */
   Perfil: undefined;
-  // Profile sub-screens
+  /** Sub-pantalla para editar los datos de perfil */
   EditarPerfil: undefined;
+  /** Sub-pantalla para ver y editar conexiones de salud */
   MisConexiones: undefined;
+  /** Sub-pantalla para configurar notificaciones */
   ConfigNotificaciones: undefined;
+  /** Sub-pantalla de seguridad y cambio de contrasenia */
   Seguridad: undefined;
+  /** Sub-pantalla de suscripcion Marai Plus */
   MaraiPlus: undefined;
 };
 
@@ -58,7 +68,11 @@ function TabContainer({ activeTab, setActiveTab }: { activeTab: string; setActiv
   );
 }
 
-// Wrapper que maneja la pantalla tab activa y la pasa al Stack
+/**
+ * Navegador de la aplicacion principal (usuario autenticado).
+ * Define el stack que permite navegar entre las pantallas principales del bottom tab
+ * y las pantallas secundarias de configuracion del perfil.
+ */
 export default function MainTabNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>

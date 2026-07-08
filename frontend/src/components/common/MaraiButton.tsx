@@ -19,19 +19,37 @@ import { useAuth } from '../../context/AuthContext';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost' | 'plus';
 
+/**
+ * Propiedades para el componente MaraiButton.
+ */
 interface MaraiButtonProps {
+  /** Texto que se mostrara dentro del boton */
   title: string;
+  /** Funcion que se ejecuta al presionar el boton */
   onPress: () => void;
+  /** Estilo visual del boton: primary (por defecto), secondary, outline, danger, ghost o plus */
   variant?: ButtonVariant;
+  /** Indica si el boton esta en estado de carga (muestra un spinner) */
   loading?: boolean;
+  /** Deshabilita el boton e impide las interacciones */
   disabled?: boolean;
+  /** Estilos adicionales para el contenedor del boton */
   style?: ViewStyle;
+  /** Estilos adicionales para el texto del boton */
   textStyle?: TextStyle;
+  /** Icono opcional que se renderiza a la izquierda del texto */
   leftIcon?: React.ReactNode;
+  /** Icono opcional que se renderiza a la derecha del texto */
   rightIcon?: React.ReactNode;
+  /** Si es true, el boton ocupara todo el ancho disponible. Por defecto es true. */
   fullWidth?: boolean;
 }
 
+/**
+ * Componente de boton reutilizable y personalizado de la aplicacion MARAI.
+ * Adapta sus colores de forma dinamica segun el estado de salud de la mascota del usuario
+ * (optimo, alerta, estres, critico) cuando se usa la variante primary.
+ */
 export const MaraiButton: React.FC<MaraiButtonProps> = ({
   title,
   onPress,

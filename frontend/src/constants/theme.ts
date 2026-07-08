@@ -12,8 +12,17 @@ export const isLargeScreen = SCREEN_WIDTH >= 414;
 
 // Escala responsive basada en diseño base de 390px
 const scale = SCREEN_WIDTH / 390;
+/**
+ * Funcion de escalado responsive que multiplica una dimension base por la escala
+ * calculada segun el ancho de pantalla del dispositivo actual.
+ */
 export const rs = (size: number) => Math.round(size * scale);
 
+/**
+ * Objeto de configuracion del tema global de la aplicacion.
+ * Agrupa las directrices de espaciado, radios de bordes, tipografia (con fuentes Nunito),
+ * sombras predefinidas y dimensiones comunes de componentes interactivos.
+ */
 export const Theme = {
   // Espaciado
   spacing: {

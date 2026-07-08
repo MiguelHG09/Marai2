@@ -12,12 +12,21 @@ import OnboardingPersonalScreen from '../screens/auth/onboarding/OnboardingPerso
 import OnboardingHealthScreen from '../screens/auth/onboarding/OnboardingHealthScreen';
 import OnboardingConnectionsScreen from '../screens/auth/onboarding/OnboardingConnectionsScreen';
 
+/**
+ * Lista de parametros y pantallas permitidas en el stack de autenticacion.
+ */
 export type AuthStackParamList = {
+  /** Pantalla de carga inicial */
   Splash: undefined;
+  /** Pantalla de bienvenida (bienvenida, login o registro) */
   Welcome: undefined;
+  /** Pantalla para iniciar sesion */
   Login: undefined;
+  /** Pantalla para recuperar la contrasenia olvidada */
   ForgotPassword: undefined;
+  /** Pantalla 1 del Onboarding: Datos personales */
   OnboardingPersonal: undefined;
+  /** Pantalla 2 del Onboarding: Datos de salud y habitos */
   OnboardingHealth: {
     nombre: string;
     apellido: string;
@@ -25,6 +34,7 @@ export type AuthStackParamList = {
     fechaNacimiento: string;
     password?: string;
   };
+  /** Pantalla 3 del Onboarding: Datos de conexiones de salud externas */
   OnboardingConnections: {
     nombre: string;
     apellido: string;
@@ -38,6 +48,11 @@ export type AuthStackParamList = {
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
+/**
+ * Navegador del flujo de autenticacion y onboarding.
+ * Gestiona el acceso de usuarios no registrados o no logueados a traves de una transicion
+ * suave de pantallas para que puedan completar su registro o iniciar sesion.
+ */
 export default function AuthNavigator() {
   return (
     <Stack.Navigator

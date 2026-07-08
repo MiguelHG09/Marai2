@@ -108,6 +108,12 @@ const chartStyles = StyleSheet.create({
   },
 });
 
+/**
+ * Pantalla de historial de bienestar y vibrancia (HistorialScreen) de MARAI.
+ * Muestra una grafica de barras del comportamiento de vibrancia en un lapso (7 dias, 30 dias, 3 meses),
+ * un resumen estadistico de habitos (promedio, mejor dia, peor hora), patrones detectados por la aplicacion
+ * y el desglose detallado de los factores que mas impactan la vibrancia del usuario.
+ */
 export default function HistorialScreen() {
   const [period, setPeriod] = useState<PeriodKey>('7d');
   const data = MOCK_HISTORY[period];

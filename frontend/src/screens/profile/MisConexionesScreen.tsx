@@ -35,6 +35,11 @@ const STATUS_CONFIG = {
   disconnected: { label: 'No vinculada', icon: 'close-circle-outline' as const, color: Colors.textMuted, bg: Colors.surfaceElevated },
 };
 
+/**
+ * Pantalla que administra las conexiones del usuario con APIs externas de salud y productividad (MisConexionesScreen).
+ * Muestra el estado actual de cada conexion (activa, expirada, no vinculada) y provee opciones
+ * para reconectar o vincular nuevas fuentes de datos.
+ */
 export default function MisConexionesScreen({ navigation }: Props) {
   const [connections, setConnections] = useState(MOCK_CONNECTIONS);
 

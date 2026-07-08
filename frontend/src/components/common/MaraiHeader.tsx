@@ -8,16 +8,31 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 
+/**
+ * Propiedades para el componente MaraiHeader.
+ */
 interface MaraiHeaderProps {
+  /** Titulo principal que se mostrara en el header */
   title?: string;
+  /** Determina si se debe mostrar el boton de regresar */
   showBack?: boolean;
+  /** Funcion que se ejecuta al presionar el boton de regresar */
   onBack?: () => void;
+  /** Elemento opcional para renderizar en el lado derecho del header */
   rightElement?: React.ReactNode;
+  /** Si es true, el header tendra un fondo transparente */
   transparent?: boolean;
+  /** Array de colores para personalizar el gradiente del header */
   gradientColors?: readonly [string, string, ...string[]];
+  /** Color de fondo opcional para la barra de estado */
   statusBarBgColor?: string;
 }
 
+/**
+ * Componente de cabecera (Header) personalizado para MARAI.
+ * Renderiza un gradiente de color y soporta titulo, boton de regreso e iconos a la derecha,
+ * ajustandose automaticamente a los insets seguros del dispositivo.
+ */
 export const MaraiHeader: React.FC<MaraiHeaderProps> = ({
   title,
   showBack = false,
@@ -68,7 +83,11 @@ export const MaraiHeader: React.FC<MaraiHeaderProps> = ({
   );
 };
 
-// Header solo con gradiente sin contenido (para pantallas de auth)
+/**
+ * Franja del header con gradiente (Header Strip).
+ * Se utiliza principalmente en pantallas de autenticacion para rellenar el area de la barra de estado
+ * con un degradado visualmente atractivo, sin incluir componentes de navegacion adicionales.
+ */
 export const MaraiHeaderStrip: React.FC = () => {
   const insets = useSafeAreaInsets();
   return (

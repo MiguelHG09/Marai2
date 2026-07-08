@@ -3,23 +3,43 @@
 // ============================================================
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
+/**
+ * Representa los datos de un usuario autenticado en MARAI.
+ */
 interface User {
+  /** Identificador unico del usuario */
   id: string;
+  /** Nombre del usuario */
   nombre: string;
+  /** Apellido del usuario */
   apellido: string;
+  /** Direccion de correo electronico */
   email: string;
+  /** Tipo de plan de suscripcion */
   plan: 'gratuito' | 'plus';
+  /** Nivel de vibrancia (bienestar general) del 0 al 100 */
   vibrancia: number;
+  /** Estado de salud/animo actual de la mascota del usuario */
   estado: 'optimo' | 'alerta' | 'estres' | 'critico';
 }
 
+/**
+ * Propiedades y metodos provistos por el contexto de autenticacion.
+ */
 interface AuthContextType {
+  /** Datos del usuario logueado actualmente (null si no esta autenticado) */
   user: User | null;
+  /** Indica si hay un usuario autenticado activo */
   isAuthenticated: boolean;
+  /** Indica si se esta cargando alguna operacion de auth */
   isLoading: boolean;
+  /** Metodo para iniciar sesion con correo y contrasenia */
   login: (email: string, password: string) => Promise<void>;
+  /** Metodo para cerrar la sesion actual */
   logout: () => void;
+  /** Metodo para registrar un nuevo usuario */
   register: (data: RegisterData) => Promise<void>;
+  /** Metodo para actualizar la vibrancia y el estado de la mascota de forma reactiva */
   updateVibrancia: (vibrancia: number, estado: 'optimo' | 'alerta' | 'estres' | 'critico') => void;
 }
 
@@ -44,6 +64,10 @@ const MOCK_USER: User = {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/**
+ * Proveedor de contexto de autenticacion (AuthProvider).
+ * Envuelve la aplicacion raiz para proveer acceso global al estado del usuario y metodos de login/registro.
+ */
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(MOCK_USER); // Empezar con el mock activo para testear directamente
   const [isLoading, setIsLoading] = useState(false);
@@ -108,6 +132,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   );
 };
 
+/**
+ * Hook personalizado para consumir el contexto de autenticacion de MARAI de manera simplificada.
+ * @returns El contexto de autenticacion con el usuario, estado de carga y metodos.
+ */
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {

@@ -72,6 +72,11 @@ const ROUTINES = [
   'Viajo frecuentemente',
 ];
 
+/**
+ * Pantalla del paso 2 de onboarding en MARAI.
+ * Recopila informacion sobre las medicaciones actuales del usuario y su rutina diaria
+ * para adaptar el comportamiento de la mascota virtual.
+ */
 export default function OnboardingHealthScreen({ navigation, route }: Props) {
   const prevData = route.params;
 

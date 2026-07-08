@@ -12,6 +12,11 @@ import { Theme } from '../../constants/theme';
 
 interface Props { navigation: any; }
 
+/**
+ * Pantalla de configuracion de notificaciones del perfil del usuario.
+ * Permite activar o desactivar notificaciones proactivas, limitar el numero maximo de alertas diarias,
+ * y configurar el horario de "no molestar". Ademas muestra una vista previa interactiva.
+ */
 export default function ConfigNotificacionesScreen({ navigation }: Props) {
   const [notificationsOn, setNotificationsOn] = useState(true);
   const [maxAlertas, setMaxAlertas] = useState(3);

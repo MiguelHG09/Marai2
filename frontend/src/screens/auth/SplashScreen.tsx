@@ -15,6 +15,11 @@ type Props = {
   navigation: NativeStackNavigationProp<AuthStackParamList, 'Splash'>;
 };
 
+/**
+ * Pantalla de bienvenida (Splash Screen) con animacion o ilustracion de carga.
+ * Muestra al usuario un mensaje de exito despues del registro o carga inicial y le redirige
+ * a la pantalla de bienvenida principal (WelcomeScreen) despues de un breve lapso de tiempo.
+ */
 export default function SplashScreen({ navigation }: Props) {
   useEffect(() => {
     const timer = setTimeout(() => {

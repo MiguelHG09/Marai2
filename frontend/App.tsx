@@ -21,6 +21,12 @@ import { Colors } from './src/constants/colors';
 // Mantener splash nativo hasta que las fuentes carguen
 SplashScreen.preventAutoHideAsync();
 
+/**
+ * Componente Raiz de la aplicacion MARAI.
+ * Maneja la carga de las fuentes Nunito, la visibilidad de la pantalla de bienvenida (Splash Screen)
+ * y provee el area segura (SafeAreaProvider) y el contexto de autenticacion (AuthProvider)
+ * a todo el arbol de componentes.
+ */
 export default function App() {
   const [fontsLoaded] = useFonts({
     Nunito_400Regular,

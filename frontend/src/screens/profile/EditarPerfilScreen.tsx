@@ -16,6 +16,11 @@ interface Props { navigation: any; }
 const MENTAL_HEALTH_OPTIONS = ['Ansiedad', 'Depresión', 'TDAH', 'Estrés crónico', 'Trastorno del sueño', 'Ninguno'];
 const PHYSICAL_CONDITIONS = ['Ninguna', 'Diabetes', 'Hipertensión', 'Asma', 'Hipotiroidismo', 'Otra'];
 
+/**
+ * Pantalla para editar el perfil de sensibilidad y salud del usuario en MARAI.
+ * Muestra el coeficiente de sensibilidad actual S (porcentaje de afeccion de estres)
+ * y permite actualizar datos sobre salud mental, condicion fisica y medicacion activa.
+ */
 export default function EditarPerfilScreen({ navigation }: Props) {
   const [selectedMental, setSelectedMental] = useState('Ansiedad');
   const [selectedPhysical, setSelectedPhysical] = useState('Ninguna');

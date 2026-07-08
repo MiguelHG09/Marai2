@@ -57,6 +57,10 @@ const stepStyles = StyleSheet.create({
   },
 });
 
+/**
+ * Pantalla del paso 1 de onboarding para nuevos usuarios en MARAI.
+ * Solicita los datos personales basicos: nombre, apellido, fecha de nacimiento y correo electronico.
+ */
 export default function OnboardingPersonalScreen({ navigation }: Props) {
   const [nombre, setNombre] = useState('');
   const [apellido, setApellido] = useState('');

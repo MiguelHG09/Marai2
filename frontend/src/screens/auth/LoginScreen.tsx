@@ -29,6 +29,11 @@ type Props = {
 
 const { width } = Dimensions.get('window');
 
+/**
+ * Pantalla de inicio de sesion (Login) de MARAI.
+ * Proporciona un formulario con correo electronico y contrasenia con validaciones locales,
+ * opciones de inicio de sesion externo (OAuth Google y Apple) y acceso por biometria.
+ */
 export default function LoginScreen({ navigation }: Props) {
   const { login, isLoading } = useAuth();
   const [email, setEmail] = useState('');

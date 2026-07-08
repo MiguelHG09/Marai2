@@ -22,6 +22,11 @@ const MOCK_ACTIVITY = [
   { text: 'Intento fallido', time: 'ayer 9:01 AM', isWarning: true },
 ];
 
+/**
+ * Pantalla que permite gestionar la seguridad de la cuenta del usuario (SeguridadScreen) en MARAI.
+ * Proporciona el control de sesiones activas (con opcion de cerrar otras sesiones),
+ * activacion de la autenticacion de dos factores (2FA) y visualizacion del historial de actividad reciente.
+ */
 export default function SeguridadScreen({ navigation }: Props) {
   const [twoFaEnabled, setTwoFaEnabled] = useState(false);
 

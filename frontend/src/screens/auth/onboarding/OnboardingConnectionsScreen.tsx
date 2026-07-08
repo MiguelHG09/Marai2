@@ -67,6 +67,11 @@ const API_SOURCES = [
   { key: 'screentime', label: 'Screen Time' },
 ];
 
+/**
+ * Pantalla del paso 3 de onboarding en MARAI.
+ * Permite al usuario conectar fuentes externas de datos de salud y habitos (HealthKit, Google Calendar, Waze, etc.)
+ * y finaliza el proceso de registro solicitando la aceptacion de terminos y condiciones.
+ */
 export default function OnboardingConnectionsScreen({ navigation, route }: Props) {
   const { register, isLoading } = useAuth();
   const [connectedApis, setConnectedApis] = useState<string[]>([]);

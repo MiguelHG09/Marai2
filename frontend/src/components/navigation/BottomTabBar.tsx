@@ -29,11 +29,21 @@ const TABS: TabItem[] = [
   { key: 'Perfil', label: 'Perfil', icon: 'person-outline', iconActive: 'person' },
 ];
 
+/**
+ * Propiedades para el componente BottomTabBar.
+ */
 interface BottomTabBarProps {
+  /** Nombre de la pestaña activa en la navegacion inferior */
   activeTab: string;
+  /** Funcion que se ejecuta al presionar una pestaña, recibe la clave de la pestaña */
   onTabPress: (key: string) => void;
 }
 
+/**
+ * Barra de navegacion inferior personalizada para MARAI.
+ * Renderiza los accesos directos a las pantallas principales (Inicio, Historial, Afiliados, Perfil)
+ * y ajusta de forma dinamica sus colores de fondo y acentos activos segun el estado de salud de la mascota.
+ */
 export const BottomTabBar: React.FC<BottomTabBarProps> = ({ activeTab, onTabPress }) => {
   const insets = useSafeAreaInsets();
   const { user } = useAuth();

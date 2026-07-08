@@ -43,6 +43,12 @@ const MOOD_OPTIONS = [
   { label: 'Genial',    image: require('../../../assets/images/estadito1.png'), color: '#D4F0E5' },
 ];
 
+/**
+ * Pantalla de inicio (Home) de la aplicacion MARAI.
+ * Muestra el estado de vibrancia actual de la mascota del usuario (optimo, alerta, estres, critico),
+ * una barra de progreso de vibrancia, una seccion para realizar el "Vibe Check" diario
+ * y recomendaciones personalizadas del dia.
+ */
 export default function HomeScreen() {
   const { user, updateVibrancia } = useAuth();
   const [selectedMood, setSelectedMood] = useState<string | null>(null);

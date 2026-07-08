@@ -64,6 +64,11 @@ const MOCK_SERVICES = [
   },
 ];
 
+/**
+ * Pantalla de servicios y profesionales afiliados (AfiliadosScreen) en MARAI.
+ * Permite buscar servicios cercanos, filtrar por categorias (Yoga, Psicologo, Nutricion, Gimnasio)
+ * y ver ofertas exclusivas para los socios/partners del programa de bienestar.
+ */
 export default function AfiliadosScreen() {
   const [searchText, setSearchText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);

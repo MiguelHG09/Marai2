@@ -3,6 +3,11 @@
 // Basado en el branding oficial de Marai
 // ============================================================
 
+/**
+ * Paleta de colores oficial de MARAI.
+ * Define la guia de estilos visuales para backgrounds, textos, la suscripcion Marai Plus,
+ * los afiliados y los estados del semaforo de vibrancia de la mascota.
+ */
 export const Colors = {
   // Verdes principales (identidad Marai - Opción A: Bosque Sereno)
   primary: '#5DCAA5',        // Teal principal (mascota boost)

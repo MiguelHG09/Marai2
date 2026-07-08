@@ -15,17 +15,33 @@ import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 
+/**
+ * Propiedades para el componente MaraiInput.
+ * Hereda de TextInputProps de React Native.
+ */
 interface MaraiInputProps extends TextInputProps {
+  /** Etiqueta descriptiva que se muestra sobre el campo de texto */
   label: string;
+  /** Mensaje de error opcional. Si se proporciona, el borde se pintara de color de error y se mostrara este texto abajo. */
   error?: string;
+  /** Icono opcional a renderizar en la parte derecha del input */
   rightIcon?: React.ReactNode;
+  /** Icono opcional a renderizar en la parte izquierda del input */
   leftIcon?: React.ReactNode;
+  /** Define si el campo corresponde a una contrasenia (agrega la funcionalidad de ocultar/mostrar texto) */
   isPassword?: boolean;
+  /** Estilos adicionales para el contenedor principal */
   containerStyle?: ViewStyle;
+  /** Estilos adicionales para el envoltorio del TextInput */
   inputStyle?: ViewStyle;
+  /** Color personalizado del borde cuando el input esta enfocado */
   focusedBorderColor?: string;
 }
 
+/**
+ * Componente de entrada de texto reutilizable y personalizado de la aplicacion MARAI.
+ * Maneja el estado de enfoque (focus), errores y visibilidad de contrasenias de forma integrada.
+ */
 export const MaraiInput: React.FC<MaraiInputProps> = ({
   label,
   error,

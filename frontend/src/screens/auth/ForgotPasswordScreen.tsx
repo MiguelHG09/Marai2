@@ -22,6 +22,11 @@ type Props = {
   navigation: NativeStackNavigationProp<AuthStackParamList, 'ForgotPassword'>;
 };
 
+/**
+ * Pantalla para la recuperacion de contrasenia de usuarios en MARAI.
+ * Permite al usuario solicitar un enlace de recuperacion mediante su correo electronico
+ * y posteriormente establecer una nueva contrasenia que cumpla con los requisitos minimos.
+ */
 export default function ForgotPasswordScreen({ navigation }: Props) {
   const [email, setEmail] = useState('');
   const [emailSent, setEmailSent] = useState(false);
