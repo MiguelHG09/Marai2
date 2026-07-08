@@ -15,6 +15,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 
+import { useAuth } from '../../context/AuthContext';
+
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost' | 'plus';
 
 interface MaraiButtonProps {
@@ -43,6 +45,31 @@ export const MaraiButton: React.FC<MaraiButtonProps> = ({
   fullWidth = true,
 }) => {
   const isDisabled = disabled || loading;
+  const { user } = useAuth();
+  const estado = user?.estado || 'optimo';
+
+  // Configuración de colores del botón según el estado de la mascota
+  const buttonColorConfig = {
+    optimo: {
+      gradient: ['#5DCAA5', '#1D9E75'] as const,
+      textColor: Colors.white,
+    },
+    alerta: {
+      gradient: ['#EF9F27', '#D97706'] as const,
+      textColor: Colors.white,
+    },
+    estres: {
+      gradient: ['#F0997B', '#EA580C'] as const,
+      textColor: Colors.white,
+    },
+    critico: {
+      gradient: ['#E24B4A', '#C23534'] as const, // Frambuesa suave
+      textColor: Colors.white,
+    },
+  }[estado] || {
+    gradient: ['#5DCAA5', '#1D9E75'] as const,
+    textColor: Colors.white,
+  };
 
   const getContainerStyle = (): ViewStyle => {
     const base: ViewStyle = {
@@ -92,7 +119,7 @@ export const MaraiButton: React.FC<MaraiButtonProps> = ({
       case 'secondary':
         return { ...base, color: Colors.primaryDark };
       default:
-        return { ...base, color: Colors.white };
+        return { ...base, color: buttonColorConfig.textColor };
     }
   };
 
@@ -112,8 +139,13 @@ export const MaraiButton: React.FC<MaraiButtonProps> = ({
 
   if (variant === 'primary' || variant === 'secondary') {
     const gradientColors = variant === 'primary'
-      ? Colors.gradientPrimary
+      ? buttonColorConfig.gradient
       : ['#E7F3EB', '#BFECE0'] as const; // Light teal gradient for secondary button
+
+    // Extraer paddingHorizontal de style si existe para pasarlo al gradiente
+    const customPadding = style && ('paddingHorizontal' in style) 
+      ? { paddingHorizontal: style.paddingHorizontal } 
+      : {};
 
     return (
       <TouchableOpacity
@@ -126,7 +158,7 @@ export const MaraiButton: React.FC<MaraiButtonProps> = ({
           colors={gradientColors}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
-          style={[styles.gradientButton]}
+          style={[styles.gradientButton, customPadding]}
         >
           {content}
         </LinearGradient>
@@ -152,13 +184,13 @@ const styles = StyleSheet.create({
     borderRadius: Theme.radius.full,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: Theme.spacing.xl,
+    paddingHorizontal: Theme.spacing.md, // Reducido a md (16px) por defecto para evitar desbordes
   },
   innerContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Theme.spacing.sm,
+    gap: Theme.spacing.xs, // Reducido gap de sm a xs
   },
   iconLeft: {
     marginRight: Theme.spacing.xs,

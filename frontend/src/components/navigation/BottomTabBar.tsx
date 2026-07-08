@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
+import { useAuth } from '../../context/AuthContext';
 
 interface TabItem {
   key: string;
@@ -35,6 +36,31 @@ interface BottomTabBarProps {
 
 export const BottomTabBar: React.FC<BottomTabBarProps> = ({ activeTab, onTabPress }) => {
   const insets = useSafeAreaInsets();
+  const { user } = useAuth();
+  const estado = user?.estado || 'optimo';
+
+  // Configuración de colores dinámica según el estado del capibara
+  const tabColorConfig = {
+    optimo: {
+      activeColor: '#1D9E75',
+      bgColor: '#E7F3EB',
+    },
+    alerta: {
+      activeColor: '#D97706',
+      bgColor: '#FEF3C7',
+    },
+    estres: {
+      activeColor: '#EA580C',
+      bgColor: '#FFEDD5',
+    },
+    critico: {
+      activeColor: '#E24B4A',
+      bgColor: '#FEE2E2',
+    },
+  }[estado] || {
+    activeColor: '#1D9E75',
+    bgColor: '#E7F3EB',
+  };
 
   return (
     <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, Theme.spacing.sm) }]}>
@@ -47,14 +73,20 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({ activeTab, onTabPres
             onPress={() => onTabPress(tab.key)}
             activeOpacity={0.7}
           >
-            <View style={[styles.iconContainer, isActive && styles.iconContainerActive]}>
+            <View style={[
+              styles.iconContainer,
+              isActive && { backgroundColor: tabColorConfig.bgColor }
+            ]}>
               <Ionicons
                 name={(isActive ? tab.iconActive : tab.icon) as any}
                 size={22}
-                color={isActive ? Colors.primaryDark : Colors.textMuted}
+                color={isActive ? tabColorConfig.activeColor : Colors.textMuted}
               />
             </View>
-            <Text style={[styles.label, isActive && styles.labelActive]}>
+            <Text style={[
+              styles.label,
+              isActive && { color: tabColorConfig.activeColor }
+            ]}>
               {tab.label}
             </Text>
           </TouchableOpacity>

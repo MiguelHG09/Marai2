@@ -20,6 +20,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
   register: (data: RegisterData) => Promise<void>;
+  updateVibrancia: (vibrancia: number, estado: 'optimo' | 'alerta' | 'estres' | 'critico') => void;
 }
 
 interface RegisterData {
@@ -44,7 +45,7 @@ const MOCK_USER: User = {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<User | null>(MOCK_USER); // Empezar con el mock activo para testear directamente
   const [isLoading, setIsLoading] = useState(false);
 
   // TODO: Conectar con backend Node.js
@@ -84,6 +85,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setUser(null);
   };
 
+  const updateVibrancia = (vibrancia: number, estado: 'optimo' | 'alerta' | 'estres' | 'critico') => {
+    if (user) {
+      setUser((prev) => prev ? { ...prev, vibrancia, estado } : null);
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -93,6 +100,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         login,
         logout,
         register,
+        updateVibrancia,
       }}
     >
       {children}

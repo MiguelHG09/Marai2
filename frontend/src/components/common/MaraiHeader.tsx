@@ -14,6 +14,8 @@ interface MaraiHeaderProps {
   onBack?: () => void;
   rightElement?: React.ReactNode;
   transparent?: boolean;
+  gradientColors?: readonly [string, string, ...string[]];
+  statusBarBgColor?: string;
 }
 
 export const MaraiHeader: React.FC<MaraiHeaderProps> = ({
@@ -22,14 +24,18 @@ export const MaraiHeader: React.FC<MaraiHeaderProps> = ({
   onBack,
   rightElement,
   transparent = false,
+  gradientColors,
+  statusBarBgColor,
 }) => {
   const insets = useSafeAreaInsets();
+  const colors = gradientColors ?? Colors.gradientPrimary;
+  const barBg = statusBarBgColor ?? Colors.primaryDark;
 
   return (
     <>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.primaryDark} />
+      <StatusBar barStyle="light-content" backgroundColor={barBg} />
       <LinearGradient
-        colors={Colors.gradientPrimary}
+        colors={colors}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
         style={[
