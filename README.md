@@ -5,7 +5,7 @@
 
 > **Universidad Nacional Autónoma de Honduras (UNAH)**  
 > Facultad de Ingeniería - Carrera de Ingeniería en Sistemas  
-> Ingeniería de Software | Año 2026
+
 
 ## 📋 Tabla de Contenidos
 - [Resumen Ejecutivo](#resumen-ejecutivo)
