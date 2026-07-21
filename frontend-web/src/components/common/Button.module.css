@@ -1,0 +1,44 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: var(--btn-font-weight);
+  font-size: var(--btn-font-size);
+  line-height: 1.5;
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.solid {
+  background-color: var(--btn-base);
+  color: var(--btn-text);
+  border: none;
+}
+
+.solid:hover {
+  background-color: var(--btn-hover);
+}
+
+.solid:active {
+  background-color: var(--btn-pressed);
+}
+
+.outline {
+  background-color: transparent;
+  color: var(--btn-base);
+  border: 2px solid var(--btn-base);
+}
+
+.outline:hover {
+  background-color: var(--btn-base);
+  color: var(--btn-text);
+}
+
+.outline:active {
+  background-color: var(--btn-pressed);
+  border-color: var(--btn-pressed);
+  color: var(--btn-text);
+}

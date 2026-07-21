@@ -1,0 +1,25 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  width: 40px;
+  height: 34px;
+}
+
+.wordmark {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.header .wordmark {
+  font-size: 24px;
+}
+
+.footer .wordmark {
+  font-size: 20px;
+}
