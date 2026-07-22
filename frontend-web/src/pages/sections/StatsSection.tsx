@@ -8,7 +8,7 @@ const STATS = [
   { value: '48h', label: 'Tiempo de activación', color: Colors.stateEstres },
 ];
 
-// Stats — Figma nodo 21:131
+// Stats
 export default function StatsSection() {
   return (
     <section

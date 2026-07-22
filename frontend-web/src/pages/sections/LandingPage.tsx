@@ -5,7 +5,7 @@ import FeaturesSection from './FeaturesSection';
 import StatsSection from './StatsSection';
 import BenefitsSection from './BenefitsSection';
 
-// Marai — Landing Page Partners (Figma nodo 21:2)
+// Marai — Landing Page Partners
 export default function LandingPage() {
   return (
     <>

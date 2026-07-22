@@ -6,7 +6,7 @@ type LogoProps = {
   size?: 'header' | 'footer';
 };
 
-// Isotipo + wordmark "MARAI" — Figma nodo 21:4 (header) / 21:270 (footer, sin isotipo)
+// Isotipo + "MARAI"
 export default function Logo({ size = 'header' }: LogoProps) {
   return (
     <span className={`${styles.logo} ${styles[size]}`}>

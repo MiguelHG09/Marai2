@@ -18,7 +18,7 @@ const CARD_TOKENS: Record<FeatureCardColor, { bg: string; border: string; badge:
   purple: { bg: Colors.plusLight, border: Colors.featurePurpleBorder, badge: Colors.plusDark, text: Colors.plusDark },
 };
 
-// Card de feature/beneficio — Figma nodos 21:93, 21:105, 21:119
+// Card de feature/beneficio
 export default function FeatureCard({ color, icon, eyebrow, title, description }: FeatureCardProps) {
   const tokens = CARD_TOKENS[color];
 

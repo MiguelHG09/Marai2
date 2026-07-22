@@ -3,7 +3,7 @@ type ShieldCheckIconProps = {
   size?: number;
 };
 
-// Glyph de la card "Planes" — Figma nodo 21:305
+// Glyph de la card "Planes"
 export default function ShieldCheckIcon({ color, size = 24 }: ShieldCheckIconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

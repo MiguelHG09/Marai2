@@ -3,7 +3,7 @@ type PlayIconProps = {
   size?: number;
 };
 
-// Glyph de la card "Recomendación activa hoy" — Figma nodo 21:294
+// Glyph de la card "Recomendación activa hoy"
 export default function PlayIcon({ color, size = 24 }: PlayIconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

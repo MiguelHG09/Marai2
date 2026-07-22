@@ -19,9 +19,6 @@ type ButtonProps = {
   disabled?: boolean;
 };
 
-// Replica el componente Figma "Marai/Button/Primary Purple|Teal|Amber" (nodos 24:1909, 24:1916,
-// 24:1923): mismos hex de Default/Hover/Pressed por color, expuestos como CSS custom properties
-// para que Button.module.css nunca tenga que hardcodear un hex.
 const COLOR_TOKENS: Record<ButtonColor, { base: string; hover: string; pressed: string }> = {
   purple: { base: Colors.plusDark, hover: Colors.plusDarkHover, pressed: Colors.plusDarkPressed },
   teal: { base: Colors.primaryDark, hover: Colors.primaryDarkHover, pressed: Colors.primaryDarkPressed },
@@ -37,7 +34,7 @@ function getSizeTokens(size: ButtonSize, variant: ButtonVariant) {
       ? { padY: '16px', padX: '34px', fontSize: '15px', fontWeight: 600 }
       : { padY: '14px', padX: '32px', fontSize: '15px', fontWeight: 700 };
   }
-  // md: tamaño del componente canónico de Figma (Marai/Button/Primary *)
+  
   return { padY: '12px', padX: '24px', fontSize: '14px', fontWeight: 700 };
 }
 

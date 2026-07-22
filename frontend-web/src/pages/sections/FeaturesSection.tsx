@@ -6,7 +6,7 @@ import ChartIcon from '../../components/common/icons/ChartIcon';
 import ShieldCheckIcon from '../../components/common/icons/ShieldCheckIcon';
 import styles from './FeaturesSection.module.css';
 
-// Features — Figma nodo 21:85
+// Features
 export default function FeaturesSection() {
   return (
     <section className={styles.section} style={{ backgroundColor: Colors.white }}>

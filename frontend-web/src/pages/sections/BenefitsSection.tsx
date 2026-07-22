@@ -7,8 +7,7 @@ import ChartIcon from '../../components/common/icons/ChartIcon';
 import ShieldCheckIcon from '../../components/common/icons/ShieldCheckIcon';
 import styles from './BenefitsSection.module.css';
 
-// Beneficios — reemplaza la sección de precios del Figma (mismo lenguaje visual que Features:
-// SectionHeading + FeatureCard), contenido propuesto acorde al valor de Marai para partners.
+// Seccion de "Beneficios" que va reemplazar la sección de planes del Figma
 export default function BenefitsSection() {
   return (
     <section id="beneficios" className={styles.section} style={{ backgroundColor: Colors.white }}>

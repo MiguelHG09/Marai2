@@ -4,7 +4,7 @@ import Logo from './Logo';
 import Button from './Button';
 import styles from './Footer.module.css';
 
-// Footer — Figma nodo 21:269
+// Footer
 export default function Footer() {
   return (
     <footer className={styles.footer} style={{ backgroundColor: Colors.textDarkWarm }}>

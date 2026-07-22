@@ -4,7 +4,7 @@ import Logo from './Logo';
 import Button from './Button';
 import styles from './Navbar.module.css';
 
-// Header fijo — Figma nodo 21:3
+// Header fijo
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 

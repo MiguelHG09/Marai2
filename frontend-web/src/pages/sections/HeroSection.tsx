@@ -10,7 +10,7 @@ function scrollToBenefits() {
   document.getElementById('beneficios')?.scrollIntoView({ behavior: 'smooth' });
 }
 
-// Hero — Figma nodo 21:12
+// Hero
 export default function HeroSection() {
   return (
     <section className={styles.section} style={{ backgroundColor: Colors.plusLight }}>

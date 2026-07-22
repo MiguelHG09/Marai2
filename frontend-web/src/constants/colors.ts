@@ -1,14 +1,6 @@
-// ============================================================
 // MARAI — Sistema de Colores (Web)
-// Portado desde frontend/src/constants/colors.ts (paleta móvil)
-// + neutros cálidos nuevos del Figma web (Landing/Login Partners)
-// ============================================================
+// Copiado de frontend/src/constants/colors.ts (paleta móvil) + neutros cálidos nuevos del Figma web (Landing/Login Partners)
 
-/**
- * Paleta de colores oficial de MARAI para el frontend web.
- * Reusa los mismos valores que el móvil donde coinciden con el diseño de Figma,
- * y agrega los neutros cálidos propios del portal web (no presentes en el móvil).
- */
 export const Colors = {
   // Verdes principales (identidad Marai - Opción A: Bosque Sereno)
   primary: '#5DCAA5',        // Teal principal
@@ -30,19 +22,18 @@ export const Colors = {
   textMuted: '#9CA3AF',      // Gris claro
   textOnPrimary: '#FFFFFF',  // Blanco sobre verde
 
-  // Neutros cálidos (Figma web — Landing/Login Partners, nodos 21:2 y 89:261)
-  // No existen en la paleta móvil (que usa la escala fría de arriba).
+  // Neutros cálidos (Figma web) que no existen en la paleta móvil (que usa la escala fría de arriba).
   textDarkWarm: '#2C2C2A',    // Headings / texto principal del web
   textBodyWarm: '#444441',    // Texto de cuerpo
   textMutedWarm: '#888780',   // Texto secundario / labels
   textDisabledWarm: '#C0BDBA',// Texto deshabilitado (ítems no incluidos en planes)
   borderWarm: '#D3D1C7',      // Bordes de inputs y cards
 
-  // Fondos y bordes suaves de cards (Figma web — Landing Page Partners, nodo 21:2)
+  // Fondos y bordes suaves de cards
   featureTealBg: '#E1F5EE',     // Fondo card "Motor IA" / iconos circulares (checks, stats)
   featureTealBorder: '#B8EAD8', // Borde card "Motor IA"
-  featureAmberBorder: '#F0D89A',// Borde card "Métricas" (el fondo ya es partnerLight)
-  featurePurpleBorder: '#C5C1F5',// Borde card "Planes" (el fondo ya es plusLight)
+  featureAmberBorder: '#F0D89A',// Borde card "Métricas"
+  featurePurpleBorder: '#C5C1F5',// Borde card "Beneficios" 
   dividerWarm: '#E0DED5',       // Hairline del header y de la sección de stats
 
   // Marai Plus (lavanda / púrpura de Opción A y Opción C)
@@ -73,6 +64,7 @@ export const Colors = {
   stateOptimo: '#5DCAA5',    // Teal
   stateAlerta: '#EF9F27',    // Ámbar
   stateEstres: '#F0997B',    // Coral
+  stateEstresLight: '#FAECE7',// Coral claro (fondo de alertas — Figma Login Portal, nodo 89:261)
   stateCritico: '#E24B4A',   // Rojo
   stateEstimacion: '#AFA9EC',// Lavanda
 

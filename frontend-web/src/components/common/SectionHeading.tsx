@@ -7,7 +7,7 @@ type SectionHeadingProps = {
   subtitle: ReactNode;
 };
 
-// Título + subtítulo centrado — reusado en Features (21:86) y Beneficios
+// Heading con Título + subtítulo centrado
 export default function SectionHeading({ title, subtitle }: SectionHeadingProps) {
   return (
     <div className={styles.heading}>

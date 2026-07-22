@@ -3,7 +3,7 @@ type ChartIconProps = {
   size?: number;
 };
 
-// Glyph de la card "Métricas" — Figma nodo 21:300
+// Glyph de la card "Métricas"
 export default function ChartIcon({ color, size = 24 }: ChartIconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

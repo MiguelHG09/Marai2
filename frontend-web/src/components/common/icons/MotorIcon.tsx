@@ -3,7 +3,7 @@ type MotorIconProps = {
   size?: number;
 };
 
-// Glyph de la card "Motor IA" — Figma nodo 21:297
+// Glyph de la card "Motor IA"
 export default function MotorIcon({ color, size = 24 }: MotorIconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
