@@ -721,3 +721,9 @@
 {"_e":"metro:bundling:progress","_t":1784758061862,"id":"3","progress":0.934046330536446,"total":1133,"current":1095}
 {"_e":"metro:bundling:progress","_t":1784758061977,"id":"3","progress":0.999,"total":1166,"current":1166}
 {"_e":"metro:bundling:done","_t":1784758062072,"id":"3","total":1166,"ms":1450.567499}
+{"_e":"root:init","_t":1784760201036,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1784760201036,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1784760201038,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1784760201185,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1784760201362,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1784760203444,"atlas":false,"workers":1,"host":"::","port":8081}
