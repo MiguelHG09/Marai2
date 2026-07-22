@@ -16,6 +16,7 @@ type ButtonProps = {
   type?: 'button' | 'submit';
   onClick?: MouseEventHandler;
   className?: string;
+  disabled?: boolean;
 };
 
 // Replica el componente Figma "Marai/Button/Primary Purple|Teal|Amber" (nodos 24:1909, 24:1916,
@@ -49,6 +50,7 @@ export default function Button({
   type = 'button',
   onClick,
   className,
+  disabled = false,
 }: ButtonProps) {
   const tokens = COLOR_TOKENS[color];
   const sizeTokens = getSizeTokens(size, variant);
@@ -75,7 +77,7 @@ export default function Button({
   }
 
   return (
-    <button type={type} className={classNames} style={style} onClick={onClick}>
+    <button type={type} className={classNames} style={style} onClick={onClick} disabled={disabled}>
       {children}
     </button>
   );
