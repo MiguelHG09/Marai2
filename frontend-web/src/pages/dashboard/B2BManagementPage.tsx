@@ -21,7 +21,7 @@ export default function B2BManagementPage() {
           display: 'grid', 
           gridTemplateColumns: '1.8fr 1fr', 
           gap: '1.5rem',
-          alignItems: 'start'
+          alignItems: 'stretch'
         }}>
           {/* Columna Izquierda: Tabla */}
           <B2BContractsTable />

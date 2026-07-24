@@ -137,5 +137,24 @@
   display: flex;
   gap: 0.75rem;
 }
-.actionBtn { background: transparent; border: none; cursor: pointer; color: #9CA3AF; font-size: 1rem; }
-.actionBtn:hover { color: #4B5563; }
+.actionBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #9CA3AF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  flex-shrink: 0;
+}
+.actionBtn svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  flex-shrink: 0;
+}
+.actionBtn:hover {
+  color: #4B5563;
+}

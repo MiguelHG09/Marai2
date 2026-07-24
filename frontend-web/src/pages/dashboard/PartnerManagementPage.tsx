@@ -24,7 +24,7 @@ export default function PartnerManagementPage() {
         
         <div style={{ 
           display: 'grid', 
-          gridTemplateColumns: '1.5fr 1fr', 
+          gridTemplateColumns: '2fr 1fr', 
           gap: '1.5rem',
           alignItems: 'start'
         }}>
