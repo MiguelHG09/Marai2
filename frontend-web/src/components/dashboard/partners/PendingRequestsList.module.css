@@ -1,0 +1,108 @@
+.card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  border: 2px solid #F59E0B; /* Orange border as per mockup */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.badge {
+  background-color: #FFFBEB;
+  color: #F59E0B;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1rem 1.5rem;
+  background-color: #F9FAFB;
+}
+
+.tr {
+  border-bottom: 1px solid #F3F4F6;
+}
+.tr:last-child {
+  border-bottom: none;
+}
+
+.td {
+  padding: 1.5rem;
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+.nameText { font-weight: 700; color: #1F2937; display: block; }
+.categoryText { color: #6B7280; font-size: 0.8rem; }
+.planBadge {
+  background-color: #F3F4F6;
+  color: #6B7280;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.planBadgePremium {
+  background-color: #F3F0FF;
+  color: #7F77DD;
+}
+
+.dateText { color: #4B5563; }
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btnApprove {
+  background-color: #10B981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.btnReject {
+  background-color: #EF4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}

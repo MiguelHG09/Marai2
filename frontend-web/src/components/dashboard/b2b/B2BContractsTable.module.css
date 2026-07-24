@@ -1,0 +1,127 @@
+.card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  border: 1px solid #E5E7EB;
+  overflow: hidden;
+}
+
+.header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  color: #4B5563;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.tr {
+  border-bottom: 1px solid #F3F4F6;
+}
+.tr:last-child {
+  border-bottom: none;
+}
+
+.td {
+  padding: 1.25rem 1.5rem;
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+.companyCell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  background-color: #F3F4F6;
+}
+
+.logo1 { background-color: #F3F0FF; }
+.logo2 { background-color: #FEE2E2; }
+.logo3 { background-color: #FFFBEB; }
+.logo4 { background-color: #FEF3C7; }
+.logo5 { background-color: #EFF6FF; }
+
+.nameText { font-weight: 700; color: #1F2937; }
+.industryText { color: #6B7280; font-size: 0.8rem; }
+
+/* License Progress Bar */
+.licenseContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 120px;
+}
+
+.barBg {
+  width: 100%;
+  height: 6px;
+  background-color: #F3F4F6;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background-color: #3B82F6; /* Default Blue */
+  border-radius: 3px;
+}
+
+.barFillWarning {
+  background-color: #F59E0B; /* Orange for nearing limit */
+}
+
+.licenseText {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6B7280;
+}
+
+.dateText { color: #4B5563; }
+.dateWarning { color: #F59E0B; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }

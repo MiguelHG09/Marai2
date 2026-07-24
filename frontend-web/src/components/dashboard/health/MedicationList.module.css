@@ -1,0 +1,104 @@
+.card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  border: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.newBtn {
+  background-color: #534AB7;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.tr {
+  border-bottom: 1px solid #F3F4F6;
+}
+.tr:last-child {
+  border-bottom: none;
+}
+
+.td {
+  padding: 1rem;
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+.medName {
+  font-weight: 700;
+  color: #1F2937;
+  display: block;
+}
+
+.medDesc {
+  font-size: 0.75rem;
+  color: #9CA3AF;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.pathology {
+  color: #4B5563;
+}
+
+.actionBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #9CA3AF;
+  font-size: 1.25rem;
+}
+
+.footer {
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: auto;
+}
+
+.footerLink {
+  color: #534AB7;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  text-decoration: underline;
+}
