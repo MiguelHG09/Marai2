@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import LandingPage from '../pages/sections/LandingPage';
 import BusinessRegister from "../pages/sections/BusinessRegister";
 import LoginPage from '../pages/sections/LoginPage';
+import DashboardPage from '../pages/dashboard/DashboardPage';
 
 export default function AppRouter() {
   return (
@@ -12,8 +13,9 @@ export default function AppRouter() {
 
       <Route path="/login" element={<LoginPage />} />
 
-    </Routes>
+      <Route path="/dashboard" element={<DashboardPage />} />
 
+    </Routes>
 
 
   );
