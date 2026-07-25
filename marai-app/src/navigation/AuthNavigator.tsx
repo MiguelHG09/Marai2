@@ -35,6 +35,7 @@ export type AuthStackParamList = {
     fechaNacimiento: string;
     password?: string;
     genero: string;
+    region?: string;
   };
   /** Pantalla 2.5 del Onboarding: Test de Inicialización IA (Hábitos) */
   OnboardingHabits: {
@@ -44,6 +45,7 @@ export type AuthStackParamList = {
     fechaNacimiento: string;
     password?: string;
     genero: string;
+    region?: string;
     enfermedades: string[];
     discapacidades: string[];
     medicamentos: string[];
@@ -56,6 +58,7 @@ export type AuthStackParamList = {
     fechaNacimiento: string;
     password?: string;
     genero: string;
+    region?: string;
     enfermedades: string[];
     discapacidades: string[];
     medicamentos: string[];

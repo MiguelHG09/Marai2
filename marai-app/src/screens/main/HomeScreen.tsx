@@ -10,6 +10,7 @@ import {
   Dimensions,
   Image,
   TouchableOpacity,
+  Alert,
 } from 'react-native';
 import { MaraiCard } from '../../components/common/MaraiCard';
 import { MaraiButton } from '../../components/common/MaraiButton';
@@ -127,8 +128,8 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
     setVibeCheckVisible(true);
   };
 
-  const handleVibeCheckComplete = (change: number, final: number, estado: string) => {
-    // Mapear estado devuelto por VibeCheckModal ('Óptimo' etc.) a los valores de AuthContext ('optimo' etc.)
+  const handleVibeCheckComplete = async (change: number, final: number, estado: string) => {
+    // Mapear estado devuelto por VibeCheckModal a los valores de AuthContext
     const mappedEstado = {
       'Óptimo': 'optimo',
       'Alerta': 'alerta',
@@ -136,7 +137,12 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
       'Crítico': 'critico',
     }[estado] || 'optimo';
 
-    updateVibrancia(final, mappedEstado as any);
+    try {
+      await updateVibrancia(final, mappedEstado as any);
+      Alert.alert("¡Vibrancia guardada!", "Tu registro ha sido guardado exitosamente en tu historial.");
+    } catch (error: any) {
+      Alert.alert("Error al guardar", error.message || "No se pudo guardar tu registro. Revisa tus permisos en la base de datos.");
+    }
   };
 
   return (

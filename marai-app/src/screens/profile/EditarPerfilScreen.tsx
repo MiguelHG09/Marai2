@@ -11,7 +11,7 @@ import { MaraiCard } from '../../components/common/MaraiCard';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 import { useAuth } from '../../context/AuthContext';
-import { profileService } from '../../services/profileService';
+import { profileService, UserProfile } from '../../services/profileService';
 
 interface Props { navigation: any; }
 
@@ -29,19 +29,35 @@ export default function EditarPerfilScreen({ navigation }: Props) {
   const [hasMedication, setHasMedication] = useState(false);
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+
+  React.useEffect(() => {
+    if (user) {
+      profileService.fetchProfile(user.id).then(({ data }) => {
+        if (data) setProfile(data);
+      });
+    }
+  }, [user]);
 
   const handleSave = async () => {
     setLoading(true);
     try {
       if (user?.id) {
-        // Here we could map selected options to actual db ids and update user_profiles/user_diseases
-        // For now just simulate the network call time since mapping requires fetching master data
-        await new Promise(r => setTimeout(r, 800));
-        Alert.alert('✓ Cambios guardados', 'Tu perfil de sensibilidad fue actualizado.');
+        const enfermedades = selectedMental !== 'Ninguno' ? [selectedMental] : [];
+        const discapacidades = selectedPhysical !== 'Ninguna' ? [selectedPhysical] : [];
+        const medicamentos = hasMedication ? ['Ibuprofeno'] : []; // Placeholder valid medication
+        
+        await profileService.updateSensibilidad(user.id, enfermedades, discapacidades, medicamentos);
+        
+        // Refetch profile to update score
+        const { data } = await profileService.fetchProfile(user.id);
+        if (data) setProfile(data);
+        
+        Alert.alert('✓ Cambios guardados', 'Tu perfil de sensibilidad fue actualizado en la base de datos.');
         navigation.goBack();
       }
     } catch (e) {
-      Alert.alert('Error', 'No se pudieron guardar los cambios');
+      Alert.alert('Error', 'No se pudieron guardar los cambios. Revisa los permisos de base de datos.');
     } finally {
       setLoading(false);
     }
@@ -57,8 +73,8 @@ export default function EditarPerfilScreen({ navigation }: Props) {
 
         {/* Coeficiente actual */}
         <MaraiCard variant="success" style={styles.coefCard}>
-          <Text style={styles.coefTitle}>Coeficiente actual S = 1.25</Text>
-          <Text style={styles.coefSub}>Ansiedad detectada · El estrés te afecta 25% más</Text>
+          <Text style={styles.coefTitle}>Coeficiente actual S = {profile?.base_sensitivity_score || '0'}</Text>
+          <Text style={styles.coefSub}>Calculado en base a tus registros de salud</Text>
         </MaraiCard>
 
         {/* Salud mental */}

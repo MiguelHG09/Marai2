@@ -3,13 +3,14 @@
 // ============================================================
 import React from 'react';
 import {
-  View, Text, StyleSheet, ScrollView, Image, Dimensions, Alert, TouchableOpacity,
+  View, Text, StyleSheet, ScrollView, Image, Dimensions, Alert, TouchableOpacity, ActivityIndicator,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaraiButton } from '../../components/common/MaraiButton';
 import { MaraiCard } from '../../components/common/MaraiCard';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
+import { useAuth } from '../../context/AuthContext';
 
 const { width } = Dimensions.get('window');
 interface Props { navigation: any; }
@@ -27,9 +28,23 @@ const BENEFITS = [
  * y proporciona los botones para iniciar la suscripcion a través de la App Store o continuar gratis.
  */
 export default function MaraiPlusScreen({ navigation }: Props) {
-  // TODO: Conectar con backend / App Store - POST /subscriptions
-  const handleSubscribe = () => {
-    Alert.alert('Suscripción', 'Esta acción se conectará con la suscripción de la tienda.');
+  const { upgradePlan } = useAuth();
+  const [loading, setLoading] = React.useState(false);
+
+  const handleSubscribe = async () => {
+    setLoading(true);
+    try {
+      await upgradePlan();
+      Alert.alert(
+        '¡Felicidades!',
+        'Te has suscrito a Marai Plus exitosamente. Disfruta de todos los beneficios premium.',
+        [{ text: 'Comenzar', onPress: () => navigation.goBack() }]
+      );
+    } catch (e) {
+      Alert.alert('Error', 'No se pudo procesar tu suscripción en este momento.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -72,6 +87,7 @@ export default function MaraiPlusScreen({ navigation }: Props) {
           onPress={handleSubscribe}
           variant="plus"
           style={styles.subscribeBtn}
+          loading={loading}
         />
         <MaraiButton
           title="Continuar gratis"

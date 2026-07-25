@@ -3,6 +3,7 @@ import { authService } from '../services/authService';
 import { profileService } from '../services/profileService';
 import { vibrancyService } from '../services/vibrancyService';
 import { healthService } from '../services/healthService';
+import { Alert } from 'react-native';
 
 interface User {
   id: string;
@@ -22,6 +23,7 @@ interface RegisterData {
   password?: string;
   fechaNacimiento: string;
   genero?: string;
+  region?: string;
   enfermedades: string[];
   discapacidades: string[];
   medicamentos: string[];
@@ -40,8 +42,8 @@ interface AuthContextType {
   isLoading: boolean;
   login: (email: string, password?: string) => Promise<void>;
   logout: () => void;
-  register: (data: RegisterData) => Promise<void>;
-  updateVibrancia: (vibrancia: number, estado: 'optimo' | 'alerta' | 'estres' | 'critico') => void;
+  updateVibrancia: (vibrancia: number, estado: 'optimo' | 'alerta' | 'estres' | 'critico') => Promise<void>;
+  upgradePlan: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -57,6 +59,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         vibrancyService.fetchLatestVibrancy(sessionUser.id).catch(() => ({ data: null })),
         authService.getUserSettings(sessionUser.id).catch(() => null)
       ]);
+
       const profile = profileRes.data;
       const vibrancyData = vibrancyRes.data;
       
@@ -65,6 +68,17 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       
       const plan = settingsRes?.plan_type || 'gratuito';
       const role_id = settingsRes?.role_id || 1;
+
+      // Smart Redirect (HU 1.2)
+      if (role_id > 1) {
+        await authService.signOut();
+        setUser(null);
+        Alert.alert(
+          "Acceso denegado",
+          "Tu cuenta tiene perfil administrativo. Por favor, inicia sesión a través del Portal Web."
+        );
+        return;
+      }
 
       setUser({
         id: sessionUser.id,
@@ -126,6 +140,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         lastName: data.apellido,
         dateOfBirth: data.fechaNacimiento,
         gender: data.genero || 'Prefiero no decirlo',
+        region: data.region,
         enfermedades: data.enfermedades,
         discapacidades: data.discapacidades,
         medicamentos: data.medicamentos,
@@ -144,14 +159,25 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const updateVibrancia = async (vibrancia: number, estado: 'optimo' | 'alerta' | 'estres' | 'critico') => {
     if (user) {
-      setUser((prev) => prev ? { ...prev, vibrancia, estado } : null);
       try {
         // Map 0-100 to 1-5 scale for DB
         const moodScore = Math.max(1, Math.min(5, Math.round(vibrancia / 20)));
-        await healthService.logMoodEntry(user.id, moodScore);
+        const { error } = await healthService.logMoodEntry(user.id, moodScore);
+        if (error) throw error;
+        
+        // Only update local state if DB insert succeeds
+        setUser((prev) => prev ? { ...prev, vibrancia, estado } : null);
       } catch (error) {
         console.error("Error logging mood:", error);
+        throw error; // Re-throw to allow component to show alert
       }
+    }
+  };
+
+  const upgradePlan = async () => {
+    if (user) {
+      await authService.upgradeToPlus(user.id);
+      setUser((prev) => prev ? { ...prev, plan: 'plus' } : null);
     }
   };
 
@@ -165,6 +191,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         logout,
         register,
         updateVibrancia,
+        upgradePlan,
       }}
     >
       {children}

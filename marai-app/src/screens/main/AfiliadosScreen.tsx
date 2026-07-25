@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { MaraiCard } from '../../components/common/MaraiCard';
@@ -23,22 +24,7 @@ const CATEGORIES = ['Yoga', 'Psicólogo', 'Nutrición', 'Gimnasio'];
 
 import { partnersService } from '../../services/partnersService';
 
-// Servicios mock for fallback if db empty
-const MOCK_SERVICES = [
-  {
-    id: '1',
-    nombre: 'Yoga Studio Central',
-    distancia: '0.8km',
-    descuento: '20% descuento',
-    tipo: 'Yoga',
-    isPartner: true,
-    badge: 'Partner',
-    badgeColor: Colors.partner,
-    actionLabel: 'Ver oferta',
-    actionVariant: 'partner' as const,
-    icon: 'fitness-outline',
-  }
-];
+// Removed MOCK_SERVICES
 
 /**
  * Pantalla de servicios y profesionales afiliados (AfiliadosScreen) en MARAI.
@@ -48,27 +34,39 @@ const MOCK_SERVICES = [
 export default function AfiliadosScreen() {
   const [searchText, setSearchText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [services, setServices] = useState<any[]>(MOCK_SERVICES);
+  const [services, setServices] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   React.useEffect(() => {
     const fetchServices = async () => {
-      const { data } = await partnersService.fetchPartners();
-      if (data && data.length > 0) {
-        // Map db data to UI structure
-        const mapped = data.map((p: any) => ({
-          id: p.user_id,
-          nombre: p.commercial_name,
-          distancia: 'Cercano',
-          descuento: p.partner_tier === 'premium' ? 'Descuento Premium' : 'Socio Regular',
-          tipo: p.business_category,
-          isPartner: true,
-          badge: 'Partner',
-          badgeColor: Colors.partner,
-          actionLabel: 'Ver oferta',
-          actionVariant: 'partner' as const,
-          icon: p.business_category === 'gym' ? 'barbell-outline' : 'business-outline'
-        }));
-        setServices(mapped);
+      setLoading(true);
+      try {
+        const { data, error } = await partnersService.fetchPartners();
+        if (error) throw error;
+        
+        if (data && data.length > 0) {
+          // Map db data to UI structure
+          const mapped = data.map((p: any) => ({
+            id: p.user_id,
+            nombre: p.commercial_name,
+            distancia: 'Cercano',
+            descuento: p.partner_tier === 'premium' ? 'Descuento Premium' : 'Socio Regular',
+            tipo: p.business_category,
+            isPartner: true,
+            badge: 'Partner',
+            badgeColor: Colors.partner,
+            actionLabel: 'Ver oferta',
+            actionVariant: 'partner' as const,
+            icon: p.business_category === 'gym' ? 'barbell-outline' : 'business-outline'
+          }));
+          setServices(mapped);
+        } else {
+          setServices([]);
+        }
+      } catch (err) {
+        console.error("Error cargando afiliados:", err);
+      } finally {
+        setLoading(false);
       }
     };
     fetchServices();
@@ -137,7 +135,12 @@ export default function AfiliadosScreen() {
         </ScrollView>
 
         {/* Cards de servicios */}
-        {filtered.map((service) => (
+        {loading ? (
+          <ActivityIndicator size="large" color={Colors.primary} style={{ marginTop: Theme.spacing.xxxl }} />
+        ) : filtered.length === 0 ? (
+          <Text style={{ textAlign: 'center', color: Colors.textMuted, marginTop: Theme.spacing.xl }}>No se encontraron afiliados.</Text>
+        ) : (
+          filtered.map((service) => (
           <MaraiCard key={service.id} style={styles.serviceCard}>
             {/* Header del servicio */}
             <View style={styles.serviceHeader}>
@@ -181,7 +184,7 @@ export default function AfiliadosScreen() {
               </Text>
             </TouchableOpacity>
           </MaraiCard>
-        ))}
+        )))}
 
         {/* Ver más */}
         <TouchableOpacity style={styles.verMas}>

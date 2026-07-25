@@ -74,16 +74,17 @@ export default function OnboardingConnectionsScreen({ navigation, route }: Props
     
     try {
       await register({
-        nombre: formData.nombre,
-        apellido: formData.apellido,
-        email: formData.email,
-        password: formData.password,
-        fechaNacimiento: formData.fechaNacimiento,
-        genero: formData.genero,
-        enfermedades: formData.enfermedades,
-        discapacidades: formData.discapacidades,
-        medicamentos: formData.medicamentos,
-        habitos: formData.habitos
+        nombre: route.params.nombre,
+        apellido: route.params.apellido,
+        email: route.params.email,
+        password: route.params.password,
+        fechaNacimiento: route.params.fechaNacimiento,
+        genero: route.params.genero,
+        region: route.params.region,
+        enfermedades: route.params.enfermedades,
+        discapacidades: route.params.discapacidades,
+        medicamentos: route.params.medicamentos,
+        habitos: route.params.habitos,
       });
     } catch (error: any) {
       console.error("Error en registro:", error);
