@@ -67,28 +67,38 @@ export const authService = {
 
     // 4. Mapear e insertar enfermedades
     if (enfermedades.length > 0) {
-      const { data: diseaseList } = await supabase.schema('master_data').from('master_diseases').select('id, name').in('name', enfermedades);
+      console.log('[DEBUG-AUTH] Querying master_diseases for:', enfermedades);
+      const { data: diseaseList, error: errD } = await supabase.schema('master_data').from('master_diseases').select('id, name').in('name', enfermedades);
+      if (errD) { console.error('[DEBUG-AUTH] error master_diseases:', errD); throw errD; }
+      
       if (diseaseList && diseaseList.length > 0) {
         const inserts = diseaseList.map(d => ({ user_id: userId, disease_id: d.id }));
-        await supabase.schema('security.users').from('user_diseases').insert(inserts);
+        const { error: errInsertD } = await supabase.schema('security.users').from('user_diseases').insert(inserts);
+        if (errInsertD) { console.error('[DEBUG-AUTH] error insert user_diseases:', errInsertD); throw errInsertD; }
       }
     }
 
     // 5. Mapear e insertar discapacidades
     if (discapacidades.length > 0) {
-      const { data: discList } = await supabase.schema('master_data').from('master_disabilities').select('id, name').in('name', discapacidades);
+      const { data: discList, error: errDisc } = await supabase.schema('master_data').from('master_disabilities').select('id, name').in('name', discapacidades);
+      if (errDisc) { console.error('[DEBUG-AUTH] error master_disabilities:', errDisc); throw errDisc; }
+      
       if (discList && discList.length > 0) {
         const inserts = discList.map(d => ({ user_id: userId, disability_id: d.id }));
-        await supabase.schema('security.users').from('user_disabilities').insert(inserts);
+        const { error: errInsertDisc } = await supabase.schema('security.users').from('user_disabilities').insert(inserts);
+        if (errInsertDisc) { console.error('[DEBUG-AUTH] error insert user_disabilities:', errInsertDisc); throw errInsertDisc; }
       }
     }
 
     // 6. Mapear e insertar medicamentos
     if (medicamentos.length > 0) {
-      const { data: medList } = await supabase.schema('master_data').from('master_medications').select('id, name').in('name', medicamentos);
+      const { data: medList, error: errMed } = await supabase.schema('master_data').from('master_medications').select('id, name').in('name', medicamentos);
+      if (errMed) { console.error('[DEBUG-AUTH] error master_medications:', errMed); throw errMed; }
+      
       if (medList && medList.length > 0) {
-        const inserts = medList.map(d => ({ user_id: userId, medication_id: d.id }));
-        await supabase.schema('security.users').from('user_medications').insert(inserts);
+        const inserts = medList.map(d => ({ user_id: userId, medication_id: d.id, medication_variety: 'Genérico' }));
+        const { error: errInsertMed } = await supabase.schema('security.users').from('user_medications').insert(inserts);
+        if (errInsertMed) { console.error('[DEBUG-AUTH] error insert user_medications:', errInsertMed); throw errInsertMed; }
       }
     }
 
