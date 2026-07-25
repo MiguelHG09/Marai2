@@ -9,37 +9,18 @@ import {
   ScrollView,
   TouchableOpacity,
   Dimensions,
+  ActivityIndicator,
 } from 'react-native';
 import { MaraiCard } from '../../components/common/MaraiCard';
 import { MaraiHeader } from '../../components/common/MaraiHeader';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
+import { useAuth } from '../../context/AuthContext';
+import { healthService } from '../../services/healthService';
 
 const { width } = Dimensions.get('window');
 
 type PeriodKey = '7d' | '30d' | '3m';
-
-// Datos mock del historial (serán reemplazados por datos del backend)
-const MOCK_HISTORY: Record<PeriodKey, { days: string[]; values: number[] }> = {
-  '7d': {
-    days: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
-    values: [72, 65, 58, 80, 74, 88, 92],
-  },
-  '30d': {
-    days: ['S1', 'S2', 'S3', 'S4'],
-    values: [70, 75, 68, 82],
-  },
-  '3m': {
-    days: ['Ene', 'Feb', 'Mar'],
-    values: [71, 78, 82],
-  },
-};
-
-const MOCK_STATS = {
-  promedio: 74,
-  mejorDia: 'Domingo',
-  peorHora: '8:00 AM',
-};
 
 const MOCK_PATRON =
   '"Los jueves por la mañana sueles estresarte más. ¿Probamos una rutina previa?"';
@@ -55,7 +36,7 @@ const BarChart = ({ data }: { data: { days: string[]; values: number[] } }) => {
       {data.days.map((day, i) => {
         const barHeight = (data.values[i] / max) * 100;
         return (
-          <View key={day} style={chartStyles.barColumn}>
+          <View key={`${day}-${i}`} style={chartStyles.barColumn}>
             <Text style={chartStyles.value}>{data.values[i]}</Text>
             <View style={chartStyles.barWrapper}>
               <View
@@ -115,8 +96,98 @@ const chartStyles = StyleSheet.create({
  * y el desglose detallado de los factores que mas impactan la vibrancia del usuario.
  */
 export default function HistorialScreen() {
+  const { user } = useAuth();
   const [period, setPeriod] = useState<PeriodKey>('7d');
-  const data = MOCK_HISTORY[period];
+  const [loading, setLoading] = useState(false);
+  
+  const [chartData, setChartData] = useState<{ days: string[]; values: number[] }>({ days: [], values: [] });
+  const [stats, setStats] = useState({ promedio: 0, mejorDia: '-', peorHora: '-' });
+
+  React.useEffect(() => {
+    if (!user) return;
+    
+    const loadData = async () => {
+      setLoading(true);
+      try {
+        const now = new Date();
+        let fromDate = new Date();
+        
+        if (period === '7d') fromDate.setDate(now.getDate() - 7);
+        else if (period === '30d') fromDate.setDate(now.getDate() - 30);
+        else if (period === '3m') fromDate.setMonth(now.getMonth() - 3);
+        
+        const { data, error } = await healthService.fetchMoodHistory(user.id, fromDate.toISOString());
+        
+        if (error) throw error;
+        
+        if (data && data.length > 0) {
+          // Procesamiento básico: Agrupar por día (si es 7d)
+          const formatStr = { '7d': 'short', '30d': 'numeric', '3m': 'short' };
+          
+          let sum = 0;
+          let bestScore = -1;
+          let bestDate = '';
+          
+          // Agrupar por día (YYYY-MM-DD)
+          const dayGroups: Record<string, { date: Date, vals: number[] }> = {};
+
+          data.forEach((d: any) => {
+            const v = d.mood_score * 20;
+            sum += v;
+            
+            // La BD guarda timestamp (sin zona) que es realmente UTC por el now().
+            // Agregamos 'Z' para que JS lo interprete como UTC y lo convierta bien a hora local (Tegucigalpa).
+            const rawDateStr = d.recorded_at.endsWith('Z') ? d.recorded_at : d.recorded_at + 'Z';
+            const dDate = new Date(rawDateStr);
+            
+            // Extraer el año, mes y día de la fecha LOCAL (del dispositivo), no UTC
+            const dateStr = `${dDate.getFullYear()}-${dDate.getMonth() + 1}-${dDate.getDate()}`;
+            
+            if (!dayGroups[dateStr]) {
+              dayGroups[dateStr] = { date: dDate, vals: [] };
+            }
+            dayGroups[dateStr].vals.push(v);
+          });
+          
+          // Calcular el promedio por día y encontrar el mejor día
+          const aggregated = Object.values(dayGroups).map(group => {
+            const avg = group.vals.reduce((a, b) => a + b, 0) / group.vals.length;
+            if (avg > bestScore) {
+              bestScore = avg;
+              bestDate = group.date.toLocaleDateString('es-ES', { weekday: 'long' });
+            }
+            return {
+              date: group.date,
+              val: Math.round(avg)
+            };
+          });
+          
+          // Tomar los últimos 7, 30 o 90 días según corresponda (aquí simplificamos a 7 columnas para el UI actual)
+          const finalData = aggregated.slice(0, 7).reverse(); 
+          
+          setChartData({
+            days: finalData.map(g => g.date.toLocaleDateString('es-ES', { weekday: 'short' }).substring(0,3)),
+            values: finalData.map(g => g.val)
+          });
+          
+          setStats({
+            promedio: Math.round(sum / data.length),
+            mejorDia: bestDate.charAt(0).toUpperCase() + bestDate.slice(1),
+            peorHora: '-' // Requiere análisis complejo
+          });
+        } else {
+          setChartData({ days: [], values: [] });
+          setStats({ promedio: 0, mejorDia: '-', peorHora: '-' });
+        }
+      } catch (err) {
+        console.error("Error cargando historial", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    loadData();
+  }, [user, period]);
 
   return (
     <View style={styles.container}>
@@ -145,22 +216,30 @@ export default function HistorialScreen() {
 
         {/* Gráfica */}
         <MaraiCard style={styles.chartCard}>
-          <BarChart data={data} />
+          {loading ? (
+            <ActivityIndicator size="large" color={Colors.primary} style={{ height: 130 }} />
+          ) : chartData.values.length > 0 ? (
+            <BarChart data={chartData} />
+          ) : (
+            <View style={{ height: 130, justifyContent: 'center', alignItems: 'center' }}>
+              <Text style={{ color: Colors.textMuted }}>No hay datos suficientes para este período.</Text>
+            </View>
+          )}
         </MaraiCard>
 
         {/* Estadísticas */}
         <View style={styles.statsRow}>
           <MaraiCard style={styles.statCard}>
             <Text style={styles.statLabel}>Promedio</Text>
-            <Text style={styles.statValue}>{MOCK_STATS.promedio}</Text>
+            <Text style={styles.statValue}>{stats.promedio || '-'}</Text>
           </MaraiCard>
           <MaraiCard style={styles.statCard}>
             <Text style={styles.statLabel}>Mejor día</Text>
-            <Text style={styles.statValue}>{MOCK_STATS.mejorDia}</Text>
+            <Text style={styles.statValue} numberOfLines={1} adjustsFontSizeToFit>{stats.mejorDia}</Text>
           </MaraiCard>
           <MaraiCard style={styles.statCard}>
             <Text style={styles.statLabel}>Peor hora</Text>
-            <Text style={styles.statValue}>{MOCK_STATS.peorHora}</Text>
+            <Text style={styles.statValue}>{stats.peorHora}</Text>
           </MaraiCard>
         </View>
 

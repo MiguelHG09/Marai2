@@ -119,6 +119,10 @@ export default function OnboardingHabitsScreen({ navigation, route }: Props) {
 
     navigation.navigate('OnboardingConnections', {
       ...prevData,
+      enfermedades: prevData.enfermedades,
+      discapacidades: prevData.discapacidades,
+      medicamentos: prevData.medicamentos,
+      region: prevData.region,
       habitos: {
         alimentacion: answers['alimentacion'],
         actividadFisica: answers['actividadFisica'],

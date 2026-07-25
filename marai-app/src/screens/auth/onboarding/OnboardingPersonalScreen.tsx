@@ -71,6 +71,7 @@ export default function OnboardingPersonalScreen({ navigation }: Props) {
   const [apellido, setApellido] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [region, setRegion] = useState('');
   
   // Date Picker states
   const [date, setDate] = useState(new Date());
@@ -123,7 +124,8 @@ export default function OnboardingPersonalScreen({ navigation }: Props) {
       email, 
       fechaNacimiento: formatDate(date),
       password,
-      genero
+      genero,
+      region
     });
   };
 
@@ -166,6 +168,16 @@ export default function OnboardingPersonalScreen({ navigation }: Props) {
             onChangeText={setApellido}
             autoCapitalize="words"
             error={errors.apellido}
+            inputStyle={styles.inputStyle}
+            focusedBorderColor="#7F77DD"
+          />
+
+          <MaraiInput
+            label="Región (Opcional)"
+            placeholder="Ej: Norteamérica, Europa, LATAM..."
+            value={region}
+            onChangeText={setRegion}
+            autoCapitalize="words"
             inputStyle={styles.inputStyle}
             focusedBorderColor="#7F77DD"
           />

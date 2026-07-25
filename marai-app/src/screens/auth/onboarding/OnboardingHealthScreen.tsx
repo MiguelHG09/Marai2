@@ -99,6 +99,7 @@ export default function OnboardingHealthScreen({ navigation, route }: Props) {
       enfermedades: selectedEnfermedades.filter(i => i !== 'Ninguna'),
       discapacidades: selectedDiscapacidades.filter(i => i !== 'Ninguna'),
       medicamentos: selectedMedicamentos.filter(i => i !== 'Ninguno'),
+      region: prevData.region,
     });
   };
 

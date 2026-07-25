@@ -1,13 +1,14 @@
 import { supabase } from '../supabase';
 
 export const authService = {
-  async signUp({ email, password, firstName, lastName, dateOfBirth, gender, enfermedades, discapacidades, medicamentos, habitos }: {
+  async signUp({ email, password, firstName, lastName, dateOfBirth, gender, region, enfermedades, discapacidades, medicamentos, habitos }: {
     email: string;
     password?: string;
     firstName: string;
     lastName: string;
     dateOfBirth: string;
     gender: string;
+    region?: string;
     enfermedades: string[];
     discapacidades: string[];
     medicamentos: string[];
@@ -58,6 +59,7 @@ export const authService = {
       last_name: lastName,
       date_of_birth: dateOfBirth,
       gender: gender,
+      region: region || null,
       base_sensitivity_score: 0
     });
 
@@ -136,6 +138,12 @@ export const authService = {
 
   async upgradeToPartner(userId: string) {
     const { data, error } = await supabase.schema('security').from('users').update({ role_id: 2 }).eq('id', userId).select().single();
+    if (error) throw error;
+    return data;
+  },
+
+  async upgradeToPlus(userId: string) {
+    const { data, error } = await supabase.schema('security').from('users').update({ plan_type: 'plus' }).eq('id', userId).select().single();
     if (error) throw error;
     return data;
   }
