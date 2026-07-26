@@ -1,0 +1,7 @@
+tunnel: c5392f33-bf98-4bd3-97ef-0e421513a6bc
+credentials-file: /home/miguel/.cloudflared/c5392f33-bf98-4bd3-97ef-0e421513a6bc.json
+
+ingress:
+  - hostname: api.marai.app
+    service: http://localhost:5000
+  - service: http_status:404

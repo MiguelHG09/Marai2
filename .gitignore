@@ -31,3 +31,14 @@ Thumbs.db
 .vscode/
 *.tsbuildinfo
 *.log
+*Zone.Identifier
+
+# Python / IA
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv_ia/
+
+# Binarios grandes / instaladores
+*.deb
