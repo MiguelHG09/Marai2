@@ -1,4 +1,4 @@
-export type MetricVariant = 'amber' | 'teal';
+export type MetricVariant = 'amber' | 'teal' | 'purple';
 
 export interface Metric {
   title: string;
@@ -13,7 +13,7 @@ export interface DayClick {
   clicks: number;
 }
 
-export type ServiceCategory = 'Ejercicio' | 'Mindfulness';
+export type ServiceCategory = 'Ejercicio' | 'Mindfulness' | 'Nutrición';
 
 export interface Service {
   id: number;
@@ -36,4 +36,75 @@ export interface ServiceConversion {
   label: string;
   value: number;
   colorKey: 'primaryDark' | 'plusDark' | 'partner';
+}
+
+// ---------- Catálogo ----------
+
+export type ServiceStatus = 'activo' | 'pausado' | 'borrador';
+
+export interface CatalogService {
+  id: number;
+  nombre: string;
+  detalle: string;
+  categoria: ServiceCategory;
+  estado: ServiceStatus;
+  impresiones: number;
+  clics: number;
+}
+
+// ---------- Campañas ----------
+
+export type CampaignStatus = 'activa' | 'por-vencer' | 'finalizada';
+
+export interface ActiveCampaign {
+  id: number;
+  nombre: string;
+  descripcion: string;
+  categoria: ServiceCategory;
+  estado: CampaignStatus;
+  cuponesReclamados: number;
+  cuponesTotales: number;
+  fechaInicio: string;
+  fechaFin: string;
+}
+
+export interface CampaignMetrics {
+  activeCampaigns: Metric;
+  totalReach: Metric;
+  couponsRedeemed: Metric;
+}
+
+export interface CampaignHistoryItem {
+  id: number;
+  nombre: string;
+  categoria: ServiceCategory;
+  periodo: string;
+  cuponesUsados: number;
+  cuponesTotales: number;
+  conversiones: number;
+  estado: 'Finalizada';
+}
+
+// ---------- Mi Plan ----------
+
+export interface PlanFeature {
+  label: string;
+  included: boolean;
+}
+
+export interface PlanOption {
+  id: 'freemium' | 'premium';
+  name: string;
+  price: string;
+  priceNote?: string;
+  features: PlanFeature[];
+  isCurrent: boolean;
+}
+
+export interface PaymentRecord {
+  id: number;
+  fecha: string;
+  concepto: string;
+  monto: string;
+  estado: 'Pagado';
 }

@@ -1,16 +1,12 @@
 import { Colors } from '../../../constants/colors';
-import { Service, ServiceCategory } from '../../../types/dashboard.types';
+import { Service } from '../../../types/dashboard.types';
 import { conversionsByService } from '../../../data/mockData';
+import CategoryTag from '../badges/CategoryTag';
 import styles from './ServicesTable.module.css';
 
 interface ServicesTableProps {
   services: Service[];
 }
-
-const CATEGORY_TOKENS: Record<ServiceCategory, { bg: string; text: string }> = {
-  Ejercicio: { bg: Colors.featureTealBg, text: Colors.primaryDark },
-  Mindfulness: { bg: Colors.plusLight, text: Colors.plusDark }
-};
 
 // Colorea el número de conversiones con el mismo color que su porción en el donut.
 const conversionColor = (serviceId: number): string | undefined => {
@@ -42,30 +38,25 @@ export default function ServicesTable({ services }: ServicesTableProps) {
           </tr>
         </thead>
         <tbody>
-          {services.map((service) => {
-            const tag = CATEGORY_TOKENS[service.categoria];
-            return (
-              <tr key={service.id} className={styles.row} style={{ borderColor: Colors.divider }}>
-                <td className={styles.tdServicio} style={{ color: Colors.textDarkWarm }}>
-                  {service.servicio}
-                </td>
-                <td className={styles.tdCategoria}>
-                  <span className={styles.tag} style={{ backgroundColor: tag.bg, color: tag.text }}>
-                    {service.categoria}
-                  </span>
-                </td>
-                <td className={styles.tdRight} style={{ color: Colors.textDarkWarm }}>
-                  {service.impresiones}
-                </td>
-                <td className={styles.tdRight} style={{ color: Colors.textDarkWarm }}>
-                  {service.clics}
-                </td>
-                <td className={styles.tdRight} style={{ color: conversionColor(service.id), fontWeight: 700 }}>
-                  {service.conversiones}
-                </td>
-              </tr>
-            );
-          })}
+          {services.map((service) => (
+            <tr key={service.id} className={styles.row} style={{ borderColor: Colors.divider }}>
+              <td className={styles.tdServicio} style={{ color: Colors.textDarkWarm }}>
+                {service.servicio}
+              </td>
+              <td className={styles.tdCategoria}>
+                <CategoryTag categoria={service.categoria} />
+              </td>
+              <td className={styles.tdRight} style={{ color: Colors.textDarkWarm }}>
+                {service.impresiones}
+              </td>
+              <td className={styles.tdRight} style={{ color: Colors.textDarkWarm }}>
+                {service.clics}
+              </td>
+              <td className={styles.tdRight} style={{ color: conversionColor(service.id), fontWeight: 700 }}>
+                {service.conversiones}
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

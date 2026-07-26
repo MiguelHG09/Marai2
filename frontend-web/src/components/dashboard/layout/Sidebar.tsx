@@ -1,28 +1,25 @@
-import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Colors } from '../../../constants/colors';
 import styles from './Sidebar.module.css';
 
 interface NavEntry {
-  id: string;
+  path: string;
   label: string;
 }
 
 // nav simple con texto
-// glyph por ítem, patron de src/components/common/icons (ChartIcon, ShieldCheckIcon, etc.) 
+// glyph por ítem, patron de src/components/common/icons (ChartIcon, ShieldCheckIcon, etc.)
 
 const NAV_ITEMS: NavEntry[] = [
-  { id: 'metricas', label: 'Métricas' },
-  { id: 'catalogo', label: 'Catálogo' },
-  { id: 'campanas', label: 'Campañas' },
-  { id: 'mi-plan', label: 'Mi Plan' }
+  { path: '/dashboard', label: 'Métricas' },
+  { path: '/catalogo', label: 'Catálogo' },
+  { path: '/campanas', label: 'Campañas' },
+  { path: '/mi-plan', label: 'Mi Plan' }
 ];
 
-interface SidebarProps {
-  activeItem?: string;
-}
-
-export default function Sidebar({ activeItem = 'metricas' }: SidebarProps) {
-  const [active, setActive] = useState(activeItem);
+export default function Sidebar() {
+  const location = useLocation();
+  const navigate = useNavigate();
 
   return (
     <aside className={styles.sidebar} style={{ backgroundColor: Colors.plusDark }}>
@@ -32,18 +29,18 @@ export default function Sidebar({ activeItem = 'metricas' }: SidebarProps) {
       </div>
 
       <nav className={styles.nav}>
-        {NAV_ITEMS.map(({ id, label }) => {
-          const isActive = active === id;
+        {NAV_ITEMS.map(({ path, label }) => {
+          const isActive = location.pathname === path;
           return (
             <button
-              key={id}
+              key={path}
               type="button"
               className={styles.navItem}
               style={{
                 backgroundColor: isActive ? 'rgba(255, 255, 255, 0.16)' : 'transparent',
                 color: isActive ? Colors.white : 'rgba(255, 255, 255, 0.65)'
               }}
-              onClick={() => setActive(id)}
+              onClick={() => navigate(path)}
             >
               <span>{label}</span>
             </button>
@@ -51,7 +48,12 @@ export default function Sidebar({ activeItem = 'metricas' }: SidebarProps) {
         })}
       </nav>
 
-      <button type="button" className={styles.logout} style={{ color: 'rgba(255, 255, 255, 0.65)' }}>
+      <button
+        type="button"
+        className={styles.logout}
+        style={{ color: 'rgba(255, 255, 255, 0.65)' }}
+        onClick={() => navigate('/login')}
+      >
         Salir
       </button>
     </aside>

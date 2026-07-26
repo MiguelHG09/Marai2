@@ -1,18 +1,3 @@
-.page {
-  display: flex;
-  min-height: 100vh;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
-.content {
-  flex: 1;
-  padding: 2rem 2.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  min-width: 0;
-}
-
 .metricsGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -32,12 +17,6 @@
 
   .chartsSection {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .content {
-    padding: 1.25rem;
   }
 }
 

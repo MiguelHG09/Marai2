@@ -10,10 +10,11 @@ interface MetricCardProps {
   variant: MetricVariant;
 }
 
-// patron CARD_TOKENS en components/common/FeatureCard.tsx
+// Mismo patrón que CARD_TOKENS en components/common/FeatureCard.tsx
 const CARD_TOKENS: Record<MetricVariant, { bg: string; label: string; value: string }> = {
   amber: { bg: Colors.partnerLight, label: Colors.partner, value: Colors.partnerHover },
-  teal: { bg: Colors.featureTealBg, label: Colors.primaryDark, value: Colors.primaryDark }
+  teal: { bg: Colors.featureTealBg, label: Colors.primaryDark, value: Colors.primaryDark },
+  purple: { bg: Colors.plusLight, label: Colors.plusDark, value: Colors.plusDark }
 };
 
 export default function MetricCard({ title, value, change, isPositive, variant }: MetricCardProps) {

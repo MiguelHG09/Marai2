@@ -9,7 +9,8 @@ interface ConversionsChartProps {
 export default function ConversionsChart({ data }: ConversionsChartProps) {
   const total = data.reduce((sum, item) => sum + item.value, 0);
 
-  // gradiente a partir de los % 
+  // Construye un conic-gradient a partir de los porcentajes acumulados —
+  // evita traer una librería de charts solo para un donut.
   let cursor = 0;
   const segments = data.map((item) => {
     const start = cursor;
