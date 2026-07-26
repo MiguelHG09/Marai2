@@ -3,49 +3,50 @@ import jwt
 from typing import Optional
 
 from app.core.config import settings
-from app.services.db_client import get_user_data_for_amai, supabase
-from app.ml.tft_model import amai_model
+from app.services.db_client import obtener_datos_usuario, supabase
+from app.ml.clientes_ia import obtener_indice_amai, obtener_recomendaciones_cortex
 
-app = FastAPI(title="Marai IA Middleware")
+app = FastAPI(title="Middleware IA Marai")
 
-def verify_jwt(authorization: Optional[str] = Header(None)):
-    "Extrae el JWT de la cabecera HTTP, verifica su validez y protege el consumo computacional de la IA."
+def verificar_jwt(authorization: Optional[str] = Header(None)):
     if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="Header de autorización invalido")
+        raise HTTPException(status_code=401, detail="Cabecera invalida")
     
     token = authorization.split(" ")[1]
+    
     try:
-        if token == "prueba_invalid_token":
-            raise HTTPException(status_code=401, detail="Token invalido")
-    except Exception as e:
-        raise HTTPException(status_code=401, detail="Error al verificar token")
-    return token
+        payload = jwt.decode(token, settings.jwt_secret, algorithms=["HS256"])
+        return payload
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token expirado. Inicia sesion nuevamente.")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Token corrupto")
+    except Exception:
+        raise HTTPException(status_code=401, detail="Error de validacion")
 
-@app.post("/api/v1/predict/vibrancy/{user_id}")
-def predict_vibrancy(user_id: str, token: str = Depends(verify_jwt)):
-    # Consigue datos del usuario desde la base 
-    user_data = get_user_data_for_amai(user_id)
+@app.post("/api/v1/prediccion/insights/{id_usuario}")
+def obtener_insights_completos(id_usuario: str, payload: dict = Depends(verificar_jwt)):
+    # 1. Construye el contexto del usuario desde Supabase
+    datos_usuario = obtener_datos_usuario(id_usuario)
     
-    # Mapea los datos a formato numerico como pesos normalizados para la IA
-    tensor_data = [
-        user_data["user_habits_surveys"]["nutrition_score"],
-        user_data["user_habits_surveys"]["mental_detachment_score"],
-        user_data["health_metrics_logs"]["heart_rate"],
-        user_data["health_metrics_logs"]["steps"],
-        user_data["health_metrics_logs"]["sleep_hours"],
-        user_data["mood_tracking_logs"]["mood_score"]
-    ]
+    # 2. Genera el coeficiente de sensibilidad con AMAI
+    indice_vibrancia = obtener_indice_amai(datos_usuario)
     
-    # Pasa al modelo TFT de AMAI estos datos ya normalizados
-    vibrancy_index = amai_model.predict(tensor_data)
+    # 3. Genera el listado de recomendaciones con CORTEX
+    recomendaciones = obtener_recomendaciones_cortex(datos_usuario, indice_vibrancia)
     
-    # Guarda el resultado en la base de datos
+    # 4. Registro de auditoria en base de datos
     try:
         supabase.table("ai_vibrancy_logs").insert({
-            "user_id": user_id,
-            "vibrancy_score": vibrancy_index
+            "user_id": id_usuario,
+            "vibrancy_score": indice_vibrancia
         }).execute()
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error al guardar el indice de vitalidad")
-    
-    return {"user_id": user_id, "vibrancy_index": vibrancy_index, "status": "success"}
+    except Exception:
+        pass 
+        
+    return {
+        "id_usuario": id_usuario,
+        "indice_vibrancia": indice_vibrancia,
+        "recomendaciones": recomendaciones,
+        "estado": "exito"
+    }
