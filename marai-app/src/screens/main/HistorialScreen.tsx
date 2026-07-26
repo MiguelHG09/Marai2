@@ -25,28 +25,32 @@ type PeriodKey = '7d' | '30d' | '3m';
 const MOCK_PATRON =
   '"Los jueves por la mañana sueles estresarte más. ¿Probamos una rutina previa?"';
 
-// Mini gráfica de barras SVG-free con Views
+// Mini gráfica de barras SVG-free con Views y diseño 100% responsive
 const BarChart = ({ data }: { data: { days: string[]; values: number[] } }) => {
-  const max = Math.max(...data.values);
-  const chartWidth = width - Theme.spacing.lg * 2 - Theme.spacing.lg * 2 - 24;
-  const barWidth = (chartWidth / data.days.length) * 0.6;
+  const max = Math.max(...data.values, 1);
 
   return (
     <View style={chartStyles.container}>
       {data.days.map((day, i) => {
-        const barHeight = (data.values[i] / max) * 100;
+        const barPercent = Math.min(Math.max((data.values[i] / max) * 100, 8), 100);
         return (
           <View key={`${day}-${i}`} style={chartStyles.barColumn}>
-            <Text style={chartStyles.value}>{data.values[i]}</Text>
+            <Text style={chartStyles.value} numberOfLines={1}>{Math.round(data.values[i])}</Text>
             <View style={chartStyles.barWrapper}>
               <View
                 style={[
                   chartStyles.bar,
-                  { height: barHeight, width: barWidth, backgroundColor: i === data.values.indexOf(max) ? Colors.primary : Colors.primaryLight },
+                  {
+                    height: `${barPercent}%`,
+                    width: '60%',
+                    maxWidth: 24,
+                    minWidth: 14,
+                    backgroundColor: i === data.values.indexOf(max) ? Colors.primary : Colors.primaryLight,
+                  },
                 ]}
               />
             </View>
-            <Text style={chartStyles.label}>{day}</Text>
+            <Text style={chartStyles.label} numberOfLines={1}>{day}</Text>
           </View>
         );
       })}
@@ -58,18 +62,23 @@ const chartStyles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    justifyContent: 'space-around',
-    height: 130,
-    marginVertical: Theme.spacing.md,
+    justifyContent: 'space-between',
+    height: 160,
+    paddingTop: 16,
+    paddingHorizontal: 4,
+    marginVertical: Theme.spacing.sm,
   },
   barColumn: {
     alignItems: 'center',
     flex: 1,
+    height: '100%',
   },
   barWrapper: {
     flex: 1,
+    width: '100%',
     justifyContent: 'flex-end',
     alignItems: 'center',
+    marginVertical: 4,
   },
   bar: {
     borderRadius: Theme.radius.sm,
@@ -77,13 +86,12 @@ const chartStyles = StyleSheet.create({
   },
   value: {
     fontFamily: Theme.fonts.bold,
-    fontSize: Theme.fontSize.xs,
+    fontSize: 11,
     color: Colors.primary,
-    marginBottom: 2,
   },
   label: {
     fontFamily: Theme.fonts.regular,
-    fontSize: 9,
+    fontSize: 10,
     color: Colors.textMuted,
     marginTop: 4,
   },
@@ -314,24 +322,27 @@ const styles = StyleSheet.create({
   chartCard: { marginBottom: Theme.spacing.md, padding: Theme.spacing.md },
   statsRow: {
     flexDirection: 'row',
-    gap: Theme.spacing.sm,
+    gap: 8,
     marginBottom: Theme.spacing.md,
   },
   statCard: {
     flex: 1,
-    padding: Theme.spacing.md,
+    paddingVertical: Theme.spacing.md,
+    paddingHorizontal: 4,
     alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: 0,
   },
   statLabel: {
     fontFamily: Theme.fonts.semiBold,
-    fontSize: Theme.fontSize.xs,
+    fontSize: 11,
     color: Colors.textMuted,
-    marginBottom: Theme.spacing.xs,
+    marginBottom: 4,
     textAlign: 'center',
   },
   statValue: {
     fontFamily: Theme.fonts.extraBold,
-    fontSize: Theme.fontSize.lg,
+    fontSize: 16,
     color: Colors.plus,
     textAlign: 'center',
   },

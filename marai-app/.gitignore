@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+package-lock.json.temporary
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Entorno y secretos
+.env
+.env.local
+*.env
+
+# Sistema y logs
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo

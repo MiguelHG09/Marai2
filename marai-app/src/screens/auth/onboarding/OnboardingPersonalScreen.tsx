@@ -74,7 +74,7 @@ export default function OnboardingPersonalScreen({ navigation }: Props) {
   const [region, setRegion] = useState('');
   
   // Date Picker states
-  const [date, setDate] = useState(new Date());
+  const [date, setDate] = useState(new Date(2000, 0, 1)); // Fecha inicial en el año 2000 para facilitar navegación
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [dateSelected, setDateSelected] = useState(false);
 
@@ -201,7 +201,7 @@ export default function OnboardingPersonalScreen({ navigation }: Props) {
               <DateTimePicker
                 value={date}
                 mode="date"
-                display="default"
+                display="spinner"
                 onValueChange={(event: any, selectedDate?: Date) => handleDateChange(selectedDate)}
                 onDismiss={handleDismiss}
                 maximumDate={new Date()}
