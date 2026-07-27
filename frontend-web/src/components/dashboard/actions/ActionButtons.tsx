@@ -14,11 +14,7 @@ export default function ActionButtons({ onAddService, onEditService, onConfigure
     <div className={styles.panel} style={{ backgroundColor: Colors.plusPastel, border: `1px solid ${Colors.plusLight}` }}>
       <div className={styles.message}>
         <WarningIcon color={Colors.partner} size={16} />
-        <p style={{ color: Colors.textSecondary }}>
-          <strong style={{ color: Colors.plusDark }}>Gestión de catálogo</strong>
-          <br />
-          Categoría clínica obligatoria al crear — sin esto no aparece en recomendaciones.
-        </p>
+        
       </div>
 
       <div className={styles.actions}>
@@ -28,9 +24,7 @@ export default function ActionButtons({ onAddService, onEditService, onConfigure
         <Button color="purple" variant="outline" size="sm" onClick={onEditService}>
           Editar servicio
         </Button>
-        <Button color="purple" variant="outline" size="sm" onClick={onConfigureBudget}>
-          Configurar presupuesto
-        </Button>
+      
       </div>
     </div>
   );

@@ -37,15 +37,13 @@ export default function CatalogPage() {
             <Button color="purple" variant="outline" size="sm">
               Exportar catálogo
             </Button>
+            <Button color="purple" variant="outline" size="sm" /*onClick={onConfigureBudget}*/>
+              Configurar presupuesto
+            </Button>
+            
           </>
         }
       />
-
-      <AlertBanner title="Categoría Clínica obligatoria en cada servicio">
-        Sin esta etiqueta, el algoritmo de Marai{' '}
-        <strong style={{ color: Colors.textDarkWarm }}>no recomendará tu servicio a ningún usuario</strong>.
-        Asegúrate de asignarla al crear o editar cada servicio.
-      </AlertBanner>
 
       <CatalogTable
         services={services}
@@ -58,7 +56,7 @@ export default function CatalogPage() {
         Mostrando {services.length} de {services.length} servicios
       </p>
 
-      <ActionButtons onAddService={() => setShowAddModal(true)} />
+      {/*<ActionButtons onAddService={() => setShowAddModal(true)} />*/}
 
       {showAddModal && <AddServiceModal onClose={() => setShowAddModal(false)} />}
     </DashboardShell>
