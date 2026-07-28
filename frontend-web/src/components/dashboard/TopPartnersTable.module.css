@@ -1,0 +1,65 @@
+.card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  border: 1px solid #E5E7EB;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 1.5rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.td {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #F3F4F6;
+  font-size: 0.9rem;
+}
+
+.tr:last-child .td {
+  border-bottom: none;
+}
+
+.rank {
+  color: #5DCAA5;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.partnerName {
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.category {
+  color: #6B7280;
+}
+
+.qrs {
+  font-weight: 700;
+  color: #4B5563;
+}
+
+.commission {
+  font-weight: 800;
+  color: #1F2937;
+}

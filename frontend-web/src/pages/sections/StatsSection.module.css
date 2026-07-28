@@ -1,0 +1,59 @@
+.section {
+  padding: 33px 80px;
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  border-style: solid;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+}
+
+.label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.divider {
+  width: 1px;
+  height: 67.5px;
+}
+
+@media (max-width: 1279px) {
+  .section {
+    padding: 32px 40px;
+  }
+
+  .row {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .row {
+    gap: 24px 32px;
+  }
+
+  .divider {
+    display: none;
+  }
+}

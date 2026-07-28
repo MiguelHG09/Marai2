@@ -1,0 +1,31 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  padding: 80px;
+}
+
+.grid {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+}
+
+@media (max-width: 1279px) {
+  .section {
+    padding: 64px 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 20px;
+    gap: 40px;
+  }
+
+  .grid {
+    flex-direction: column;
+  }
+}

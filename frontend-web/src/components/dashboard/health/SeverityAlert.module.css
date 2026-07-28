@@ -1,0 +1,34 @@
+.alertBox {
+  background-color: #FFFBEB;
+  border: 1px solid #FEF3C7;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-top: 2rem;
+}
+
+.icon {
+  color: #F59E0B;
+  font-size: 1.25rem;
+  margin-top: 2px;
+}
+
+.text {
+  font-size: 0.9rem;
+  color: #4B5563;
+  line-height: 1.6;
+}
+
+.bold {
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.link {
+  color: #4B5563;
+  text-decoration: underline;
+  text-decoration-color: #9CA3AF;
+  text-underline-offset: 4px;
+}

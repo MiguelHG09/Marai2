@@ -1,0 +1,40 @@
+.container {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  border: 1px solid #E5E7EB;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.tableHeaderRow {
+  display: flex;
+  background-color: #F9FAFB;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.col {
+  flex: 1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.col:first-child { text-align: left; flex: 0.5; }
+.col:nth-child(2) { text-align: left; flex: 1.5; }
+.col:last-child { text-align: right; }
