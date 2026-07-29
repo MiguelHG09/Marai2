@@ -73,7 +73,7 @@ class AMAI_TFT_Model:
             
         except Exception as e:
             # Log de diagnóstico agresivo para ver exactamente qué falló
-            print(f"🔥 ERROR FATAL EN PREDICCIÓN: {e}")
+            print(f"ERROR FATAL EN PREDICCIÓN: {e}")
             print(f"Datos recibidos que causaron el error: {tensor_data}")
             return 50.0 # Valor seguro de fallback
             
