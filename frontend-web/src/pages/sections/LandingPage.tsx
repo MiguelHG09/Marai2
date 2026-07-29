@@ -12,9 +12,10 @@ export default function LandingPage() {
       <Navbar />
       <main>
         <HeroSection />
+        {/* 
         <FeaturesSection />
         <StatsSection />
-        <BenefitsSection />
+        <BenefitsSection />*/}
       </main>
       <Footer />
     </>

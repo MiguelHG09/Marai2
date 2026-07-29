@@ -36,9 +36,9 @@ export default function HeroSection() {
           <Button to="/registro" color="purple" variant="solid" size="lg">
             Registrar mi negocio
           </Button>
-          <Button color="purple" variant="outline" size="lg" onClick={scrollToBenefits}>
+          {/*<Button color="purple" variant="outline" size="lg" onClick={scrollToBenefits}>
             Ver beneficios
-          </Button>
+          </Button>*/}
         </div>
 
         <div className={styles.checksRow}>

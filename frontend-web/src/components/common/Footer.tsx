@@ -22,12 +22,13 @@ export default function Footer() {
         <span className={styles.staticLink} style={{ color: Colors.textDisabledWarm }}>
           Privacidad
         </span>
+        {/* 
         <Link to="/login" className={styles.loginLink} style={{ color: Colors.plus }}>
           Iniciar sesión
         </Link>
-        <Button to="/registro" color="purple" variant="solid" size="sm">
+        <Button to="/login" color="purple" variant="solid" size="sm">
           Soy Partner
-        </Button>
+        </Button>*/}
       </div>
     </footer>
   );

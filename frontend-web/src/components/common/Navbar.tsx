@@ -15,13 +15,13 @@ export default function Navbar() {
     >
       <Logo size="header" />
 
-      <nav className={styles.links} style={{ color: Colors.textBodyWarm }}>
+      {/*<nav className={styles.links} style={{ color: Colors.textBodyWarm }}>
         <span>Para Empresas</span>
         <span>Para Negocios</span>
-      </nav>
+      </nav>*/}
 
       <div className={styles.ctaDesktop}>
-        <Button to="/registro" color="purple" variant="solid" size="sm">
+        <Button to="/login" color="purple" variant="solid" size="sm">
           Soy Partner
         </Button>
       </div>
