@@ -1041,3 +1041,431 @@
 {"_e":"metro:client_log","_t":1785016649921,"level":"log","data":["[DEBUG] Found master_diseases:","[]"]}
 {"_e":"metro:client_log","_t":1785016649926,"level":"warn","data":["[DEBUG] diseaseList empty! Check DB schema matching."]}
 {"_e":"metro:client_log","_t":1785016650262,"level":"log","data":["[DEBUG] Found master meds:","[]"]}
+{"_e":"root:init","_t":1785308304776,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785308304776,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785308304778,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785308305134,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785308305276,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785308305408,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785308307343,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785308318688,"id":"5","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785308318689,"id":"5","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785308318693,"id":"5","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785308318934,"id":"5","progress":0.010000000000000002,"total":1,"current":1}
+{"_e":"metro:bundling:progress","_t":1785308319034,"id":"5","progress":0.09,"total":9,"current":3}
+{"_e":"metro:bundling:progress","_t":1785308319248,"id":"5","progress":0.16000000000000003,"total":9,"current":4}
+{"_e":"metro:bundling:progress","_t":1785308319348,"id":"5","progress":0.16000000000000003,"total":104,"current":31}
+{"_e":"metro:bundling:progress","_t":1785308319449,"id":"5","progress":0.16000000000000003,"total":208,"current":61}
+{"_e":"metro:bundling:progress","_t":1785308319550,"id":"5","progress":0.16000000000000003,"total":246,"current":93}
+{"_e":"metro:bundling:progress","_t":1785308319650,"id":"5","progress":0.17728531855955676,"total":266,"current":112}
+{"_e":"metro:bundling:progress","_t":1785308319750,"id":"5","progress":0.19419706980752657,"total":295,"current":130}
+{"_e":"metro:bundling:progress","_t":1785308319851,"id":"5","progress":0.2575183782579639,"total":335,"current":170}
+{"_e":"metro:bundling:progress","_t":1785308319952,"id":"5","progress":0.29266326256382696,"total":427,"current":231}
+{"_e":"metro:bundling:progress","_t":1785308320052,"id":"5","progress":0.2946938775510204,"total":455,"current":247}
+{"_e":"metro:bundling:progress","_t":1785308320152,"id":"5","progress":0.3496000251952633,"total":504,"current":298}
+{"_e":"metro:bundling:progress","_t":1785308320252,"id":"5","progress":0.39585990900695267,"total":569,"current":358}
+{"_e":"metro:bundling:progress","_t":1785308320352,"id":"5","progress":0.4257767691151458,"total":636,"current":415}
+{"_e":"metro:bundling:progress","_t":1785308320452,"id":"5","progress":0.4257767691151458,"total":732,"current":466}
+{"_e":"metro:bundling:progress","_t":1785308320552,"id":"5","progress":0.4398507342478993,"total":772,"current":512}
+{"_e":"metro:bundling:progress","_t":1785308320657,"id":"5","progress":0.5242493190193879,"total":790,"current":572}
+{"_e":"metro:bundling:progress","_t":1785308320758,"id":"5","progress":0.5584653447595826,"total":835,"current":624}
+{"_e":"metro:bundling:progress","_t":1785308320857,"id":"5","progress":0.5923810124984219,"total":890,"current":685}
+{"_e":"metro:bundling:progress","_t":1785308320957,"id":"5","progress":0.5945517210761855,"total":961,"current":741}
+{"_e":"metro:bundling:progress","_t":1785308321057,"id":"5","progress":0.6335190290911902,"total":985,"current":784}
+{"_e":"metro:bundling:progress","_t":1785308321158,"id":"5","progress":0.6521203388762913,"total":1008,"current":814}
+{"_e":"metro:bundling:progress","_t":1785308321258,"id":"5","progress":0.7181561550623102,"total":1016,"current":861}
+{"_e":"metro:bundling:progress","_t":1785308321358,"id":"5","progress":0.7583159726196744,"total":1045,"current":910}
+{"_e":"metro:bundling:progress","_t":1785308321458,"id":"5","progress":0.8149366774827215,"total":1059,"current":956}
+{"_e":"metro:bundling:progress","_t":1785308321558,"id":"5","progress":0.8335013717421125,"total":1080,"current":986}
+{"_e":"metro:bundling:progress","_t":1785308321659,"id":"5","progress":0.8482934360720487,"total":1089,"current":1003}
+{"_e":"metro:bundling:progress","_t":1785308321758,"id":"5","progress":0.8916878296949604,"total":1095,"current":1034}
+{"_e":"metro:bundling:progress","_t":1785308321858,"id":"5","progress":0.9210500373089768,"total":1117,"current":1072}
+{"_e":"metro:bundling:progress","_t":1785308321958,"id":"5","progress":0.9445036197495454,"total":1137,"current":1105}
+{"_e":"metro:bundling:progress","_t":1785308322058,"id":"5","progress":0.9669731718951271,"total":1141,"current":1122}
+{"_e":"metro:bundling:progress","_t":1785308322159,"id":"5","progress":0.989592438563327,"total":1150,"current":1144}
+{"_e":"metro:bundling:progress","_t":1785308322259,"id":"5","progress":0.9947984483506945,"total":1152,"current":1149}
+{"_e":"metro:bundling:progress","_t":1785308322444,"id":"5","progress":0.9965307918595678,"total":1152,"current":1150}
+{"_e":"metro:bundling:progress","_t":1785308322565,"id":"5","progress":0.9982854696680388,"total":1166,"current":1165}
+{"_e":"metro:bundling:progress","_t":1785308322665,"id":"5","progress":0.999,"total":1166,"current":1166}
+{"_e":"metro:bundling:done","_t":1785308322778,"id":"5","total":1166,"ms":4089.267526}
+{"_e":"root:init","_t":1785309138855,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785309138855,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785309138857,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785309139245,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785309139488,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785309139660,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785309141679,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785309146073,"id":"1","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785309146074,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785309146076,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785309146410,"id":"1","progress":0.010000000000000002,"total":1,"current":1}
+{"_e":"metro:bundling:progress","_t":1785309146510,"id":"1","progress":0.09,"total":9,"current":3}
+{"_e":"metro:bundling:progress","_t":1785309146728,"id":"1","progress":0.16000000000000003,"total":9,"current":4}
+{"_e":"metro:bundling:progress","_t":1785309146828,"id":"1","progress":0.16000000000000003,"total":91,"current":35}
+{"_e":"metro:bundling:progress","_t":1785309146930,"id":"1","progress":0.16000000000000003,"total":199,"current":66}
+{"_e":"metro:bundling:progress","_t":1785309147032,"id":"1","progress":0.16000000000000003,"total":246,"current":94}
+{"_e":"metro:bundling:progress","_t":1785309147132,"id":"1","progress":0.16000000000000003,"total":275,"current":110}
+{"_e":"metro:bundling:progress","_t":1785309147232,"id":"1","progress":0.18653215748170549,"total":301,"current":130}
+{"_e":"metro:bundling:progress","_t":1785309147332,"id":"1","progress":0.2671379876278248,"total":356,"current":184}
+{"_e":"metro:bundling:progress","_t":1785309147432,"id":"1","progress":0.2862750021835968,"total":428,"current":229}
+{"_e":"metro:bundling:progress","_t":1785309147532,"id":"1","progress":0.3347637258005095,"total":439,"current":254}
+{"_e":"metro:bundling:progress","_t":1785309147632,"id":"1","progress":0.37869822485207105,"total":507,"current":312}
+{"_e":"metro:bundling:progress","_t":1785309147732,"id":"1","progress":0.38635590636141864,"total":584,"current":363}
+{"_e":"metro:bundling:progress","_t":1785309147832,"id":"1","progress":0.4251530547066164,"total":638,"current":416}
+{"_e":"metro:bundling:progress","_t":1785309147933,"id":"1","progress":0.43874040372410206,"total":699,"current":463}
+{"_e":"metro:bundling:progress","_t":1785309148033,"id":"1","progress":0.5090693495253994,"total":719,"current":513}
+{"_e":"metro:bundling:progress","_t":1785309148133,"id":"1","progress":0.5441457244054647,"total":770,"current":568}
+{"_e":"metro:bundling:progress","_t":1785309148233,"id":"1","progress":0.611705232569206,"total":794,"current":621}
+{"_e":"metro:bundling:progress","_t":1785309148333,"id":"1","progress":0.6311112190265755,"total":861,"current":684}
+{"_e":"metro:bundling:progress","_t":1785309148433,"id":"1","progress":0.6311112190265755,"total":936,"current":732}
+{"_e":"metro:bundling:progress","_t":1785309148534,"id":"1","progress":0.6311112190265755,"total":962,"current":760}
+{"_e":"metro:bundling:progress","_t":1785309148634,"id":"1","progress":0.6742679621918171,"total":984,"current":808}
+{"_e":"metro:bundling:progress","_t":1785309148734,"id":"1","progress":0.7378369493754108,"total":1014,"current":871}
+{"_e":"metro:bundling:progress","_t":1785309148834,"id":"1","progress":0.7838013450555844,"total":1029,"current":911}
+{"_e":"metro:bundling:progress","_t":1785309148935,"id":"1","progress":0.8074183283349741,"total":1045,"current":939}
+{"_e":"metro:bundling:progress","_t":1785309149034,"id":"1","progress":0.813698241534863,"total":1072,"current":967}
+{"_e":"metro:bundling:progress","_t":1785309149136,"id":"1","progress":0.8633435711329596,"total":1087,"current":1010}
+{"_e":"metro:bundling:progress","_t":1785309149241,"id":"1","progress":0.8974163525685922,"total":1101,"current":1043}
+{"_e":"metro:bundling:progress","_t":1785309149341,"id":"1","progress":0.9256246008679899,"total":1108,"current":1066}
+{"_e":"metro:bundling:progress","_t":1785309149442,"id":"1","progress":0.9459325292125071,"total":1131,"current":1100}
+{"_e":"metro:bundling:progress","_t":1785309149541,"id":"1","progress":0.9738801011766821,"total":1141,"current":1126}
+{"_e":"metro:bundling:progress","_t":1785309149641,"id":"1","progress":0.987820905250526,"total":1146,"current":1139}
+{"_e":"metro:bundling:progress","_t":1785309149743,"id":"1","progress":0.9912930322938273,"total":1146,"current":1141}
+{"_e":"metro:bundling:progress","_t":1785309149843,"id":"1","progress":0.9930615994402178,"total":1151,"current":1147}
+{"_e":"metro:bundling:progress","_t":1785309149944,"id":"1","progress":0.9947984483506945,"total":1152,"current":1149}
+{"_e":"metro:bundling:progress","_t":1785309149999,"id":"1","progress":0.9965307918595678,"total":1152,"current":1150}
+{"_e":"metro:bundling:progress","_t":1785309150107,"id":"1","progress":0.999,"total":1155,"current":1155}
+{"_e":"metro:bundling:progress","_t":1785309150207,"id":"1","progress":0.999,"total":1166,"current":1166}
+{"_e":"metro:bundling:done","_t":1785309150311,"id":"1","total":1166,"ms":4237.773024}
+{"_e":"metro:client_log","_t":1785309333880,"level":"warn","data":["AMAI falló, usando cálculo local temporal."]}
+{"_e":"metro:client_log","_t":1785309338459,"level":"warn","data":["AMAI falló, usando cálculo local temporal."]}
+{"_e":"metro:client_log","_t":1785309344251,"level":"warn","data":["AMAI falló, usando cálculo local temporal."]}
+{"_e":"metro:client_log","_t":1785309425651,"level":"warn","data":["AMAI falló, usando cálculo local temporal."]}
+{"_e":"root:init","_t":1785309586573,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785309586573,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785309586574,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785309586908,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785309587041,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785309587165,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785309588985,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785309592597,"id":"1","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785309592598,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785309592600,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785309592841,"id":"1","progress":0.010000000000000002,"total":1,"current":1}
+{"_e":"metro:bundling:progress","_t":1785309592942,"id":"1","progress":0.05536332179930796,"total":17,"current":4}
+{"_e":"metro:bundling:progress","_t":1785309593044,"id":"1","progress":0.05536332179930796,"total":111,"current":8}
+{"_e":"metro:bundling:progress","_t":1785309593144,"id":"1","progress":0.05536332179930796,"total":125,"current":12}
+{"_e":"metro:bundling:progress","_t":1785309593244,"id":"1","progress":0.05536332179930796,"total":145,"current":18}
+{"_e":"metro:bundling:progress","_t":1785309593349,"id":"1","progress":0.05536332179930796,"total":184,"current":37}
+{"_e":"metro:bundling:progress","_t":1785309593449,"id":"1","progress":0.06605380382566162,"total":214,"current":55}
+{"_e":"metro:bundling:progress","_t":1785309593549,"id":"1","progress":0.15509607787600066,"total":259,"current":102}
+{"_e":"metro:bundling:progress","_t":1785309593649,"id":"1","progress":0.21990856834227074,"total":322,"current":151}
+{"_e":"metro:bundling:progress","_t":1785309593750,"id":"1","progress":0.30966312258573714,"total":363,"current":202}
+{"_e":"metro:bundling:progress","_t":1785309593850,"id":"1","progress":0.3523696336606826,"total":438,"current":260}
+{"_e":"metro:bundling:progress","_t":1785309593950,"id":"1","progress":0.36998961497923,"total":508,"current":309}
+{"_e":"metro:bundling:progress","_t":1785309594050,"id":"1","progress":0.4337303686789932,"total":536,"current":353}
+{"_e":"metro:bundling:progress","_t":1785309594150,"id":"1","progress":0.5272591510429349,"total":555,"current":403}
+{"_e":"metro:bundling:progress","_t":1785309594251,"id":"1","progress":0.5794163510804188,"total":603,"current":459}
+{"_e":"metro:bundling:progress","_t":1785309594350,"id":"1","progress":0.5794163510804188,"total":683,"current":506}
+{"_e":"metro:bundling:progress","_t":1785309594450,"id":"1","progress":0.5794163510804188,"total":704,"current":535}
+{"_e":"metro:bundling:progress","_t":1785309594550,"id":"1","progress":0.6102860231521103,"total":745,"current":582}
+{"_e":"metro:bundling:progress","_t":1785309594650,"id":"1","progress":0.6698074325290483,"total":771,"current":631}
+{"_e":"metro:bundling:progress","_t":1785309594751,"id":"1","progress":0.6808282171370332,"total":812,"current":670}
+{"_e":"metro:bundling:progress","_t":1785309594852,"id":"1","progress":0.6808282171370332,"total":871,"current":704}
+{"_e":"metro:bundling:progress","_t":1785309594952,"id":"1","progress":0.6808282171370332,"total":892,"current":731}
+{"_e":"metro:bundling:progress","_t":1785309595052,"id":"1","progress":0.7276749793962333,"total":905,"current":772}
+{"_e":"metro:bundling:progress","_t":1785309595152,"id":"1","progress":0.7276749793962333,"total":999,"current":830}
+{"_e":"metro:bundling:progress","_t":1785309595252,"id":"1","progress":0.7299462720331793,"total":1030,"current":880}
+{"_e":"metro:bundling:progress","_t":1785309595352,"id":"1","progress":0.7489527469648005,"total":1070,"current":926}
+{"_e":"metro:bundling:progress","_t":1785309595453,"id":"1","progress":0.8262928161982328,"total":1077,"current":979}
+{"_e":"metro:bundling:progress","_t":1785309595554,"id":"1","progress":0.8914953262422687,"total":1093,"current":1032}
+{"_e":"metro:bundling:progress","_t":1785309595654,"id":"1","progress":0.9307190108858797,"total":1106,"current":1067}
+{"_e":"metro:bundling:progress","_t":1785309595754,"id":"1","progress":0.9616091909410235,"total":1135,"current":1113}
+{"_e":"metro:bundling:progress","_t":1785309595854,"id":"1","progress":0.987810301100284,"total":1145,"current":1138}
+{"_e":"metro:bundling:progress","_t":1785309595955,"id":"1","progress":0.9913006067912276,"total":1147,"current":1142}
+{"_e":"metro:bundling:progress","_t":1785309596074,"id":"1","progress":0.9930736139141529,"total":1153,"current":1149}
+{"_e":"metro:bundling:progress","_t":1785309596175,"id":"1","progress":0.999,"total":1166,"current":1166}
+{"_e":"metro:bundling:done","_t":1785309596333,"id":"1","total":1166,"ms":3735.516711}
+{"_e":"metro:client_log","_t":1785309617731,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785309625528,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"root:init","_t":1785310809219,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785310809220,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785310809222,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785310809627,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785310809864,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785310810090,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785310811997,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785310820530,"id":"1","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785310820531,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785310820533,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785310820838,"id":"1","progress":0.010000000000000002,"total":1,"current":1}
+{"_e":"metro:bundling:progress","_t":1785310820937,"id":"1","progress":0.0625,"total":16,"current":4}
+{"_e":"metro:bundling:progress","_t":1785310821072,"id":"1","progress":0.09765625,"total":16,"current":5}
+{"_e":"metro:bundling:progress","_t":1785310821172,"id":"1","progress":0.19140625,"total":16,"current":7}
+{"_e":"metro:bundling:progress","_t":1785310821230,"id":"1","progress":0.25,"total":16,"current":8}
+{"_e":"metro:bundling:progress","_t":1785310821330,"id":"1","progress":0.25,"total":84,"current":26}
+{"_e":"metro:bundling:progress","_t":1785310821464,"id":"1","progress":0.25,"total":190,"current":44}
+{"_e":"metro:bundling:progress","_t":1785310821565,"id":"1","progress":0.25,"total":236,"current":94}
+{"_e":"metro:bundling:progress","_t":1785310821666,"id":"1","progress":0.25,"total":271,"current":111}
+{"_e":"metro:bundling:progress","_t":1785310821767,"id":"1","progress":0.25,"total":293,"current":122}
+{"_e":"metro:bundling:progress","_t":1785310821869,"id":"1","progress":0.25,"total":320,"current":151}
+{"_e":"metro:bundling:progress","_t":1785310821969,"id":"1","progress":0.2656435123068835,"total":357,"current":184}
+{"_e":"metro:bundling:progress","_t":1785310822071,"id":"1","progress":0.3562886845742443,"total":387,"current":231}
+{"_e":"metro:bundling:progress","_t":1785310822171,"id":"1","progress":0.3562886845742443,"total":437,"current":252}
+{"_e":"metro:bundling:progress","_t":1785310822271,"id":"1","progress":0.38777777320622586,"total":493,"current":307}
+{"_e":"metro:bundling:progress","_t":1785310822371,"id":"1","progress":0.40761581267166214,"total":567,"current":362}
+{"_e":"metro:bundling:progress","_t":1785310822471,"id":"1","progress":0.4278311775641786,"total":636,"current":416}
+{"_e":"metro:bundling:progress","_t":1785310822572,"id":"1","progress":0.42989940491016015,"total":697,"current":457}
+{"_e":"metro:bundling:progress","_t":1785310822673,"id":"1","progress":0.52104704223336,"total":719,"current":519}
+{"_e":"metro:bundling:progress","_t":1785310822773,"id":"1","progress":0.5476380959006443,"total":777,"current":575}
+{"_e":"metro:bundling:progress","_t":1785310822873,"id":"1","progress":0.6246097814776275,"total":806,"current":637}
+{"_e":"metro:bundling:progress","_t":1785310822973,"id":"1","progress":0.6246097814776275,"total":914,"current":698}
+{"_e":"metro:bundling:progress","_t":1785310823073,"id":"1","progress":0.6246097814776275,"total":962,"current":752}
+{"_e":"metro:bundling:progress","_t":1785310823173,"id":"1","progress":0.6533754510407367,"total":986,"current":797}
+{"_e":"metro:bundling:progress","_t":1785310823273,"id":"1","progress":0.7310755925912958,"total":1014,"current":867}
+{"_e":"metro:bundling:progress","_t":1785310823378,"id":"1","progress":0.7622633136094674,"total":1040,"current":908}
+{"_e":"metro:bundling:progress","_t":1785310823478,"id":"1","progress":0.7961092191637393,"total":1058,"current":944}
+{"_e":"metro:bundling:progress","_t":1785310823578,"id":"1","progress":0.8265994755381403,"total":1079,"current":981}
+{"_e":"metro:bundling:progress","_t":1785310823679,"id":"1","progress":0.849222787575257,"total":1096,"current":1010}
+{"_e":"metro:bundling:progress","_t":1785310823780,"id":"1","progress":0.8882045442782465,"total":1112,"current":1048}
+{"_e":"metro:bundling:progress","_t":1785310823880,"id":"1","progress":0.9299697192116192,"total":1122,"current":1082}
+{"_e":"metro:bundling:progress","_t":1785310823980,"id":"1","progress":0.9599866877109966,"total":1138,"current":1115}
+{"_e":"metro:bundling:progress","_t":1785310824080,"id":"1","progress":0.9774214831906333,"total":1145,"current":1132}
+{"_e":"metro:bundling:progress","_t":1785310824180,"id":"1","progress":0.989592438563327,"total":1150,"current":1144}
+{"_e":"metro:bundling:progress","_t":1785310824280,"id":"1","progress":0.9947984483506945,"total":1152,"current":1149}
+{"_e":"metro:bundling:progress","_t":1785310824437,"id":"1","progress":0.9965307918595678,"total":1152,"current":1150}
+{"_e":"metro:bundling:progress","_t":1785310824537,"id":"1","progress":0.9982691478795375,"total":1155,"current":1154}
+{"_e":"metro:bundling:progress","_t":1785310824673,"id":"1","progress":0.999,"total":1166,"current":1166}
+{"_e":"metro:bundling:done","_t":1785310824829,"id":"1","total":1166,"ms":4299.012892}
+{"_e":"metro:client_log","_t":1785310845400,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785310851207,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785310854211,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785310856483,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"root:init","_t":1785311018989,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785311018990,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785311018991,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785311019310,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785311019441,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785311019561,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785311021375,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785311026921,"id":"1","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785311026921,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785311026923,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785311027175,"id":"1","progress":0.010000000000000002,"total":1,"current":1}
+{"_e":"metro:bundling:progress","_t":1785311027276,"id":"1","progress":0.09972299168975068,"total":19,"current":6}
+{"_e":"metro:bundling:progress","_t":1785311027363,"id":"1","progress":0.13573407202216065,"total":19,"current":7}
+{"_e":"metro:bundling:progress","_t":1785311027463,"id":"1","progress":0.13573407202216065,"total":126,"current":12}
+{"_e":"metro:bundling:progress","_t":1785311027566,"id":"1","progress":0.13573407202216065,"total":131,"current":16}
+{"_e":"metro:bundling:progress","_t":1785311027670,"id":"1","progress":0.13573407202216065,"total":179,"current":35}
+{"_e":"metro:bundling:progress","_t":1785311027773,"id":"1","progress":0.13573407202216065,"total":210,"current":49}
+{"_e":"metro:bundling:progress","_t":1785311027872,"id":"1","progress":0.13573407202216065,"total":249,"current":87}
+{"_e":"metro:bundling:progress","_t":1785311027973,"id":"1","progress":0.25,"total":294,"current":147}
+{"_e":"metro:bundling:progress","_t":1785311028074,"id":"1","progress":0.32787389754175267,"total":365,"current":209}
+{"_e":"metro:bundling:progress","_t":1785311028175,"id":"1","progress":0.347936885472191,"total":434,"current":256}
+{"_e":"metro:bundling:progress","_t":1785311028275,"id":"1","progress":0.38669585481251323,"total":476,"current":296}
+{"_e":"metro:bundling:progress","_t":1785311028375,"id":"1","progress":0.4115343538625845,"total":530,"current":340}
+{"_e":"metro:bundling:progress","_t":1785311028475,"id":"1","progress":0.5083638519985925,"total":554,"current":395}
+{"_e":"metro:bundling:progress","_t":1785311028575,"id":"1","progress":0.584458906415535,"total":569,"current":435}
+{"_e":"metro:bundling:progress","_t":1785311028676,"id":"1","progress":0.5909765625000001,"total":640,"current":492}
+{"_e":"metro:bundling:progress","_t":1785311028777,"id":"1","progress":0.5909765625000001,"total":699,"current":529}
+{"_e":"metro:bundling:progress","_t":1785311028877,"id":"1","progress":0.6143170197224251,"total":740,"current":580}
+{"_e":"metro:bundling:progress","_t":1785311028977,"id":"1","progress":0.6576427572162662,"total":767,"current":622}
+{"_e":"metro:bundling:progress","_t":1785311029078,"id":"1","progress":0.6576427572162662,"total":821,"current":664}
+{"_e":"metro:bundling:progress","_t":1785311029179,"id":"1","progress":0.6675156622709071,"total":858,"current":701}
+{"_e":"metro:bundling:progress","_t":1785311029279,"id":"1","progress":0.6888252272542813,"total":888,"current":737}
+{"_e":"metro:bundling:progress","_t":1785311029380,"id":"1","progress":0.7258591585872577,"total":912,"current":777}
+{"_e":"metro:bundling:progress","_t":1785311029479,"id":"1","progress":0.7258591585872577,"total":1006,"current":844}
+{"_e":"metro:bundling:progress","_t":1785311029579,"id":"1","progress":0.731606183429164,"total":1030,"current":881}
+{"_e":"metro:bundling:progress","_t":1785311029679,"id":"1","progress":0.8129252724617295,"total":1047,"current":944}
+{"_e":"metro:bundling:progress","_t":1785311029780,"id":"1","progress":0.8483829613709116,"total":1077,"current":992}
+{"_e":"metro:bundling:progress","_t":1785311029880,"id":"1","progress":0.8912052857503577,"total":1090,"current":1029}
+{"_e":"metro:bundling:progress","_t":1785311029980,"id":"1","progress":0.9291638784565335,"total":1109,"current":1069}
+{"_e":"metro:bundling:progress","_t":1785311030081,"id":"1","progress":0.9651594849286974,"total":1138,"current":1118}
+{"_e":"metro:bundling:progress","_t":1785311030182,"id":"1","progress":0.9843412597013788,"total":1145,"current":1136}
+{"_e":"metro:bundling:progress","_t":1785311030282,"id":"1","progress":0.9913006067912276,"total":1147,"current":1142}
+{"_e":"metro:bundling:progress","_t":1785311030382,"id":"1","progress":0.9913006067912276,"total":1153,"current":1146}
+{"_e":"metro:bundling:progress","_t":1785311030483,"id":"1","progress":0.9982691478795375,"total":1155,"current":1154}
+{"_e":"metro:bundling:progress","_t":1785311030533,"id":"1","progress":0.999,"total":1155,"current":1155}
+{"_e":"metro:bundling:progress","_t":1785311030634,"id":"1","progress":0.999,"total":1166,"current":1166}
+{"_e":"metro:bundling:done","_t":1785311030744,"id":"1","total":1166,"ms":3824.052343}
+{"_e":"metro:client_log","_t":1785311114077,"level":"log","data":["[DEBUG] Fetching user profiles for:","f3968da8-658c-4972-b03d-d458fd97563b"]}
+{"_e":"metro:client_log","_t":1785311114284,"level":"log","data":["[DEBUG] Fetched diseases mapping:","[]"]}
+{"_e":"metro:client_log","_t":1785311114389,"level":"log","data":["[DEBUG] Fetched meds mapping:","[{\"medication_id\": 15}]"]}
+{"_e":"metro:client_log","_t":1785311114473,"level":"log","data":["[DEBUG] Master diseases found:","[]"]}
+{"_e":"metro:client_log","_t":1785311114473,"level":"log","data":["[DEBUG] Master meds found:","[{\"name\": \"Ibuprofeno\"}]"]}
+{"_e":"metro:client_log","_t":1785311123516,"level":"log","data":["[DEBUG] updateSensibilidad Called with:","{\"discapacidades\": [], \"enfermedades\": [\"Depresión mayor\", \"Diabetes Tipo 1\", \"Diabetes Tipo 2\"], \"medicamentos\": [], \"userId\": \"f3968da8-658c-4972-b03d-d458fd97563b\"}"]}
+{"_e":"metro:client_log","_t":1785311123644,"level":"log","data":["[DEBUG] Querying master_diseases for:","[\"Depresión mayor\", \"Diabetes Tipo 1\", \"Diabetes Tipo 2\"]"]}
+{"_e":"metro:client_log","_t":1785311123745,"level":"log","data":["[DEBUG] Found master_diseases:","[{\"id\": 1, \"name\": \"Diabetes Tipo 1\"}, {\"id\": 2, \"name\": \"Diabetes Tipo 2\"}, {\"id\": 9, \"name\": \"Depresión mayor\"}]"]}
+{"_e":"metro:client_log","_t":1785311123833,"level":"log","data":["[DEBUG] Inserting user_diseases:","[{\"disease_id\": 1, \"user_id\": \"f3968da8-658c-4972-b03d-d458fd97563b\"}, {\"disease_id\": 2, \"user_id\": \"f3968da8-658c-4972-b03d-d458fd97563b\"}, {\"disease_id\": 9, \"user_id\": \"f3968da8-658c-4972-b03d-d458fd97563b\"}]"]}
+{"_e":"metro:client_log","_t":1785311422374,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785311431932,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785311440954,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785311629770,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785311648728,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785311804063,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785311933186,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"root:init","_t":1785337653064,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785337653065,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785337653067,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785337653486,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785337653754,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785337653948,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785337655953,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"root:init","_t":1785337753642,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785337753643,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785337753645,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785337754050,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785337754275,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785337754492,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785337756365,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"root:init","_t":1785337786968,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785337786968,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785337786969,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785337787312,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785337787458,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785337787583,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785337789500,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"root:init","_t":1785337946899,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785337946900,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785337946902,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785337947308,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785337947548,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785337947775,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785337949804,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785337963019,"id":"4","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785337963019,"id":"4","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337963023,"id":"4","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337963379,"id":"4","progress":0.010000000000000002,"total":1,"current":1}
+{"_e":"metro:bundling:progress","_t":1785337963479,"id":"4","progress":0.04432132963988919,"total":19,"current":4}
+{"_e":"metro:bundling:progress","_t":1785337963628,"id":"4","progress":0.06925207756232686,"total":19,"current":5}
+{"_e":"metro:bundling:progress","_t":1785337963728,"id":"4","progress":0.29340277777777773,"total":24,"current":13}
+{"_e":"metro:bundling:progress","_t":1785337963828,"id":"4","progress":0.29340277777777773,"total":43,"current":19}
+{"_e":"metro:bundling:progress","_t":1785337963929,"id":"4","progress":0.29340277777777773,"total":92,"current":39}
+{"_e":"metro:bundling:progress","_t":1785337964041,"id":"4","progress":0.29340277777777773,"total":212,"current":49}
+{"_e":"metro:bundling:progress","_t":1785337964141,"id":"4","progress":0.29340277777777773,"total":264,"current":88}
+{"_e":"metro:bundling:progress","_t":1785337964243,"id":"4","progress":0.29340277777777773,"total":280,"current":126}
+{"_e":"metro:bundling:progress","_t":1785337964348,"id":"4","progress":0.29340277777777773,"total":305,"current":145}
+{"_e":"metro:bundling:progress","_t":1785337964448,"id":"4","progress":0.29340277777777773,"total":341,"current":181}
+{"_e":"metro:bundling:progress","_t":1785337964549,"id":"4","progress":0.31587245633712546,"total":395,"current":222}
+{"_e":"metro:bundling:progress","_t":1785337964649,"id":"4","progress":0.31587245633712546,"total":460,"current":251}
+{"_e":"metro:bundling:progress","_t":1785337964750,"id":"4","progress":0.36914096601641244,"total":502,"current":305}
+{"_e":"metro:bundling:started","_t":1785337964821,"id":"6","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785337964821,"id":"4","progress":0.36914096601641244,"total":502,"current":305}
+{"_e":"metro:bundling:progress","_t":1785337964821,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337964849,"id":"4","progress":0.4260528925619835,"total":550,"current":359}
+{"_e":"metro:bundling:progress","_t":1785337964849,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337964952,"id":"4","progress":0.4741442272003448,"total":578,"current":398}
+{"_e":"metro:bundling:progress","_t":1785337964952,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965052,"id":"4","progress":0.5015499208868633,"total":634,"current":449}
+{"_e":"metro:bundling:progress","_t":1785337965052,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965152,"id":"4","progress":0.5045177335640139,"total":680,"current":483}
+{"_e":"metro:bundling:progress","_t":1785337965152,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965252,"id":"4","progress":0.586181640625,"total":704,"current":539}
+{"_e":"metro:bundling:progress","_t":1785337965252,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965352,"id":"4","progress":0.5928180879357176,"total":752,"current":579}
+{"_e":"metro:bundling:progress","_t":1785337965353,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965452,"id":"4","progress":0.6723150285913716,"total":772,"current":633}
+{"_e":"metro:bundling:progress","_t":1785337965452,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965556,"id":"4","progress":0.6723150285913716,"total":879,"current":689}
+{"_e":"metro:bundling:progress","_t":1785337965556,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965656,"id":"4","progress":0.6723150285913716,"total":950,"current":745}
+{"_e":"metro:bundling:progress","_t":1785337965656,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965756,"id":"4","progress":0.6783000657462196,"total":975,"current":803}
+{"_e":"metro:bundling:progress","_t":1785337965756,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965856,"id":"4","progress":0.7181844297615627,"total":1003,"current":850}
+{"_e":"metro:bundling:progress","_t":1785337965856,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337965956,"id":"4","progress":0.7557723260293113,"total":1018,"current":885}
+{"_e":"metro:bundling:progress","_t":1785337965956,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966056,"id":"4","progress":0.7681414321574844,"total":1044,"current":915}
+{"_e":"metro:bundling:progress","_t":1785337966056,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966156,"id":"4","progress":0.8052611886040978,"total":1062,"current":953}
+{"_e":"metro:bundling:progress","_t":1785337966156,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966256,"id":"4","progress":0.819872346017706,"total":1079,"current":977}
+{"_e":"metro:bundling:progress","_t":1785337966256,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966356,"id":"4","progress":0.864066349195454,"total":1093,"current":1016}
+{"_e":"metro:bundling:progress","_t":1785337966356,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966458,"id":"4","progress":0.8886902104611004,"total":1117,"current":1053}
+{"_e":"metro:bundling:progress","_t":1785337966459,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966558,"id":"4","progress":0.9117714777977914,"total":1130,"current":1079}
+{"_e":"metro:bundling:progress","_t":1785337966558,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966658,"id":"4","progress":0.9530705021546773,"total":1137,"current":1110}
+{"_e":"metro:bundling:progress","_t":1785337966658,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966759,"id":"4","progress":0.9758003780718336,"total":1150,"current":1136}
+{"_e":"metro:bundling:progress","_t":1785337966759,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966863,"id":"4","progress":0.9947939350891191,"total":1151,"current":1148}
+{"_e":"metro:bundling:progress","_t":1785337966863,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337966963,"id":"4","progress":0.9947984483506945,"total":1152,"current":1149}
+{"_e":"metro:bundling:progress","_t":1785337966963,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337967051,"id":"4","progress":0.9965307918595678,"total":1152,"current":1150}
+{"_e":"metro:bundling:progress","_t":1785337967051,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337967151,"id":"4","progress":0.9982691478795375,"total":1155,"current":1154}
+{"_e":"metro:bundling:progress","_t":1785337967151,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337967305,"id":"4","progress":0.999,"total":1155,"current":1155}
+{"_e":"metro:bundling:progress","_t":1785337967305,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785337967405,"id":"4","progress":0.999,"total":1166,"current":1166}
+{"_e":"metro:bundling:progress","_t":1785337967405,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1785337967560,"id":"4","total":1166,"ms":4541.020844}
+{"_e":"metro:bundling:progress","_t":1785337967560,"id":"6","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1785337967599,"id":"6","total":1,"ms":2778.306516}
+{"_e":"metro:client_log","_t":1785337982276,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785337986626,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785337990086,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785337995863,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:bundling:started","_t":1785338083399,"id":"i","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785338083399,"id":"i","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1785338083437,"id":"i","total":1,"ms":38.407442}
+{"_e":"metro:client_log","_t":1785338098941,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"metro:client_log","_t":1785338102291,"level":"warn","data":["AMAI rechazó la conexión. Status: 401"]}
+{"_e":"root:init","_t":1785338353045,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785338353045,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785338353047,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785338353393,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785338353549,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:server_log","_t":1785338353678,"level":"error","data":["An unknown error occurred while installing React Native DevTools. Details:\n\n/home/miguel/marai/marai-app/node_modules/@react-native/debugger-shell/bin/react-native-devtools: error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory\n"]}
+{"_e":"metro:instantiate","_t":1785338355610,"atlas":false,"workers":10,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785338361883,"id":"1","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785338361883,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785338361885,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785338362154,"id":"1","progress":0.010000000000000002,"total":1,"current":1}
+{"_e":"metro:bundling:progress","_t":1785338362254,"id":"1","progress":0.05536332179930796,"total":17,"current":4}
+{"_e":"metro:bundling:progress","_t":1785338362356,"id":"1","progress":0.05536332179930796,"total":111,"current":8}
+{"_e":"metro:bundling:progress","_t":1785338362455,"id":"1","progress":0.05536332179930796,"total":125,"current":13}
+{"_e":"metro:bundling:progress","_t":1785338362556,"id":"1","progress":0.05536332179930796,"total":136,"current":18}
+{"_e":"metro:bundling:progress","_t":1785338362658,"id":"1","progress":0.05536332179930796,"total":182,"current":38}
+{"_e":"metro:bundling:progress","_t":1785338362758,"id":"1","progress":0.08045950443786981,"total":208,"current":59}
+{"_e":"metro:bundling:progress","_t":1785338362858,"id":"1","progress":0.12947952591866388,"total":239,"current":86}
+{"_e":"metro:bundling:progress","_t":1785338362959,"id":"1","progress":0.20165183339266643,"total":265,"current":119}
+{"_e":"metro:bundling:progress","_t":1785338363058,"id":"1","progress":0.23516656989403395,"total":332,"current":161}
+{"_e":"metro:bundling:progress","_t":1785338363158,"id":"1","progress":0.3295610425240055,"total":378,"current":217}
+{"_e":"metro:bundling:progress","_t":1785338363258,"id":"1","progress":0.34682034679367857,"total":433,"current":255}
+{"_e":"metro:bundling:progress","_t":1785338363358,"id":"1","progress":0.351704785443353,"total":489,"current":290}
+{"_e":"metro:bundling:progress","_t":1785338363460,"id":"1","progress":0.3795852094993617,"total":534,"current":329}
+{"_e":"metro:bundling:progress","_t":1785338363560,"id":"1","progress":0.45432068618174054,"total":543,"current":366}
+{"_e":"metro:bundling:progress","_t":1785338363660,"id":"1","progress":0.5484002921840759,"total":555,"current":411}
+{"_e":"metro:bundling:progress","_t":1785338363760,"id":"1","progress":0.5704288802670947,"total":617,"current":466}
+{"_e":"metro:bundling:progress","_t":1785338363860,"id":"1","progress":0.5704288802670947,"total":676,"current":492}
+{"_e":"metro:bundling:progress","_t":1785338363961,"id":"1","progress":0.5704288802670947,"total":695,"current":519}
+{"_e":"metro:bundling:progress","_t":1785338364061,"id":"1","progress":0.5878475085103174,"total":733,"current":562}
+{"_e":"metro:bundling:progress","_t":1785338364161,"id":"1","progress":0.618983377922021,"total":755,"current":594}
+{"_e":"metro:bundling:progress","_t":1785338364261,"id":"1","progress":0.6707780626085069,"total":768,"current":629}
+{"_e":"metro:bundling:progress","_t":1785338364361,"id":"1","progress":0.6744515625,"total":800,"current":657}
+{"_e":"metro:bundling:progress","_t":1785338364461,"id":"1","progress":0.6744515625,"total":849,"current":686}
+{"_e":"metro:bundling:progress","_t":1785338364561,"id":"1","progress":0.6744515625,"total":873,"current":704}
+{"_e":"metro:bundling:progress","_t":1785338364661,"id":"1","progress":0.6744515625,"total":883,"current":725}
+{"_e":"metro:bundling:progress","_t":1785338364761,"id":"1","progress":0.7156857860331634,"total":896,"current":758}
+{"_e":"metro:bundling:progress","_t":1785338364861,"id":"1","progress":0.7156857860331634,"total":949,"current":799}
+{"_e":"metro:bundling:progress","_t":1785338364961,"id":"1","progress":0.7156857860331634,"total":1006,"current":838}
+{"_e":"metro:bundling:progress","_t":1785338365061,"id":"1","progress":0.7306417169195459,"total":1026,"current":877}
+{"_e":"metro:bundling:progress","_t":1785338365161,"id":"1","progress":0.7306417169195459,"total":1063,"current":908}
+{"_e":"metro:bundling:progress","_t":1785338365265,"id":"1","progress":0.767258332869236,"total":1072,"current":939}
+{"_e":"metro:bundling:progress","_t":1785338365368,"id":"1","progress":0.8495582062121254,"total":1073,"current":989}
+{"_e":"metro:bundling:progress","_t":1785338365474,"id":"1","progress":0.8914953262422687,"total":1093,"current":1032}
+{"_e":"metro:bundling:progress","_t":1785338365574,"id":"1","progress":0.9062073353065776,"total":1103,"current":1050}
+{"_e":"metro:bundling:progress","_t":1785338365674,"id":"1","progress":0.9402597877993795,"total":1121,"current":1087}
+{"_e":"metro:bundling:progress","_t":1785338365778,"id":"1","progress":0.9669156669783345,"total":1139,"current":1120}
+{"_e":"metro:bundling:progress","_t":1785338365879,"id":"1","progress":0.9826090272878091,"total":1145,"current":1135}
+{"_e":"metro:bundling:progress","_t":1785338365990,"id":"1","progress":0.9912930322938273,"total":1146,"current":1141}
+{"_e":"metro:bundling:progress","_t":1785338366115,"id":"1","progress":0.9965367991373536,"total":1154,"current":1152}
+{"_e":"metro:bundling:progress","_t":1785338366215,"id":"1","progress":0.9965367991373536,"total":1164,"current":1157}
+{"_e":"metro:bundling:progress","_t":1785338366315,"id":"1","progress":0.999,"total":1166,"current":1166}
+{"_e":"metro:bundling:done","_t":1785338366448,"id":"1","total":1166,"ms":4565.708469}

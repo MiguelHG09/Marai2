@@ -3,23 +3,21 @@ from datetime import datetime
 from app.core.config import settings
 
 url = settings.supabase_url
-# ¡Asegúrate de que esta key en tu .env empiece con sb_secret_...!
 key = settings.supabase_key 
 
-# ==========================================
-# CLIENTES MULTI-ESQUEMA
-# ==========================================
-# Según tus capturas, TODO el perfil de salud está aquí
+# Instancias separadas para respetar la arquitectura de microesquemas de la base de datos
 db_users = create_client(url, key, options=ClientOptions(schema="security.users"))
 db_partners = create_client(url, key, options=ClientOptions(schema="partners"))
 db_ai = create_client(url, key, options=ClientOptions(schema="ai"))
 
+# Alias por defecto para consultas generales
 supabase = db_ai 
 
+# traemos los de datos del paciente para alimentar la IA
 def obtener_datos_usuario(id_usuario: str) -> dict:
     datos = {}
     
-    # 1. PERFIL CLÍNICO
+    # Bloque 1: Perfil demografico basico
     try:
         resp_perfil = db_users.table("user_profiles").select("date_of_birth, gender").eq("user_id", id_usuario).execute()
         perfil = resp_perfil.data[0] if resp_perfil.data else {}
@@ -44,7 +42,7 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
         print(f"Error extrayendo perfil: {e}")
         edad, genero = 25, 0
 
-    # 2. CONDICIONES MÉDICAS (En security.users)
+    # Bloque 2: Carga clinica y condiciones medicas
     try:
         enf = db_users.table("user_diseases").select("disease_id").eq("user_id", id_usuario).execute()
         score_enf = len(enf.data) * 3 if enf.data else 0
@@ -67,7 +65,7 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
         "score_medicamentos": score_meds
     }
 
-    # 3. HÁBITOS (En security.users)
+    # Bloque 3: Encuestas de estilo de vida
     try:
         resp_habitos = db_users.table("user_habits_surveys").select("*").eq("user_id", id_usuario).execute()
         habitos = resp_habitos.data[0] if resp_habitos.data else {}
@@ -80,7 +78,7 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
         "score_social": habitos.get("social_support_score") or 2
     }
     
-    # 4. MÉTRICAS (En security.users)
+    # Bloque 4: Metricas provenientes de wearables o inputs manuales
     try:
         resp_metricas = db_users.table("health_metrics_logs").select("metric_type, metric_value").eq("user_id", id_usuario).order("recorded_at", desc=True).limit(20).execute()
         metricas = resp_metricas.data if resp_metricas.data else []
@@ -95,11 +93,23 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
         elif tipo == "sleep_minutes": datos_metricas["horas_sueno"] = float(valor) / 60.0
             
     datos["metricas_salud"] = datos_metricas
+
+    # Bloque 5: Estado de animo dinamico del usuario
+    try:
+        resp_mood = db_users.table("mood_tracking_logs").select("mood_score").eq("user_id", id_usuario).order("recorded_at", desc=True).limit(1).execute()
+        if resp_mood.data:
+            mood_val = resp_mood.data[0]["mood_score"]
+        else:
+            mood_val = 3
+    except Exception:
+        mood_val = 3
+
+    datos["mood_score"] = mood_val
     
     return datos
 
+# Bloque 6: Extraccion de servicios de partners
 def obtener_ids_cortex() -> list:
-    # 5. EXTRACCIÓN CORTEX (Corregido a partner_id)
     try:
         resp = db_partners.table("partner_services").select("partner_id").execute()
         if resp.data:
