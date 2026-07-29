@@ -1,13 +1,31 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './TopPartnersTable.module.css';
+import { adminService } from '../../services/adminService';
 
 export default function TopPartnersTable() {
-  const partners = [
-    { rank: '01', name: 'Farmacia Salud Vital', category: 'Farmacia', qrs: '1,240', commission: 'L.9000' },
-    { rank: '02', name: 'Clínica del Sol', category: 'Medicina Prepaga', qrs: '980', commission: 'L.8000' },
-    { rank: '03', name: 'Laboratorios Beta', category: 'Análisis Clínicos', qrs: '850', commission: 'L.7500' },
-    { rank: '04', name: 'Centro Kinesiología Sur', category: 'Rehabilitación', qrs: '640', commission: 'L.2000' },
-  ];
+  const [partners, setPartners] = useState<any[]>([]);
+
+  useEffect(() => {
+    adminService.getTopPartners().then(data => {
+      // Si la BD está vacía, mostramos los hardcodeados por ahora como demo
+      if (data && data.length > 0) {
+        setPartners(data.map((p, idx) => ({
+          rank: `0${idx + 1}`.slice(-2),
+          name: p.company_name,
+          category: p.business_type || 'General',
+          qrs: '0',
+          commission: 'L.0'
+        })));
+      } else {
+        setPartners([
+          { rank: '01', name: 'Farmacia Salud Vital', category: 'Farmacia', qrs: '1,240', commission: 'L.9000' },
+          { rank: '02', name: 'Clínica del Sol', category: 'Medicina Prepaga', qrs: '980', commission: 'L.8000' },
+          { rank: '03', name: 'Laboratorios Beta', category: 'Análisis Clínicos', qrs: '850', commission: 'L.7500' },
+          { rank: '04', name: 'Centro Kinesiología Sur', category: 'Rehabilitación', qrs: '640', commission: 'L.2000' },
+        ]);
+      }
+    });
+  }, []);
 
   return (
     <div className={styles.card}>

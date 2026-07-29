@@ -10,7 +10,13 @@ const mockUsers = [
   { name: 'Pedro Ruiz', email: 'pedro@email.com', plan: 'Regular', planIcon: '', registro: '14/02/2025', acceso: 'Hace 2 días', estado: 'Activo' },
 ];
 
-export default function UserTable() {
+export default function UserTable({ activeFilter }: { activeFilter?: string }) {
+  const filteredUsers = mockUsers.filter(u => {
+    if (!activeFilter || activeFilter === 'Todos') return true;
+    if (activeFilter === 'Suspendidos') return u.estado === 'Suspendido';
+    return u.plan === activeFilter;
+  });
+
   return (
     <div className={styles.container}>
       <div className={styles.card}>
@@ -31,7 +37,7 @@ export default function UserTable() {
             </tr>
           </thead>
           <tbody>
-            {mockUsers.map((u, i) => (
+            {filteredUsers.map((u, i) => (
               <tr key={i} className={styles.tr}>
                 <td className={styles.td}>
                   <div className={styles.userCell}>

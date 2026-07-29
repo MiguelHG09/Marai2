@@ -1,12 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import styles from './PathologyTable.module.css';
-
-const mockPathologies = [
-  { id: '#EF-001', name: 'Diabetes Mellitus Tipo 2', type: 'Crónica', severity: 72, meds: 'Metformina, Insulina', status: 'Activo' },
-  { id: '#EF-002', name: 'Hipertensión Arterial', type: 'Cardiovascular', severity: 45, meds: 'Enalapril, Losartán', status: 'Activo' },
-  { id: '#EF-003', name: 'Asma Bronquial', type: 'Respiratoria', severity: 88, meds: 'Salbutamol', status: 'Activo' },
-  { id: '#EF-004', name: 'Artritis Reumatoide', type: 'Inmune', severity: 65, meds: 'Metotrexato', status: 'Inactivo' },
-];
+import { healthService, Disease, Disability } from '../../../services/healthService';
+import DiseaseModal from './DiseaseModal';
 
 function getSeverityColor(severity: number) {
   if (severity >= 80) return '#EF4444'; // Rojo (Crítico)
@@ -15,17 +11,53 @@ function getSeverityColor(severity: number) {
 }
 
 export default function PathologyTable() {
+  const [activeTab, setActiveTab] = useState<'Enfermedades' | 'Discapacidades'>('Enfermedades');
+  const [diseases, setDiseases] = useState<Disease[]>([]);
+  const [disabilities, setDisabilities] = useState<Disability[]>([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    healthService.getDiseases().then(data => {
+      setDiseases(data.slice(0, 10)); // Limit to 10
+    });
+    healthService.getDisabilities().then(data => {
+      setDisabilities(data.slice(0, 10));
+    });
+  }, []);
+
+  const handleSuccess = (newRecord: any) => {
+    if (activeTab === 'Enfermedades') {
+      setDiseases([newRecord, ...diseases].slice(0, 10));
+    } else {
+      setDisabilities([newRecord, ...disabilities].slice(0, 10));
+    }
+  };
+
+  const currentData = activeTab === 'Enfermedades' ? diseases : disabilities;
+
   return (
     <div className={styles.card}>
       <div className={styles.header}>
         <div className={styles.titleArea}>
           <h3 className={styles.title}>Enfermedades & Discapacidades</h3>
           <div className={styles.tabs}>
-            <button className={`${styles.tab} ${styles.tabActive}`}>Enfermedades</button>
-            <button className={styles.tab}>Discapacidades</button>
+            <button 
+              className={`${styles.tab} ${activeTab === 'Enfermedades' ? styles.tabActive : ''}`}
+              onClick={() => setActiveTab('Enfermedades')}
+            >
+              Enfermedades
+            </button>
+            <button 
+              className={`${styles.tab} ${activeTab === 'Discapacidades' ? styles.tabActive : ''}`}
+              onClick={() => setActiveTab('Discapacidades')}
+            >
+              Discapacidades
+            </button>
           </div>
         </div>
-        <button className={styles.newBtn}>+ Nueva Patología</button>
+        <button className={styles.newBtn} onClick={() => setIsModalOpen(true)}>
+          + {activeTab === 'Enfermedades' ? 'Nueva Patología' : 'Nueva Discapacidad'}
+        </button>
       </div>
       
       <table className={styles.table}>
@@ -41,26 +73,26 @@ export default function PathologyTable() {
           </tr>
         </thead>
         <tbody>
-          {mockPathologies.map((p, i) => (
+          {currentData.length > 0 ? currentData.map((p, i) => (
             <tr key={i} className={styles.tr}>
-              <td className={`${styles.td} ${styles.idText}`}>{p.id}</td>
+              <td className={`${styles.td} ${styles.idText}`}>#{p.id.toString().padStart(3, '0')}</td>
               <td className={`${styles.td} ${styles.nameText}`}>{p.name}</td>
-              <td className={`${styles.td} ${styles.typeText}`}>{p.type}</td>
+              <td className={`${styles.td} ${styles.typeText}`}>General</td>
               <td className={styles.td}>
                 <div className={styles.severityContainer}>
                   <div className={styles.severityBarBg}>
                     <div 
                       className={styles.severityBarFill} 
-                      style={{ width: `${p.severity}%`, backgroundColor: getSeverityColor(p.severity) }}
+                      style={{ width: `${(p.severity_weight || 1) * 10}%`, backgroundColor: getSeverityColor((p.severity_weight || 1) * 10) }}
                     />
                   </div>
-                  <span className={styles.severityValue}>{p.severity}</span>
+                  <span className={styles.severityValue}>{p.severity_weight || 1}</span>
                 </div>
               </td>
-              <td className={`${styles.td} ${styles.medsText}`}>{p.meds}</td>
+              <td className={`${styles.td} ${styles.medsText}`}>-</td>
               <td className={styles.td}>
-                <span className={`${styles.statusBadge} ${p.status === 'Activo' ? styles.statusActive : styles.statusInactive}`}>
-                  {p.status}
+                <span className={`${styles.statusBadge} ${styles.statusActive}`}>
+                  Activo
                 </span>
               </td>
               <td className={styles.td}>
@@ -77,9 +109,24 @@ export default function PathologyTable() {
                 </div>
               </td>
             </tr>
-          ))}
+          )) : (
+            <tr><td colSpan={7} className={styles.td} style={{ textAlign: 'center', padding: '2rem' }}>Cargando datos...</td></tr>
+          )}
         </tbody>
       </table>
+
+      <div style={{ padding: '1rem 1.5rem', borderTop: '1px solid #E5E7EB', textAlign: 'center' }}>
+        <Link to="/admin/salud/patologias" style={{ color: '#0F172A', textDecoration: 'none', fontWeight: 500, fontSize: '0.875rem' }}>
+          Ver catálogo completo de enfermedades y discapacidades →
+        </Link>
+      </div>
+
+      <DiseaseModal 
+        isOpen={isModalOpen} 
+        type={activeTab === 'Enfermedades' ? 'disease' : 'disability'}
+        onClose={() => setIsModalOpen(false)} 
+        onSuccess={handleSuccess} 
+      />
     </div>
   );
 }
