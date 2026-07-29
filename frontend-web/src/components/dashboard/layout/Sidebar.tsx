@@ -1,5 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
+import Logo from '../../common/Logo';
 import { Colors } from '../../../constants/colors';
+import { useAuth } from '../../../context/AuthContext';
 import styles from './Sidebar.module.css';
 
 interface NavEntry {
@@ -18,8 +20,14 @@ const NAV_ITEMS: NavEntry[] = [
 ];
 
 export default function Sidebar() {
-  const location = useLocation();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { signOut } = useAuth();
+  
+  const handleLogout = async () => {
+    await signOut();
+    window.location.href = '/login';
+  };
 
   return (
     <aside className={styles.sidebar} style={{ backgroundColor: Colors.plusDark }}>
@@ -52,7 +60,7 @@ export default function Sidebar() {
         type="button"
         className={styles.logout}
         style={{ color: 'rgba(255, 255, 255, 0.65)' }}
-        onClick={() => navigate('/login')}
+        onClick={handleLogout}
       >
         Salir
       </button>

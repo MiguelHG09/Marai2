@@ -9,11 +9,15 @@ import PlanPage from '../pages/dashboard/PlanPage';
 import SuperAdminDashboard from '../pages/dashboard/SuperAdminDashboard';
 import UserManagementPage from '../pages/dashboard/UserManagementPage';
 import HealthCatalogPage from '../pages/dashboard/HealthCatalogPage';
+import FullMedicationCatalogPage from '../pages/dashboard/FullMedicationCatalogPage';
+import FullPathologyCatalogPage from '../pages/dashboard/FullPathologyCatalogPage';
 import PartnerManagementPage from '../pages/dashboard/PartnerManagementPage';
 import B2BManagementPage from '../pages/dashboard/B2BManagementPage';
 import TermsPage from '../pages/sections/TermsPage';
 import PrivacyPage from '../pages/sections/PrivacyPage';
 import ProtectedRoute from './ProtectedRoute';
+import FinanzasPage from '../pages/dashboard/FinanzasPage';
+import SettingsPage from '../pages/dashboard/SettingsPage';
 
 export default function AppRouter() {
   return (
@@ -38,8 +42,12 @@ export default function AppRouter() {
         <Route path="/admin" element={<SuperAdminDashboard />} />
         <Route path="/admin/usuarios" element={<UserManagementPage />} />
         <Route path="/admin/salud" element={<HealthCatalogPage />} />
+        <Route path="/admin/salud/patologias" element={<FullPathologyCatalogPage />} />
+        <Route path="/admin/salud/medicamentos" element={<FullMedicationCatalogPage />} />
         <Route path="/admin/partners" element={<PartnerManagementPage />} />
         <Route path="/admin/b2b" element={<B2BManagementPage />} />
+        <Route path="/admin/finanzas" element={<FinanzasPage />} />
+        <Route path="/admin/configuracion" element={<SettingsPage />} />
       </Route>
 
     </Routes>
