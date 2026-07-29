@@ -16,12 +16,12 @@ export default function Footer() {
       </div>
 
       <div className={styles.links}>
-        <span className={styles.staticLink} style={{ color: Colors.textDisabledWarm }}>
+        <Link to="/terminos" className={styles.staticLink} style={{ color: Colors.textDisabledWarm, textDecoration: 'none' }}>
           Términos
-        </span>
-        <span className={styles.staticLink} style={{ color: Colors.textDisabledWarm }}>
+        </Link>
+        <Link to="/privacidad" className={styles.staticLink} style={{ color: Colors.textDisabledWarm, textDecoration: 'none' }}>
           Privacidad
-        </span>
+        </Link>
         <Link to="/login" className={styles.loginLink} style={{ color: Colors.plus }}>
           Iniciar sesión
         </Link>

@@ -61,8 +61,26 @@ export function useAuth(): UseAuthResult {
       return;
     }
 
-    const role = data.user?.user_metadata?.role as UserRole | undefined;
-    resolveRedirect(role);
+    if (data.user) {
+      // Fetch user role
+      const { data: roleData } = await supabase
+        .schema('security')
+        .from('users')
+        .select('role_id')
+        .eq('id', data.user.id)
+        .single();
+      
+      const roleId = roleData?.role_id || 1;
+      
+      if (roleId === 4) {
+        window.location.href = '/admin';
+      } else if (roleId === 2 || roleId === 3) {
+        window.location.href = '/dashboard';
+      } else {
+        // Redirigir a home temporalmente, ProtectedRoute mostrará mensaje
+        window.location.href = '/dashboard'; 
+      }
+    }
 
     setLoading(false);
   }, []);
