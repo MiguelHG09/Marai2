@@ -1,21 +1,77 @@
-from supabase import create_client, Client
+from supabase import create_client, ClientOptions
+from datetime import datetime
 from app.core.config import settings
 
-def obtener_cliente_supabase() -> Client:
-    # Conexion inicial
-    return create_client(settings.supabase_url, settings.supabase_key)
+url = settings.supabase_url
+# ¡Asegúrate de que esta key en tu .env empiece con sb_secret_...!
+key = settings.supabase_key 
 
-supabase = obtener_cliente_supabase()
+# ==========================================
+# CLIENTES MULTI-ESQUEMA
+# ==========================================
+# Según tus capturas, TODO el perfil de salud está aquí
+db_users = create_client(url, key, options=ClientOptions(schema="security.users"))
+db_partners = create_client(url, key, options=ClientOptions(schema="partners"))
+db_ai = create_client(url, key, options=ClientOptions(schema="ai"))
+
+supabase = db_ai 
 
 def obtener_datos_usuario(id_usuario: str) -> dict:
-    # Extraccion del historial del usuario
     datos = {}
     
+    # 1. PERFIL CLÍNICO
     try:
-        resp_habitos = supabase.table("user_habits_surveys").select("*").eq("user_id", id_usuario).execute()
+        resp_perfil = db_users.table("user_profiles").select("date_of_birth, gender").eq("user_id", id_usuario).execute()
+        perfil = resp_perfil.data[0] if resp_perfil.data else {}
+        
+        dob = perfil.get("date_of_birth")
+        if dob:
+            fecha_nacimiento = datetime.strptime(dob.split("T")[0], "%Y-%m-%d")
+            fecha_actual = datetime(2026, 7, 28)
+            edad = fecha_actual.year - fecha_nacimiento.year - ((fecha_actual.month, fecha_actual.day) < (fecha_nacimiento.month, fecha_nacimiento.day))
+        else:
+            edad = 25 
+            
+        genero_str = str(perfil.get("gender", "")).lower()
+        if "masculino" in genero_str or "male" in genero_str or "m" == genero_str:
+            genero = 1
+        elif "femenino" in genero_str or "female" in genero_str or "f" == genero_str:
+            genero = 2
+        else:
+            genero = 0
+            
+    except Exception as e:
+        print(f"Error extrayendo perfil: {e}")
+        edad, genero = 25, 0
+
+    # 2. CONDICIONES MÉDICAS (En security.users)
+    try:
+        enf = db_users.table("user_diseases").select("disease_id").eq("user_id", id_usuario).execute()
+        score_enf = len(enf.data) * 3 if enf.data else 0
+    except Exception: score_enf = 0
+        
+    try:
+        disc = db_users.table("user_disabilities").select("disability_id").eq("user_id", id_usuario).execute()
+        score_disc = len(disc.data) * 3 if disc.data else 0
+    except Exception: score_disc = 0
+        
+    try:
+        meds = db_users.table("user_medications").select("medication_id").eq("user_id", id_usuario).execute()
+        score_meds = len(meds.data) * 3 if meds.data else 0
+    except Exception: score_meds = 0
+
+    datos["perfil_clinico"] = {
+        "edad": edad, "genero": genero, 
+        "score_enfermedades": score_enf, 
+        "score_discapacidades": score_disc, 
+        "score_medicamentos": score_meds
+    }
+
+    # 3. HÁBITOS (En security.users)
+    try:
+        resp_habitos = db_users.table("user_habits_surveys").select("*").eq("user_id", id_usuario).execute()
         habitos = resp_habitos.data[0] if resp_habitos.data else {}
-    except Exception:
-        habitos = {}
+    except Exception: habitos = {}
         
     datos["encuestas_habitos"] = {
         "score_nutricion": habitos.get("nutrition_score") or 2,
@@ -24,26 +80,30 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
         "score_social": habitos.get("social_support_score") or 2
     }
     
+    # 4. MÉTRICAS (En security.users)
     try:
-        resp_metricas = supabase.table("health_metrics_logs").select("metric_type, metric_value").eq("user_id", id_usuario).order("recorded_at", desc=True).limit(20).execute()
+        resp_metricas = db_users.table("health_metrics_logs").select("metric_type, metric_value").eq("user_id", id_usuario).order("recorded_at", desc=True).limit(20).execute()
         metricas = resp_metricas.data if resp_metricas.data else []
-    except Exception:
-        metricas = []
+    except Exception: metricas = []
         
     datos_metricas = {"ritmo_cardiaco": 70, "pasos": 0.0, "horas_sueno": 7.0}
-    
-    # Procesamiento de metricas
     for m in metricas:
         tipo = m.get("metric_type")
         valor = m.get("metric_value")
-        
-        if tipo == "heart_rate_bpm":
-            datos_metricas["ritmo_cardiaco"] = float(valor)
-        elif tipo == "steps":
-            datos_metricas["pasos"] = float(valor)
-        elif tipo == "sleep_minutes":
-            datos_metricas["horas_sueno"] = float(valor) / 60.0
+        if tipo == "heart_rate_bpm": datos_metricas["ritmo_cardiaco"] = float(valor)
+        elif tipo == "steps": datos_metricas["pasos"] = float(valor)
+        elif tipo == "sleep_minutes": datos_metricas["horas_sueno"] = float(valor) / 60.0
             
     datos["metricas_salud"] = datos_metricas
     
     return datos
+
+def obtener_ids_cortex() -> list:
+    # 5. EXTRACCIÓN CORTEX (Corregido a partner_id)
+    try:
+        resp = db_partners.table("partner_services").select("partner_id").execute()
+        if resp.data:
+            return [item["partner_id"] for item in resp.data]
+    except Exception as e:
+        print(f"Error leyendo partners: {e}")
+    return []
