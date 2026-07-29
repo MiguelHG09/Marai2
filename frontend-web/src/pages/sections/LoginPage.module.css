@@ -1,0 +1,158 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 80px;
+}
+
+.card {
+  width: 420px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 16px;
+  padding: 49px;
+}
+
+.subtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.forgotRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.forgotLink {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.submitButton {
+  width: 100%;
+}
+
+.errorBanner {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  text-align: center;
+  width: 100%;
+}
+
+.roleBox {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-top: 4px;
+}
+
+.roleBoxTitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.roleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.roleDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.roleLabel {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.roleDestination {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.alertBox {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 8px;
+  padding: 15px 17px;
+  margin-top: 4px;
+}
+
+.alertIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.alertText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.footerText {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.footerLink {
+  font-weight: 600;
+}
+
+@media (max-width: 1279px) {
+  .page {
+    padding: 48px 40px;
+  }
+
+  .card {
+    width: min(90%, 420px);
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 32px 20px;
+  }
+
+  .card {
+    width: 100%;
+    padding: 32px 24px;
+  }
+}
