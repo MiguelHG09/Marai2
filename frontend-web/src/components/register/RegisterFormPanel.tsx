@@ -5,6 +5,7 @@ import {
 } from 'react';
 import Button from '../common/Button';
 import styles from './RegisterFormPanel.module.css';
+import { authService } from '../../services/authService';
 
 const categories = [
   'Terapia',
@@ -161,7 +162,8 @@ export default function RegisterFormPanel() {
   >({});
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [requestSent, setRequestSent] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [serverError, setServerError] = useState('');
 
   const currentErrors = validateForm(form);
   const isFormValid = Object.keys(currentErrors).length === 0;
@@ -184,7 +186,7 @@ export default function RegisterFormPanel() {
       }));
     }
 
-    setRequestSent(false);
+    setServerError('');
   }
 
   function handleInputChange(
@@ -235,36 +237,46 @@ export default function RegisterFormPanel() {
 
     try {
       setIsSubmitting(true);
-      setRequestSent(false);
+      setServerError('');
 
-      const payload = {
-        nombre_negocio: form.businessName.trim(),
-        direccion_url: form.address.trim(),
-        categoria: form.category,
+      await authService.registerPartner({
+        businessName: form.businessName.trim(),
+        address: form.address.trim(),
+        category: form.category,
         email: form.email.trim().toLowerCase(),
         password: form.password,
-      };
+      });
 
-      console.log('Payload preparado para FastAPI:', payload);
-
-      /*
-       * TODO: sustituir esto cuando backend entregue el endpoint.
-       *
-       * await registerBusiness(payload);
-       */
-
-      setRequestSent(true);
-    } catch (error) {
-      setErrors((current) => ({
-        ...current,
-        email:
-          error instanceof Error
-            ? error.message
-            : 'No se pudo enviar la solicitud.',
-      }));
+      setIsSuccess(true);
+    } catch (error: any) {
+      setServerError(error.message || 'Ocurrió un error inesperado al registrar el negocio.');
     } finally {
       setIsSubmitting(false);
     }
+  }
+
+  if (isSuccess) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <h2 className={styles.title}>¡Registro Exitoso!</h2>
+          <p className={styles.description}>
+            Tu cuenta ha sido creada correctamente. Actualmente se encuentra sujeta a revisión 
+            por parte de nuestro equipo administrativo para garantizar la seguridad de la red. 
+            Te notificaremos en breve.
+          </p>
+        </div>
+        <div style={{ marginTop: '2rem' }}>
+          <Button 
+            color="teal" 
+            size="lg"
+            onClick={() => window.location.href = '/'}
+          >
+            Volver al inicio
+          </Button>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -284,6 +296,12 @@ export default function RegisterFormPanel() {
           onSubmit={handleSubmit}
           noValidate
         >
+          {serverError && (
+              <div style={{ backgroundColor: '#FEE2E2', color: '#B91C1C', padding: '1rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '0.875rem' }}>
+                {serverError}
+              </div>
+            )}
+
           <label className={styles.field}>
             <span>Nombre del negocio</span>
 
@@ -508,35 +526,19 @@ export default function RegisterFormPanel() {
                 {errors.acceptedTerms}
               </span>
             )}
+            <div className={styles.submitWrapper}>
+              <Button
+                type="submit"
+                color="amber"
+                size="lg"
+                className={styles.submitButton}
+                disabled={isSubmitting || !isFormValid}
+              >
+                {isSubmitting ? 'Registrando...' : 'Solicitar Afiliación'}
+              </Button>
+            </div>
           </div>
-
-          <Button
-            type="submit"
-            color="amber"
-            size="lg"
-            className={styles.submitButton}
-            disabled={!isFormValid || isSubmitting}
-          >
-            {isSubmitting ? 'Enviando...' : 'Enviar solicitud'}
-          </Button>
         </form>
-
-        {requestSent && (
-          <div
-            className={styles.successCard}
-            role="status"
-            aria-live="polite"
-          >
-            <div className={styles.successIcon}>✓</div>
-
-            <strong>Solicitud preparada</strong>
-
-            <p>
-              El formulario es válido y está listo para conectarse con
-              FastAPI cuando el endpoint esté disponible.
-            </p>
-          </div>
-        )}
       </div>
     </section>
   );
