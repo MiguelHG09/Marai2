@@ -1,0 +1,177 @@
+.container {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  border: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #9CA3AF;
+  margin-bottom: 1.5rem;
+}
+
+/* Gráfico de Actividad (Simulado con SVG para no depender de librerías) */
+.chartArea {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 200px;
+  position: relative;
+}
+.chartSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lineNuevos { stroke: #7F77DD; stroke-width: 3; fill: none; }
+.lineQrs { stroke: #5DCAA5; stroke-width: 3; fill: none; }
+.lineSubs { stroke: #EF9F27; stroke-width: 3; fill: none; }
+.axis { stroke: #E5E7EB; stroke-width: 1; }
+.axisText { fill: #9CA3AF; font-size: 12px; }
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #4B5563;
+}
+
+.legendColor {
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* Gráfico Donut (Distribución de Usuarios) */
+.donutContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donutWrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: conic-gradient(#E5E7EB 0% 68%, #7F77DD 68% 90%, #5DCAA5 90% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.donutInner {
+  width: 140px;
+  height: 140px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1F2937;
+}
+
+.donutLegend {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.donutLegendItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.donutLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #4B5563;
+}
+
+.donutDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.donutValue {
+  font-weight: 700;
+  color: #1F2937;
+}
+
+/* Solicitudes Pendientes */
+.requestList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.requestItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.requestLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.requestDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.requestText {
+  font-size: 0.9rem;
+  color: #1F2937;
+  font-weight: 500;
+}
+
+.requestLink {
+  color: #534AB7;
+  font-size: 0.85rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.requestLink:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,250 @@
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 100px 80px 80px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 680px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 100px;
+  padding: 7px 17px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.pillDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.headline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 1.15;
+  max-width: 573px;
+}
+
+.subtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.ctaRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.checksRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+}
+
+.checkLabel {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 420px;
+  flex-shrink: 0;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 12px;
+  border-width: 1px;
+  border-style: solid;
+  padding: 25px 24px;
+}
+
+.cardIconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cardTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardLabel {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.cardValue {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.cardPill {
+  border-radius: 100px;
+  padding: 4px 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.metricsCard {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.metricsLabel {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.metricsRow {
+  display: flex;
+  gap: 24px;
+}
+
+.metricStat {
+  display: flex;
+  flex-direction: column;
+}
+
+.metricNumber {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+}
+
+.metricLabel {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.statusCard {
+  justify-content: space-between;
+}
+
+.statusLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+}
+
+.statusTitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.statusSubtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1279px) {
+  .section {
+    padding: 80px 40px;
+  }
+
+  .headline {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 48px 20px;
+    gap: 32px;
+  }
+
+  .copy {
+    max-width: none;
+    gap: 24px;
+  }
+
+  .headline {
+    font-size: 32px;
+    max-width: none;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    max-width: none;
+  }
+
+  .cards {
+    width: 100%;
+  }
+
+  .statusCard {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
