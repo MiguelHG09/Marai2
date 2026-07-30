@@ -12,28 +12,9 @@ import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 import { useAuth } from '../../context/AuthContext';
 import { profileService, UserProfile } from '../../services/profileService';
+import { supabase } from '../../supabase';
 
 interface Props { navigation: any; }
-
-const MENTAL_HEALTH_OPTIONS = [
-  'Ninguno',
-  'Depresión mayor', 
-  'Trastorno de ansiedad generalizada', 
-  'TDAH', 
-  'Migraña crónica'
-];
-
-const PHYSICAL_CONDITIONS = [
-  'Ninguna',
-  'Diabetes Tipo 1', 
-  'Diabetes Tipo 2', 
-  'Hipotiroidismo', 
-  'Hipertiroidismo', 
-  'Hipertensión arterial', 
-  'Arritmia cardíaca', 
-  'Asma', 
-  'EPOC'
-];
 
 /**
  * Pantalla para editar el perfil de sensibilidad y salud del usuario en MARAI.
@@ -41,6 +22,8 @@ const PHYSICAL_CONDITIONS = [
  * y permite actualizar datos sobre salud mental, condicion fisica y medicacion activa.
  */
 export default function EditarPerfilScreen({ navigation }: Props) {
+  const [mentalOptions, setMentalOptions] = useState<string[]>(['Ninguno']);
+  const [physicalOptions, setPhysicalOptions] = useState<string[]>(['Ninguna']);
   const [selectedMental, setSelectedMental] = useState<string[]>([]);
   const [selectedPhysical, setSelectedPhysical] = useState<string[]>([]);
   const [savedDisabilities, setSavedDisabilities] = useState<string[]>([]);
@@ -50,23 +33,40 @@ export default function EditarPerfilScreen({ navigation }: Props) {
   const [profile, setProfile] = useState<UserProfile | null>(null);
 
   React.useEffect(() => {
-    if (user) {
-      // 1. Fetch score
-      profileService.fetchProfile(user.id).then(({ data }) => {
-        if (data) setProfile(data);
-      });
-      // 2. Fetch actual saved options
-      profileService.fetchUserSensibilidadNombres(user.id).then((saved) => {
-        // Separamos las enfermedades en Mentales y Físicas para el UI
-        const mentales = saved.enfermedades.filter(e => MENTAL_HEALTH_OPTIONS.includes(e));
-        const fisicas = saved.enfermedades.filter(e => PHYSICAL_CONDITIONS.includes(e));
-        
-        setSelectedMental(mentales.length > 0 ? mentales : ['Ninguno']);
-        setSelectedPhysical(fisicas.length > 0 ? fisicas : ['Ninguna']);
-        setSavedDisabilities(saved.discapacidades); // Preserve disabilities to avoid wiping them
-        setHasMedication(saved.medicamentos.length > 0);
-      });
-    }
+    const fetchCatalogs = async () => {
+      try {
+        const { data: disData } = await supabase.schema('master_data').from('master_diseases').select('name').order('name');
+        let mOpts = ['Ninguno'];
+        let pOpts = ['Ninguna'];
+        if (disData) {
+          const knownMental = ['Depresión mayor', 'Trastorno de ansiedad generalizada', 'TDAH', 'Migraña crónica'];
+          const allNames = disData.map(d => d.name);
+          mOpts = ['Ninguno', ...allNames.filter(n => knownMental.includes(n))];
+          pOpts = ['Ninguna', ...allNames.filter(n => !knownMental.includes(n))];
+          setMentalOptions(mOpts);
+          setPhysicalOptions(pOpts);
+        }
+
+        if (user) {
+          profileService.fetchProfile(user.id).then(({ data }) => {
+            if (data) setProfile(data);
+          });
+          
+          profileService.fetchUserSensibilidadNombres(user.id).then((saved) => {
+            const mentales = saved.enfermedades.filter(e => mOpts.includes(e));
+            const fisicas = saved.enfermedades.filter(e => pOpts.includes(e));
+            
+            setSelectedMental(mentales.length > 0 ? mentales : ['Ninguno']);
+            setSelectedPhysical(fisicas.length > 0 ? fisicas : ['Ninguna']);
+            setSavedDisabilities(saved.discapacidades);
+            setHasMedication(saved.medicamentos.length > 0);
+          });
+        }
+      } catch (err) {
+        console.error('Error fetching catalogs in EditarPerfil:', err);
+      }
+    };
+    fetchCatalogs();
   }, [user]);
 
   const toggleSelection = (item: string, current: string[], setter: any, noneKey: string) => {
@@ -131,15 +131,15 @@ export default function EditarPerfilScreen({ navigation }: Props) {
         <MaraiCard style={styles.sectionCard}>
           <Text style={styles.sectionLabel}>Salud mental</Text>
           <View style={styles.chipContainer}>
-            {MENTAL_HEALTH_OPTIONS.map(opt => {
-              const isActive = selectedMental.includes(opt);
+            {mentalOptions.map((item) => {
+              const isSelected = selectedMental.includes(item);
               return (
                 <TouchableOpacity 
-                  key={opt} 
-                  style={[styles.chip, isActive && styles.chipActive]} 
-                  onPress={() => toggleSelection(opt, selectedMental, setSelectedMental, 'Ninguno')}
+                  key={item} 
+                  style={[styles.chip, isSelected && styles.chipActive]} 
+                  onPress={() => toggleSelection(item, selectedMental, setSelectedMental, 'Ninguno')}
                 >
-                  <Text style={[styles.chipText, isActive && styles.chipTextActive]}>{opt}</Text>
+                  <Text style={[styles.chipText, isSelected && styles.chipTextActive]}>{item}</Text>
                 </TouchableOpacity>
               );
             })}
@@ -149,15 +149,15 @@ export default function EditarPerfilScreen({ navigation }: Props) {
 
           <Text style={styles.sectionLabel}>Condición física</Text>
           <View style={styles.chipContainer}>
-            {PHYSICAL_CONDITIONS.map(opt => {
-              const isActive = selectedPhysical.includes(opt);
+            {physicalOptions.map((item) => {
+              const isSelected = selectedPhysical.includes(item);
               return (
                 <TouchableOpacity 
-                  key={opt} 
-                  style={[styles.chip, isActive && styles.chipActive]} 
-                  onPress={() => toggleSelection(opt, selectedPhysical, setSelectedPhysical, 'Ninguna')}
+                  key={item} 
+                  style={[styles.chip, isSelected && styles.chipActive]} 
+                  onPress={() => toggleSelection(item, selectedPhysical, setSelectedPhysical, 'Ninguna')}
                 >
-                  <Text style={[styles.chipText, isActive && styles.chipTextActive]}>{opt}</Text>
+                  <Text style={[styles.chipText, isSelected && styles.chipTextActive]}>{item}</Text>
                 </TouchableOpacity>
               );
             })}

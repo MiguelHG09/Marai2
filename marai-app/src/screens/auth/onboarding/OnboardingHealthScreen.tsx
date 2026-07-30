@@ -1,7 +1,7 @@
 // ============================================================
 // OnboardingHealthScreen — Paso 2/4: Sensibilidad (S)
 // ============================================================
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -13,6 +13,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { AuthStackParamList } from '../../../navigation/AuthNavigator';
+import { supabase } from '../../../supabase';
 import { MaraiHeaderStrip } from '../../../components/common/MaraiHeader';
 import { MaraiButton } from '../../../components/common/MaraiButton';
 import { MaraiCard } from '../../../components/common/MaraiCard';
@@ -45,34 +46,36 @@ const stepStyles = StyleSheet.create({
   dotInactive: { backgroundColor: '#BCCDC8' },
 });
 
-// Catálogos (Deben coincidir con master_data)
-const ENFERMEDADES = [
-  'Ninguna',
-  'Diabetes Tipo 1', 'Diabetes Tipo 2', 'Hipotiroidismo', 'Hipertiroidismo', 
-  'Hipertensión arterial', 'Arritmia cardíaca', 'Asma', 'EPOC', 
-  'Depresión mayor', 'Trastorno de ansiedad generalizada', 'TDAH', 'Migraña crónica'
-];
-
-const DISCAPACIDADES = [
-  'Ninguna',
-  'Discapacidad visual parcial', 'Discapacidad visual total', 'Discapacidad auditiva parcial', 
-  'Discapacidad auditiva total', 'Discapacidad motriz superior', 'Discapacidad motriz inferior', 
-  'Discapacidad intelectual', 'Discapacidad psicosocial'
-];
-
-const MEDICAMENTOS = [
-  'Ninguno',
-  'Metformina', 'Insulina', 'Levotiroxina', 'Losartán', 'Enalapril', 
-  'Atorvastatina', 'Amlodipino', 'Salbutamol', 'Montelukast', 'Omeprazol', 
-  'Sertralina', 'Fluoxetina', 'Alprazolam', 'Clonazepam', 'Ibuprofeno'
-];
+// Las listas se obtendrán dinámicamente de Supabase
 
 export default function OnboardingHealthScreen({ navigation, route }: Props) {
   const prevData = route.params;
 
+  const [enfermedadesList, setEnfermedadesList] = useState<string[]>(['Ninguna']);
+  const [discapacidadesList, setDiscapacidadesList] = useState<string[]>(['Ninguna']);
+  const [medicamentosList, setMedicamentosList] = useState<string[]>(['Ninguno']);
+
   const [selectedEnfermedades, setSelectedEnfermedades] = useState<string[]>([]);
   const [selectedDiscapacidades, setSelectedDiscapacidades] = useState<string[]>([]);
   const [selectedMedicamentos, setSelectedMedicamentos] = useState<string[]>([]);
+
+  useEffect(() => {
+    const fetchCatalogs = async () => {
+      try {
+        const { data: disData } = await supabase.schema('master_data').from('master_diseases').select('name').order('name');
+        if (disData) setEnfermedadesList(['Ninguna', ...disData.map(d => d.name)]);
+
+        const { data: discData } = await supabase.schema('master_data').from('master_disabilities').select('name').order('name');
+        if (discData) setDiscapacidadesList(['Ninguna', ...discData.map(d => d.name)]);
+
+        const { data: medData } = await supabase.schema('master_data').from('master_medications').select('name').order('name');
+        if (medData) setMedicamentosList(['Ninguno', ...medData.map(d => d.name)]);
+      } catch (err) {
+        console.error('Error fetching catalogs:', err);
+      }
+    };
+    fetchCatalogs();
+  }, []);
 
   const toggleSelection = (
     item: string,

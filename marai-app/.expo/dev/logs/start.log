@@ -1041,3 +1041,111 @@
 {"_e":"metro:client_log","_t":1785016649921,"level":"log","data":["[DEBUG] Found master_diseases:","[]"]}
 {"_e":"metro:client_log","_t":1785016649926,"level":"warn","data":["[DEBUG] diseaseList empty! Check DB schema matching."]}
 {"_e":"metro:client_log","_t":1785016650262,"level":"log","data":["[DEBUG] Found master meds:","[]"]}
+{"_e":"root:init","_t":1785293706886,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785293706886,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785293706889,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785293707148,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785293707438,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1785293709988,"atlas":false,"workers":1,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785293717990,"id":"3","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785293717991,"id":"3","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785293718002,"id":"3","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785293718113,"id":"3","progress":0.0524023806067644,"total":83,"current":19}
+{"_e":"metro:bundling:progress","_t":1785293718213,"id":"3","progress":0.0524023806067644,"total":183,"current":30}
+{"_e":"metro:bundling:progress","_t":1785293718313,"id":"3","progress":0.14679761013490703,"total":261,"current":100}
+{"_e":"metro:bundling:progress","_t":1785293718413,"id":"3","progress":0.18408738130021915,"total":296,"current":127}
+{"_e":"metro:bundling:progress","_t":1785293718513,"id":"3","progress":0.26068582798623596,"total":331,"current":169}
+{"_e":"metro:bundling:progress","_t":1785293718614,"id":"3","progress":0.2711389657224887,"total":338,"current":176}
+{"_e":"metro:bundling:progress","_t":1785293718716,"id":"3","progress":0.3180606589451152,"total":383,"current":216}
+{"_e":"metro:bundling:progress","_t":1785293718816,"id":"3","progress":0.3180606589451152,"total":445,"current":243}
+{"_e":"metro:bundling:progress","_t":1785293718920,"id":"3","progress":0.32111111111111107,"total":510,"current":289}
+{"_e":"metro:bundling:progress","_t":1785293719026,"id":"3","progress":0.3540036741562929,"total":558,"current":332}
+{"_e":"metro:bundling:progress","_t":1785293719125,"id":"3","progress":0.3655531663397213,"total":564,"current":341}
+{"_e":"metro:bundling:progress","_t":1785293719236,"id":"3","progress":0.410400390625,"total":640,"current":410}
+{"_e":"metro:bundling:progress","_t":1785293719336,"id":"3","progress":0.5735990982927754,"total":713,"current":540}
+{"_e":"metro:bundling:progress","_t":1785293719436,"id":"3","progress":0.5735990982927754,"total":825,"current":607}
+{"_e":"metro:bundling:progress","_t":1785293719543,"id":"3","progress":0.6319110580575676,"total":907,"current":721}
+{"_e":"metro:bundling:progress","_t":1785293719642,"id":"3","progress":0.6319110580575676,"total":957,"current":748}
+{"_e":"metro:bundling:progress","_t":1785293719742,"id":"3","progress":0.7475901966646704,"total":1049,"current":907}
+{"_e":"metro:bundling:progress","_t":1785293719842,"id":"3","progress":0.8799585171910304,"total":1114,"current":1045}
+{"_e":"metro:bundling:progress","_t":1785293719942,"id":"3","progress":0.9280447356158,"total":1146,"current":1104}
+{"_e":"metro:bundling:progress","_t":1785293720042,"id":"3","progress":0.999,"total":1166,"current":1166}
+{"_e":"metro:bundling:done","_t":1785293720111,"id":"3","total":1166,"ms":2120.313634}
+{"_e":"root:init","_t":1785298830826,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785298830826,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785298830829,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785298831062,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785298831374,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1785298833694,"atlas":false,"workers":1,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785298918598,"id":"3","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785298918598,"id":"3","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785298918633,"id":"3","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785298918733,"id":"3","progress":0.10795918367346939,"total":210,"current":69}
+{"_e":"metro:bundling:progress","_t":1785298918833,"id":"3","progress":0.2650117292811876,"total":338,"current":174}
+{"_e":"metro:bundling:progress","_t":1785298918935,"id":"3","progress":0.36260868712170014,"total":553,"current":333}
+{"_e":"metro:bundling:progress","_t":1785298919035,"id":"3","progress":0.5614500702241682,"total":714,"current":535}
+{"_e":"metro:bundling:progress","_t":1785298919139,"id":"3","progress":0.6319110580575676,"total":907,"current":721}
+{"_e":"metro:bundling:progress","_t":1785298919247,"id":"3","progress":0.75244375420442,"total":1041,"current":903}
+{"_e":"metro:bundling:progress","_t":1785298919347,"id":"3","progress":0.9347258824202436,"total":1145,"current":1107}
+{"_e":"metro:bundling:done","_t":1785298919456,"id":"3","total":1145,"ms":857.472945}
+{"_e":"metro:client_log","_t":1785299019880,"level":"log","data":["[DEBUG] Fetching user profiles for:","bc43349f-291d-4fa0-924e-a881dcd44df0"]}
+{"_e":"metro:client_log","_t":1785299020148,"level":"log","data":["[DEBUG] Fetched diseases mapping:","[]"]}
+{"_e":"metro:client_log","_t":1785299020152,"level":"log","data":["[DEBUG] Fetched meds mapping:","[{\"medication_id\": 1}]"]}
+{"_e":"metro:client_log","_t":1785299020412,"level":"log","data":["[DEBUG] Master diseases found:","[]"]}
+{"_e":"metro:client_log","_t":1785299020417,"level":"log","data":["[DEBUG] Master meds found:","[{\"name\": \"Metformina\"}]"]}
+{"_e":"metro:client_log","_t":1785299026225,"level":"log","data":["[DEBUG] updateSensibilidad Called with:","{\"discapacidades\": [\"Discapacidad visual parcial\"], \"enfermedades\": [\"TDAH\", \"Diabetes Tipo 1\", \"Asma\"], \"medicamentos\": [\"Ibuprofeno\"], \"userId\": \"bc43349f-291d-4fa0-924e-a881dcd44df0\"}"]}
+{"_e":"metro:client_log","_t":1785299026411,"level":"log","data":["[DEBUG] Querying master_diseases for:","[\"TDAH\", \"Diabetes Tipo 1\", \"Asma\"]"]}
+{"_e":"metro:client_log","_t":1785299026511,"level":"log","data":["[DEBUG] Found master_diseases:","[{\"id\": 1, \"name\": \"Diabetes Tipo 1\"}, {\"id\": 7, \"name\": \"Asma\"}, {\"id\": 11, \"name\": \"TDAH\"}]"]}
+{"_e":"metro:client_log","_t":1785299026516,"level":"log","data":["[DEBUG] Inserting user_diseases:","[{\"disease_id\": 1, \"user_id\": \"bc43349f-291d-4fa0-924e-a881dcd44df0\"}, {\"disease_id\": 7, \"user_id\": \"bc43349f-291d-4fa0-924e-a881dcd44df0\"}, {\"disease_id\": 11, \"user_id\": \"bc43349f-291d-4fa0-924e-a881dcd44df0\"}]"]}
+{"_e":"metro:client_log","_t":1785299027333,"level":"log","data":["[DEBUG] Found master meds:","[{\"id\": 15, \"name\": \"Ibuprofeno\"}]"]}
+{"_e":"metro:client_log","_t":1785299029882,"level":"log","data":["[DEBUG] Fetching user profiles for:","bc43349f-291d-4fa0-924e-a881dcd44df0"]}
+{"_e":"metro:client_log","_t":1785299030060,"level":"log","data":["[DEBUG] Fetched diseases mapping:","[{\"disease_id\": 1}, {\"disease_id\": 7}, {\"disease_id\": 11}]"]}
+{"_e":"metro:client_log","_t":1785299030064,"level":"log","data":["[DEBUG] Fetched meds mapping:","[{\"medication_id\": 15}]"]}
+{"_e":"metro:client_log","_t":1785299030306,"level":"log","data":["[DEBUG] Master diseases found:","[{\"name\": \"Diabetes Tipo 1\"}, {\"name\": \"Asma\"}, {\"name\": \"TDAH\"}]"]}
+{"_e":"metro:client_log","_t":1785299030310,"level":"log","data":["[DEBUG] Master meds found:","[{\"name\": \"Ibuprofeno\"}]"]}
+{"_e":"metro:client_log","_t":1785299054093,"level":"log","data":["[DEBUG] Fetching user profiles for:","bc43349f-291d-4fa0-924e-a881dcd44df0"]}
+{"_e":"metro:client_log","_t":1785299054354,"level":"log","data":["[DEBUG] Fetched diseases mapping:","[{\"disease_id\": 1}, {\"disease_id\": 7}, {\"disease_id\": 11}]"]}
+{"_e":"metro:client_log","_t":1785299054359,"level":"log","data":["[DEBUG] Fetched meds mapping:","[{\"medication_id\": 15}]"]}
+{"_e":"metro:client_log","_t":1785299054684,"level":"log","data":["[DEBUG] Master diseases found:","[{\"name\": \"Diabetes Tipo 1\"}, {\"name\": \"Asma\"}, {\"name\": \"TDAH\"}]"]}
+{"_e":"metro:client_log","_t":1785299054688,"level":"log","data":["[DEBUG] Master meds found:","[{\"name\": \"Ibuprofeno\"}]"]}
+{"_e":"root:init","_t":1785303728505,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785303728506,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785303728507,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785303728660,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785303728822,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1785303730584,"atlas":false,"workers":1,"host":"::","port":8081}
+{"_e":"root:init","_t":1785304478722,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785304478723,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785304478725,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785304478911,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785304479114,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1785304481492,"atlas":false,"workers":1,"host":"::","port":8081}
+{"_e":"root:init","_t":1785305101309,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785305101309,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785305101311,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785305101454,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785305101614,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1785305103445,"atlas":false,"workers":1,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1785305107614,"id":"1","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1785305107614,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785305107620,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1785305107719,"id":"1","progress":0.02200821156865113,"total":182,"current":27}
+{"_e":"metro:bundling:progress","_t":1785305107819,"id":"1","progress":0.3007284079084287,"total":341,"current":187}
+{"_e":"metro:bundling:progress","_t":1785305108196,"id":"1","progress":0.3672405478564816,"total":533,"current":323}
+{"_e":"metro:bundling:progress","_t":1785305108297,"id":"1","progress":0.3672405478564816,"total":576,"current":349}
+{"_e":"metro:bundling:progress","_t":1785305108397,"id":"1","progress":0.4875540803576741,"total":686,"current":479}
+{"_e":"metro:bundling:progress","_t":1785305108497,"id":"1","progress":0.6315512477522914,"total":906,"current":720}
+{"_e":"metro:bundling:progress","_t":1785305108597,"id":"1","progress":0.751664110253886,"total":1045,"current":906}
+{"_e":"metro:bundling:progress","_t":1785305108710,"id":"1","progress":0.9149338374291116,"total":1127,"current":1078}
+{"_e":"metro:bundling:done","_t":1785305108812,"id":"1","total":1127,"ms":1198.178602}
+{"_e":"metro:client_log","_t":1785305126977,"level":"log","data":["[DEBUG] Fetching user profiles for:","e9d9eb9f-26e9-426a-a25e-af03f214251f"]}
+{"_e":"metro:client_log","_t":1785305127254,"level":"log","data":["[DEBUG] Fetched diseases mapping:","[{\"disease_id\": 2}, {\"disease_id\": 3}, {\"disease_id\": 5}, {\"disease_id\": 7}, {\"disease_id\": 10}, {\"disease_id\": 11}]"]}
+{"_e":"metro:client_log","_t":1785305127259,"level":"log","data":["[DEBUG] Fetched meds mapping:","[{\"medication_id\": 15}]"]}
+{"_e":"metro:client_log","_t":1785305127464,"level":"log","data":["[DEBUG] Master diseases found:","[{\"name\": \"Diabetes Tipo 2\"}, {\"name\": \"Hipotiroidismo\"}, {\"name\": \"Hipertensión arterial\"}, {\"name\": \"Asma\"}, {\"name\": \"Trastorno de ansiedad generalizada\"}, {\"name\": \"TDAH\"}]"]}
+{"_e":"metro:client_log","_t":1785305127469,"level":"log","data":["[DEBUG] Master meds found:","[{\"name\": \"Ibuprofeno\"}]"]}
+{"_e":"root:init","_t":1785308053006,"format":"v0-jsonl","version":"56.1.20"}
+{"_e":"env:mode","_t":1785308053006,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1785308053008,"mode":"development","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_SUPABASE_KEY":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6d3ljam1xb2FseXZ5bGRibGp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NjgyOTEsImV4cCI6MjA5NjM0NDI5MX0.GddseB5wzdGrtNXXfHZzUXx7ln-rYi2ZC50ql2pFeiY","EXPO_PUBLIC_SUPABASE_URL":"https://wzwycjmqoalyvyldbljt.supabase.co"}}
+{"_e":"devserver:start","_t":1785308053169,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1785308053350,"serverRoot":"../../..","projectRoot":"../../..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1785308055111,"atlas":false,"workers":1,"host":"::","port":8081}
