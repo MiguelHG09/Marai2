@@ -1,9 +1,0 @@
-# Entornos virtuales
-venv_ia/
-__pycache__/
-
-# Archivos de SO
-.DS_Store
-
-# (Opcional) Si en el futuro agregas un .env para contraseñas
-.env

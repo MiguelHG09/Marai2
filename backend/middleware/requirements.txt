@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic-settings
+PyJWT
+supabase
+scikit-learn
+numpy
+torch

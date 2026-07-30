@@ -1,0 +1,162 @@
+.panel {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 56px 48px;
+  box-sizing: border-box;
+  background-color: #faeeda;
+}
+
+.content {
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  margin-bottom: 50px;
+}
+
+.introduction {
+  margin-bottom: 30px;
+}
+
+.title {
+  margin: 0 0 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 31px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #70410c;
+}
+
+.description {
+  max-width: 380px;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #9a642b;
+}
+
+.benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  margin-bottom: 34px;
+}
+
+.benefit {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.check {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.benefitTitle {
+  margin: 0 0 5px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #70410c;
+}
+
+.benefitDescription {
+  max-width: 385px;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #9a642b;
+}
+
+.welcomeCard {
+  width: 100%;
+  max-width: 340px;
+  min-height: 94px;
+  padding: 18px 22px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #f0d89a;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.mascot {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 38px;
+}
+
+.welcomeTitle {
+  margin: 0 0 5px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #70410c;
+}
+
+.welcomeText {
+  max-width: 190px;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #9a642b;
+}
+
+@media (max-width: 1000px) {
+  .panel {
+    min-height: auto;
+    padding: 48px 28px;
+  }
+
+  .content {
+    max-width: 620px;
+  }
+
+  .brand {
+    margin-bottom: 36px;
+  }
+
+  .welcomeCard {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 38px 20px;
+  }
+
+  .title {
+    font-size: 27px;
+  }
+
+  .benefit {
+    grid-template-columns: 22px 1fr;
+  }
+}
