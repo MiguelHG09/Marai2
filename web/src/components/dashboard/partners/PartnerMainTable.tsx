@@ -52,9 +52,29 @@ export default function PartnerMainTable({ filter }: PartnerMainTableProps) {
   const filteredPartners = useMemo(() => {
     if (filter === 'Todos') return partners;
     if (filter === 'Activos') return partners.filter(p => p.approval_status === 'approved');
-    if (filter === 'Suspendidos/Rechazados') return partners.filter(p => p.approval_status === 'rejected');
+    if (filter === 'Suspendidos') return partners.filter(p => p.approval_status === 'suspended');
+    if (filter === 'Rechazados') return partners.filter(p => p.approval_status === 'rejected');
     return partners;
   }, [partners, filter]);
+
+  useEffect(() => {
+    const handleExportEvent = () => {
+      const csvContent = "data:text/csv;charset=utf-8," 
+        + "ID,Negocio,Rubro,Plan,Estado\n"
+        + filteredPartners.map(p => `${p.user_id},"${p.commercial_name}","${p.business_category}",${p.partner_tier},${p.approval_status}`).join("\n");
+      
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `partners_export_${filter}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+
+    window.addEventListener('export-partners', handleExportEvent);
+    return () => window.removeEventListener('export-partners', handleExportEvent);
+  }, [filteredPartners, filter]);
 
   const handleRevokeConfirm = async (reason: string) => {
     if (!revokePartner || !user) return;

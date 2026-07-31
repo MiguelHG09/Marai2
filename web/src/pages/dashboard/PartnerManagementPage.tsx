@@ -7,10 +7,15 @@ import PartnerMainTable from '../../components/dashboard/partners/PartnerMainTab
 import PendingRequestsList from '../../components/dashboard/partners/PendingRequestsList';
 import TopPartnersList from '../../components/dashboard/partners/TopPartnersList';
 
-export type FilterOption = 'Todos' | 'Activos' | 'Suspendidos/Rechazados';
+export type FilterOption = 'Todos' | 'Activos' | 'Suspendidos' | 'Rechazados';
 
 export default function PartnerManagementPage() {
   const [filter, setFilter] = useState<FilterOption>('Todos');
+
+  const handleExport = () => {
+    // Dispatch custom event to tell the table to export
+    window.dispatchEvent(new CustomEvent('export-partners'));
+  };
 
   return (
     <SuperAdminLayout>
@@ -22,7 +27,7 @@ export default function PartnerManagementPage() {
       <div style={{ marginTop: '2rem' }}>
         <PartnerStatCards />
         
-        <PartnerTabs currentFilter={filter} onFilterChange={setFilter} />
+        <PartnerTabs currentFilter={filter} onFilterChange={setFilter} onExport={handleExport} />
         
         <PartnerMainTable filter={filter} />
         
