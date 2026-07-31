@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.middleware.cors import CORSMiddleware
 import random
 
 from app.services.db_client import obtener_datos_usuario, obtener_ids_cortex, supabase
@@ -8,6 +9,14 @@ from app.ml.tft_model import amai_model
 app = FastAPI(
     title="Marai IA Middleware", 
     description="API predictiva para calculo de vibrancia y recomendaciones"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], # En producción cambiar por el dominio real
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 security = HTTPBearer()
@@ -102,5 +111,52 @@ def predict_cortex(user_id: str, payload: dict = Depends(verify_jwt)):
         cortex_recommendations = random.sample(ids_reales, cantidad)
     
     return {"user_id": user_id, "cortex_recommendations": cortex_recommendations, "status": "success"}
+
+from pydantic import BaseModel
+from app.services.db_client import db_security, db_partners
+
+class RevokePayload(BaseModel):
+    reason: str
+
+@app.post("/api/v1/admin/partners/{partner_id}/revoke")
+def revoke_partner(partner_id: str, body: RevokePayload, payload: dict = Depends(verify_jwt)):
+    admin_id = payload.get("sub")
+    
+    # 1. Verificar si el admin es Super Admin (role_id = 4)
+    admin_resp = db_security.table("users").select("role_id").eq("id", admin_id).execute()
+    
+    print(f"[DEBUG REVOKE] Admin ID (del token): {admin_id}")
+    print(f"[DEBUG REVOKE] Respuesta Supabase: {admin_resp}")
+    
+    if not admin_resp.data:
+        print("[DEBUG REVOKE] Error: No se encontró el usuario en la tabla security.users o RLS bloqueó a la service key.")
+        raise HTTPException(status_code=403, detail="No tienes permisos de Super Admin para revocar partners.")
+        
+    role_id = admin_resp.data[0].get("role_id")
+    print(f"[DEBUG REVOKE] Role ID encontrado: {role_id} (tipo: {type(role_id)})")
+    
+    if str(role_id) != "4":
+        raise HTTPException(status_code=403, detail="No tienes permisos de Super Admin para revocar partners.")
+
+    try:
+        # 2. Actualizar partner_profiles a rejected
+        db_partners.table("partner_profiles").update({"approval_status": "rejected"}).eq("user_id", partner_id).execute()
+        
+        # 3. Desactivar el login del partner en security.users
+        db_security.table("users").update({"is_active": False}).eq("id", partner_id).execute()
+        
+        # 4. Registrar en auditoria
+        db_security.table("super_admin_audit_logs").insert({
+            "admin_id": admin_id,
+            "target_table": "partner_profiles",
+            "target_record_id": partner_id,
+            "action_type": "REVOKE_PARTNER",
+            "new_state": {"reason": body.reason, "status": "rejected"}
+        }).execute()
+        
+        return {"status": "success", "message": "Partner revocado correctamente."}
+    except Exception as e:
+        print(f"[ERROR REVOKE] {e}")
+        raise HTTPException(status_code=500, detail="Error interno al revocar partner.")
 
 

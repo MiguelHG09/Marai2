@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import SuperAdminLayout from '../../components/layout/SuperAdminLayout';
 import DashboardHeader from '../../components/dashboard/DashboardHeader';
 import PartnerStatCards from '../../components/dashboard/partners/PartnerStatCards';
@@ -7,7 +7,11 @@ import PartnerMainTable from '../../components/dashboard/partners/PartnerMainTab
 import PendingRequestsList from '../../components/dashboard/partners/PendingRequestsList';
 import TopPartnersList from '../../components/dashboard/partners/TopPartnersList';
 
+export type FilterOption = 'Todos' | 'Activos' | 'Suspendidos/Rechazados';
+
 export default function PartnerManagementPage() {
+  const [filter, setFilter] = useState<FilterOption>('Todos');
+
   return (
     <SuperAdminLayout>
       <DashboardHeader 
@@ -18,9 +22,9 @@ export default function PartnerManagementPage() {
       <div style={{ marginTop: '2rem' }}>
         <PartnerStatCards />
         
-        <PartnerTabs />
+        <PartnerTabs currentFilter={filter} onFilterChange={setFilter} />
         
-        <PartnerMainTable />
+        <PartnerMainTable filter={filter} />
         
         <div style={{ 
           display: 'grid', 

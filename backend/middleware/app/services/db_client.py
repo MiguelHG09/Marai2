@@ -3,7 +3,7 @@ from datetime import datetime
 from app.core.config import settings
 
 url = settings.supabase_url
-key = settings.supabase_key
+key = settings.supabase_service_key # Usar la service key en lugar de la anon key
 
 # Instancias separadas para respetar la arquitectura de microesquemas de la base de datos
 db_security = create_client(url, key, options=ClientOptions(schema="security"))

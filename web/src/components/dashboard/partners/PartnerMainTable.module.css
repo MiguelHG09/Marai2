@@ -38,3 +38,80 @@
 .col:first-child { text-align: left; flex: 0.5; }
 .col:nth-child(2) { text-align: left; flex: 1.5; }
 .col:last-child { text-align: right; }
+
+.tableRow {
+  display: flex;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+  align-items: center;
+  transition: background-color 0.2s;
+}
+
+.tableRow:hover {
+  background-color: #F9FAFB;
+}
+
+.cell {
+  flex: 1;
+  font-size: 0.85rem;
+  color: #374151;
+  text-align: center;
+}
+
+.cell:first-child { text-align: left; flex: 0.5; font-family: monospace; color: #6B7280; }
+.cell:nth-child(2) { text-align: left; flex: 1.5; font-weight: 500; color: #111827; }
+.cell:last-child { text-align: right; display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+.statusBadge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.statusApproved {
+  background-color: #D1FAE5;
+  color: #065F46;
+}
+
+.statusRejected {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+.actionBtn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  border: 1px solid #D1D5DB;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #374151;
+}
+
+.actionBtn:hover {
+  background-color: #F3F4F6;
+}
+
+.revokeBtn {
+  color: #DC2626;
+  border-color: #FECACA;
+}
+
+.revokeBtn:hover {
+  background-color: #FEF2F2;
+}
+
+.loading {
+  padding: 2rem;
+  text-align: center;
+  color: #6B7280;
+}
+
+.emptyState {
+  padding: 2rem;
+  text-align: center;
+  color: #6B7280;
+  font-style: italic;
+}
