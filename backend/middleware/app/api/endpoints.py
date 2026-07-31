@@ -339,3 +339,24 @@ def reject_pending_partner(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Ocurrió un error inesperado rechazando al partner."
         )
+
+# NUEVO: Ruta para obtener la lista principal de partners (activos, rechazados, suspendidos)
+@app.get("/api/v1/admin/partners")
+def get_all_partners(payload: dict = Depends(verify_super_admin)):
+    try:
+        response = db_partners.table("partner_profiles").select("*").in_("approval_status", ["approved", "rejected", "suspended"]).execute()
+        return {"partners": response.data or [], "status": "success"}
+    except Exception as e:
+        print(f"[ERROR FETCH PARTNERS] {e}")
+        raise HTTPException(status_code=500, detail="Error interno al obtener partners.")
+
+# NUEVO: Ruta para obtener el historial de auditoria de suspensiones de un partner
+@app.get("/api/v1/admin/partners/{partner_id}/audit-logs")
+def get_partner_audit_logs(partner_id: UUID, payload: dict = Depends(verify_super_admin)):
+    try:
+        # Nota: supabase-py usa .order("columna", desc=True) para ordenamiento descendente
+        response = db_security.table("super_admin_audit_logs").select("*").eq("target_record_id", str(partner_id)).eq("action_type", "REVOKE_PARTNER").order("executed_at", desc=True).execute()
+        return {"logs": response.data or [], "status": "success"}
+    except Exception as e:
+        print(f"[ERROR FETCH AUDIT LOGS] {e}")
+        raise HTTPException(status_code=500, detail="Error interno al obtener el historial de auditoría.")

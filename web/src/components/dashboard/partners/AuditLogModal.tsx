@@ -17,16 +17,21 @@ export default function AuditLogModal({ partnerId, partnerName, onClose }: Audit
     async function fetchLogs() {
       try {
         setLoading(true);
-        const { data, error } = await supabase
-          .schema('security')
-          .from('super_admin_audit_logs')
-          .select('*')
-          .eq('target_record_id', partnerId)
-          .eq('action_type', 'REVOKE_PARTNER')
-          .order('executed_at', { ascending: false });
-        
-        if (error) throw error;
-        setLogs(data || []);
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) throw new Error('No hay sesión activa.');
+
+        const response = await fetch(`http://localhost:8000/api/v1/admin/partners/${partnerId}/audit-logs`, {
+          headers: {
+            'Authorization': `Bearer ${session.access_token}`
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error('Error al cargar la auditoría');
+        }
+
+        const data = await response.json();
+        setLogs(data.logs || []);
       } catch (err: any) {
         console.error(err);
         setError('Error al cargar la auditoría');

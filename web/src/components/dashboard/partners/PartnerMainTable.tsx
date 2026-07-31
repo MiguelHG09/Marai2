@@ -30,14 +30,21 @@ export default function PartnerMainTable({ filter }: PartnerMainTableProps) {
   const fetchPartners = async () => {
     try {
       setLoading(true);
-      const { data, error } = await supabase
-        .schema('partners')
-        .from('partner_profiles')
-        .select('*')
-        .in('approval_status', ['approved', 'rejected']);
-        
-      if (error) throw error;
-      setPartners(data || []);
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error('No hay sesión activa.');
+
+      const response = await fetch('http://localhost:8000/api/v1/admin/partners', {
+        headers: {
+          'Authorization': `Bearer ${session.access_token}`
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error('Error al cargar partners');
+      }
+      
+      const data = await response.json();
+      setPartners(data.partners || []);
     } catch (err) {
       console.error('Error fetching partners:', err);
     } finally {
