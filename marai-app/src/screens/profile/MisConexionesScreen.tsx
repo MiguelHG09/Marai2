@@ -9,6 +9,8 @@ import { MaraiButton } from '../../components/common/MaraiButton';
 import { MaraiCard } from '../../components/common/MaraiCard';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
+import { useAuth } from '../../context/AuthContext';
+import { calendarService } from '../../services/calendarService';
 
 interface Props { navigation: any; }
 
@@ -41,17 +43,119 @@ const STATUS_CONFIG = {
  * para reconectar o vincular nuevas fuentes de datos.
  */
 export default function MisConexionesScreen({ navigation }: Props) {
+  const { user } = useAuth();
+  const [isSyncingCalendar, setIsSyncingCalendar] = useState(false);
   const [connections, setConnections] = useState(MOCK_CONNECTIONS);
 
-  // TODO: Conectar con backend - POST /connections/reconnect
-  const handleReconnect = (id: string) => {
-    Alert.alert('Reconectar', 'Esta acción abrirá el flujo OAuth del backend.');
+  const handleCalendarSync = async () => {
+    if (isSyncingCalendar) {
+      return;
+    }
+
+    if (!user?.id) {
+      Alert.alert(
+        'Sesión no disponible',
+        'Debes iniciar sesión para sincronizar tu calendario.',
+      );
+      return;
+    }
+
+    try {
+      setIsSyncingCalendar(true);
+
+      const result = await calendarService.syncUpcomingEvents(user.id);
+
+      if (result.status === 'permission_denied') {
+        Alert.alert(
+          'Permiso necesario',
+          'Marai necesita permiso para leer el calendario del dispositivo.',
+        );
+        return;
+      }
+
+      if (result.status === 'no_calendars') {
+        Alert.alert(
+          'Sin calendarios',
+          'No encontramos calendarios disponibles en tu dispositivo.',
+        );
+        return;
+      }
+
+      const syncTime = new Date(result.syncedAt).toLocaleTimeString('es-CO', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      setConnections((currentConnections) =>
+        currentConnections.map((connection) =>
+          connection.id === 'calendar'
+            ? {
+              ...connection,
+              name: 'Calendario del dispositivo',
+              details: 'Eventos locales · Próximos 7 días',
+              status: 'active',
+              lastSync: `hoy ${syncTime}`,
+            }
+            : connection,
+        ),
+      );
+
+      if (result.status === 'no_events') {
+        Alert.alert(
+          'Sin eventos',
+          'No hay eventos en los próximos 7 días.',
+        );
+        return;
+      }
+
+      if (result.status === 'up_to_date') {
+        Alert.alert(
+          'Calendario actualizado',
+          'Todos los eventos del período ya estaban sincronizados.',
+        );
+        return;
+      }
+
+      Alert.alert(
+        'Sincronización completa',
+        `Se guardaron ${result.insertedCount} de ${result.readCount} eventos encontrados.`,
+      );
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Ocurrió un error inesperado al sincronizar el calendario.';
+
+      Alert.alert('Error de sincronización', message);
+    } finally {
+      setIsSyncingCalendar(false);
+    }
   };
 
-  // TODO: Conectar con backend - POST /connections/link
-  const handleLink = (id: string) => {
-    Alert.alert('Vincular', 'Esta acción abrirá el flujo de vinculación del backend.');
+  const handleReconnect = (id: string) => {
+    if (id === 'calendar') {
+      void handleCalendarSync();
+      return;
+    }
+
+    Alert.alert(
+      'Reconectar',
+      'Esta acción abrirá el flujo OAuth del backend.',
+    );
   };
+
+  const handleLink = (id: string) => {
+    if (id === 'calendar') {
+      void handleCalendarSync();
+      return;
+    }
+
+    Alert.alert(
+      'Vincular',
+      'Esta acción abrirá el flujo de vinculación del backend.',
+    );
+  };
+
 
   return (
     <View style={styles.container}>
