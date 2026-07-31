@@ -1,12 +1,13 @@
 import { useCallback, useState } from 'react';
 import { supabase } from '../supabase';
-import type { UserRole } from '../types/auth';
 
 type UseAuthResult = {
   loading: boolean;
   error: string | null;
   login: (email: string, password: string) => Promise<void>;
 };
+
+const SUSPENDED_MESSAGE = 'Tu cuenta aún no está aprobada o fue suspendida';
 
 function translateAuthError(message: string): string {
   const normalized = message.toLowerCase();
@@ -26,25 +27,6 @@ function translateAuthError(message: string): string {
   return 'Ocurrió un error al iniciar sesión. Intenta de nuevo.';
 }
 
-// Las rutas de dashboard no existen aún, solo se deja el TODO.
-function resolveRedirect(role: UserRole | undefined) {
-  switch (role) {
-    case 'Partner':
-      // TODO: Partner → /dashboard/partner
-      break;
-    case 'EmpresaB2B':
-      // TODO: EmpresaB2B → /dashboard/empresa
-      break;
-    case 'SuperAdmin':
-      // TODO: SuperAdmin → /dashboard/admin
-      break;
-    case 'UsuarioFinal':
-    default:
-      // TODO: UsuarioFinal → mostrar modal o redirigir a página de descarga
-      break;
-  }
-}
-
 export function useAuth(): UseAuthResult {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -61,25 +43,55 @@ export function useAuth(): UseAuthResult {
       return;
     }
 
-    if (data.user) {
-      // Fetch user role
-      const { data: roleData } = await supabase
-        .schema('security')
-        .from('users')
-        .select('role_id')
-        .eq('id', data.user.id)
+    if (!data.user) {
+      setLoading(false);
+      return;
+    }
+
+    // Guardia de Login: la cuenta debe existir, estar activa y (si es Partner) aprobada.
+    const { data: userRow, error: userError } = await supabase
+      .schema('security')
+      .from('users')
+      .select('role_id, is_active')
+      .eq('id', data.user.id)
+      .single();
+
+    if (userError || !userRow) {
+      await supabase.auth.signOut();
+      setError('No se pudo verificar tu cuenta. Intenta de nuevo.');
+      setLoading(false);
+      return;
+    }
+
+    if (!userRow.is_active) {
+      await supabase.auth.signOut();
+      setError(SUSPENDED_MESSAGE);
+      setLoading(false);
+      return;
+    }
+
+    const roleId = userRow.role_id;
+
+    if (roleId === 2) {
+      const { data: profile, error: profileError } = await supabase
+        .schema('partners')
+        .from('partner_profiles')
+        .select('approval_status')
+        .eq('user_id', data.user.id)
         .single();
-      
-      const roleId = roleData?.role_id || 1;
-      
-      if (roleId === 4) {
-        window.location.href = '/admin';
-      } else if (roleId === 2 || roleId === 3) {
-        window.location.href = '/dashboard';
-      } else {
-        // Redirigir a home temporalmente, ProtectedRoute mostrará mensaje
-        window.location.href = '/dashboard'; 
+
+      if (profileError || !profile || profile.approval_status !== 'approved') {
+        await supabase.auth.signOut();
+        setError(SUSPENDED_MESSAGE);
+        setLoading(false);
+        return;
       }
+    }
+
+    if (roleId === 4) {
+      window.location.href = '/admin';
+    } else {
+      window.location.href = '/dashboard';
     }
 
     setLoading(false);

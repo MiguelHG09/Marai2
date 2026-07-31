@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Colors } from '../../../constants/colors';
 import Button from '../../common/Button';
 import Modal from './Modal';
 import TextField from '../forms/TextField';
@@ -8,17 +7,21 @@ import SelectField from '../forms/SelectField';
 import ToggleField from '../forms/ToggleField';
 import formStyles from '../forms/FormFields.module.css';
 
+export interface ServiceFormValues {
+  nombre: string;
+  descripcion: string;
+  categoria: string;
+  duracion: string;
+  precio: string;
+  url: string;
+  publicarInmediatamente: boolean;
+}
+
 interface AddServiceModalProps {
   onClose: () => void;
-  onSave?: (data: {
-    nombre: string;
-    descripcion: string;
-    categoria: string;
-    duracion: string;
-    precio: string;
-    url: string;
-    publicarInmediatamente: boolean;
-  }) => void;
+  onSave?: (data: ServiceFormValues) => void;
+  initialValues?: ServiceFormValues;
+  saving?: boolean;
 }
 
 const CATEGORIA_OPTIONS = [
@@ -35,22 +38,23 @@ const DURACION_OPTIONS = [
   { value: '90', label: '90 min' }
 ];
 
-export default function AddServiceModal({ onClose, onSave }: AddServiceModalProps) {
-  const [nombre, setNombre] = useState('');
-  const [descripcion, setDescripcion] = useState('');
-  const [categoria, setCategoria] = useState('');
-  const [duracion, setDuracion] = useState('30');
-  const [precio, setPrecio] = useState('');
-  const [url, setUrl] = useState('');
-  const [publicarInmediatamente, setPublicarInmediatamente] = useState(true);
+export default function AddServiceModal({ onClose, onSave, initialValues, saving }: AddServiceModalProps) {
+  const [nombre, setNombre] = useState(initialValues?.nombre ?? '');
+  const [descripcion, setDescripcion] = useState(initialValues?.descripcion ?? '');
+  const [categoria, setCategoria] = useState(initialValues?.categoria ?? '');
+  const [duracion, setDuracion] = useState(initialValues?.duracion ?? '30');
+  const [precio, setPrecio] = useState(initialValues?.precio ?? '');
+  const [url, setUrl] = useState(initialValues?.url ?? '');
+  const [publicarInmediatamente, setPublicarInmediatamente] = useState(initialValues?.publicarInmediatamente ?? true);
+
+  const isEditing = Boolean(initialValues);
 
   function handleSubmit() {
     onSave?.({ nombre, descripcion, categoria, duracion, precio, url, publicarInmediatamente });
-    onClose();
   }
 
   return (
-    <Modal title="Agregar servicio" onClose={onClose}>
+    <Modal title={isEditing ? 'Editar servicio' : 'Agregar servicio'} onClose={onClose}>
       <TextField
         id="nombre-servicio"
         label="Nombre del servicio"
@@ -110,11 +114,11 @@ export default function AddServiceModal({ onClose, onSave }: AddServiceModalProp
       />
 
       <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', marginTop: '0.25rem' }}>
-        <Button color="purple" variant="outline" size="sm" onClick={onClose}>
+        <Button color="purple" variant="outline" size="sm" onClick={onClose} disabled={saving}>
           Cancelar
         </Button>
-        <Button color="purple" variant="solid" size="sm" onClick={handleSubmit}>
-          Guardar servicio
+        <Button color="purple" variant="solid" size="sm" onClick={handleSubmit} disabled={saving}>
+          {saving ? 'Guardando...' : isEditing ? 'Guardar cambios' : 'Guardar servicio'}
         </Button>
       </div>
     </Modal>

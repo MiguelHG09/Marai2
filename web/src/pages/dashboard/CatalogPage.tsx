@@ -1,28 +1,90 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Colors } from '../../constants/colors';
 import DashboardShell from '../../components/dashboard/layout/DashboardShell';
 import DashboardHeader from '../../components/dashboard/DashboardHeader';
-import AlertBanner from '../../components/dashboard/AlertBanner';
 import CatalogTable from '../../components/dashboard/catalog/CatalogTable';
-import ActionButtons from '../../components/dashboard/actions/ActionButtons';
-import AddServiceModal from '../../components/dashboard/modals/AddServiceModal';
+import AddServiceModal, { type ServiceFormValues } from '../../components/dashboard/modals/AddServiceModal';
 import Button from '../../components/common/Button';
-import { catalogServices } from '../../data/mockData';
+import {
+  partnerCatalogService,
+  toCatalogService,
+  toFormValues,
+  type PartnerServiceRow
+} from '../../services/partnerCatalogService';
 import styles from './CatalogPage.module.css';
 
 export default function CatalogPage() {
-  const [services, setServices] = useState(catalogServices);
-  const [showAddModal, setShowAddModal] = useState(false);
+  const [rows, setRows] = useState<PartnerServiceRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [showModal, setShowModal] = useState(false);
 
-  function handleTogglePause(id: number) {
-    setServices((current) =>
-      current.map((s) => (s.id === id ? { ...s, estado: s.estado === 'activo' ? 'pausado' : 'activo' } : s))
-    );
+  async function loadServices() {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await partnerCatalogService.listServices();
+      setRows(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Error al cargar el catálogo.');
+    } finally {
+      setLoading(false);
+    }
   }
 
-  function handleDelete(id: number) {
-    setServices((current) => current.filter((s) => s.id !== id));
+  useEffect(() => {
+    loadServices();
+  }, []);
+
+  function handleAddClick() {
+    setEditingId(null);
+    setShowModal(true);
   }
+
+  function handleEdit(id: number) {
+    setEditingId(id);
+    setShowModal(true);
+  }
+
+  async function handleSave(form: ServiceFormValues) {
+    setSaving(true);
+    setError(null);
+    try {
+      if (editingId != null) {
+        const updated = await partnerCatalogService.updateService(editingId, form);
+        setRows((current) => current.map((row) => (row.id === updated.id ? updated : row)));
+      } else {
+        const created = await partnerCatalogService.createService(form);
+        setRows((current) => [created, ...current]);
+      }
+      setShowModal(false);
+      setEditingId(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Error al guardar el servicio.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleTogglePause(id: number) {
+    const row = rows.find((r) => r.id === id);
+    if (!row) return;
+
+    const nextIsActive = !row.is_active;
+    setRows((current) => current.map((r) => (r.id === id ? { ...r, is_active: nextIsActive } : r)));
+
+    try {
+      await partnerCatalogService.setActive(id, nextIsActive);
+    } catch (err) {
+      setRows((current) => current.map((r) => (r.id === id ? { ...r, is_active: row.is_active } : r)));
+      setError(err instanceof Error ? err.message : 'Error al actualizar el estado del servicio.');
+    }
+  }
+
+  const editingValues = editingId != null ? rows.find((r) => r.id === editingId) : undefined;
+  const services = rows.map(toCatalogService);
 
   return (
     <DashboardShell>
@@ -31,7 +93,7 @@ export default function CatalogPage() {
         planLabel="Premium"
         actions={
           <>
-            <Button color="purple" variant="solid" size="sm" onClick={() => setShowAddModal(true)}>
+            <Button color="purple" variant="solid" size="sm" onClick={handleAddClick}>
               + Agregar servicio
             </Button>
             <Button color="purple" variant="outline" size="sm">
@@ -40,25 +102,41 @@ export default function CatalogPage() {
             <Button color="purple" variant="outline" size="sm" /*onClick={onConfigureBudget}*/>
               Configurar presupuesto
             </Button>
-            
           </>
         }
       />
 
-      <CatalogTable
-        services={services}
-        onEdit={() => setShowAddModal(true)}
-        onTogglePause={handleTogglePause}
-        onDelete={handleDelete}
-      />
+      {error && (
+        <p className={styles.footerText} style={{ color: Colors.danger }}>
+          {error}
+        </p>
+      )}
 
-      <p className={styles.footerText} style={{ color: Colors.textMutedWarm }}>
-        Mostrando {services.length} de {services.length} servicios
-      </p>
+      {loading ? (
+        <p className={styles.footerText} style={{ color: Colors.textMutedWarm }}>
+          Cargando catálogo...
+        </p>
+      ) : (
+        <>
+          <CatalogTable services={services} onEdit={handleEdit} onTogglePause={handleTogglePause} />
 
-      {/*<ActionButtons onAddService={() => setShowAddModal(true)} />*/}
+          <p className={styles.footerText} style={{ color: Colors.textMutedWarm }}>
+            Mostrando {services.length} de {services.length} servicios
+          </p>
+        </>
+      )}
 
-      {showAddModal && <AddServiceModal onClose={() => setShowAddModal(false)} />}
+      {showModal && (
+        <AddServiceModal
+          onClose={() => {
+            setShowModal(false);
+            setEditingId(null);
+          }}
+          onSave={handleSave}
+          initialValues={editingValues ? toFormValues(editingValues) : undefined}
+          saving={saving}
+        />
+      )}
     </DashboardShell>
   );
 }
