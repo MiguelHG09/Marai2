@@ -30,6 +30,13 @@
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.newBtn:hover {
+  background-color: #4540A0;
+}
+.newBtn:active {
+  background-color: #3A338A;
 }
 
 .table {
@@ -78,6 +85,12 @@
   color: #4B5563;
 }
 
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
 .actionBtn {
   background: transparent;
   border: none;
@@ -89,6 +102,9 @@
   padding: 0.25rem;
   flex-shrink: 0;
 }
+.actionBtn:hover {
+  color: #4B5563;
+}
 .actionBtn svg {
   width: 20px;
   height: 20px;
@@ -99,6 +115,7 @@
 
 .footer {
   padding: 1.5rem;
+  border-top: 1px solid #E5E7EB;
   text-align: center;
   margin-top: auto;
 }

@@ -1,9 +1,11 @@
-from fastapi import FastAPI, Depends, HTTPException
+from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+from uuid import UUID
 import random
 
-from app.services.db_client import obtener_datos_usuario, obtener_ids_cortex, supabase
+from app.services.db_client import (obtener_datos_usuario,obtener_ids_cortex,verificar_super_admin,obtener_partners_pendientes,obtener_partner_pendiente,aprobar_partner,rechazar_partner,supabase,)
 from app.ml.tft_model import amai_model
 
 app = FastAPI(
@@ -20,6 +22,15 @@ app.add_middleware(
 )
 
 security = HTTPBearer()
+
+#NUEVO: Clase para rechazar un partner con una razón administrativa
+class RejectPartnerRequest(BaseModel):
+    reason: str = Field(
+        ...,
+        min_length=3,
+        max_length=500,
+        description="Razón administrativa por la que se rechaza al partner"
+    )
 
 # Middleware de seguridad para interceptar todas las peticiones
 def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
@@ -42,6 +53,27 @@ def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
     except Exception as e:
         print(f"\n[SEGURIDAD] Token rechazado: {str(e)}\n")
         raise HTTPException(status_code=401, detail="Token no autorizado o expirado.")
+    
+
+#NUEVO: Comprobacion de permisos de super admin para administracion de negocios y partners
+def verify_super_admin(
+    payload: dict = Depends(verify_jwt)) -> dict:
+
+    admin_id = payload.get("sub")
+
+    if not admin_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="No fue posible identificar al usuario autenticado."
+        )
+
+    if not verificar_super_admin(admin_id):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="No tienes permisos de Super Admin para realizar esta acción."
+        )
+
+    return payload
 
 # Ruta principal de calculo de vibrancia
 @app.post("/api/v1/predict/amai/{user_id}")
@@ -112,32 +144,15 @@ def predict_cortex(user_id: str, payload: dict = Depends(verify_jwt)):
     
     return {"user_id": user_id, "cortex_recommendations": cortex_recommendations, "status": "success"}
 
-from pydantic import BaseModel
 from app.services.db_client import db_security, db_partners
 
 class RevokePayload(BaseModel):
     reason: str
 
 @app.post("/api/v1/admin/partners/{partner_id}/revoke")
-def revoke_partner(partner_id: str, body: RevokePayload, payload: dict = Depends(verify_jwt)):
+def revoke_partner(partner_id: str, body: RevokePayload, payload: dict = Depends(verify_super_admin)):
     admin_id = payload.get("sub")
     
-    # 1. Verificar si el admin es Super Admin (role_id = 4)
-    admin_resp = db_security.table("users").select("role_id").eq("id", admin_id).execute()
-    
-    print(f"[DEBUG REVOKE] Admin ID (del token): {admin_id}")
-    print(f"[DEBUG REVOKE] Respuesta Supabase: {admin_resp}")
-    
-    if not admin_resp.data:
-        print("[DEBUG REVOKE] Error: No se encontró el usuario en la tabla security.users o RLS bloqueó a la service key.")
-        raise HTTPException(status_code=403, detail="No tienes permisos de Super Admin para revocar partners.")
-        
-    role_id = admin_resp.data[0].get("role_id")
-    print(f"[DEBUG REVOKE] Role ID encontrado: {role_id} (tipo: {type(role_id)})")
-    
-    if str(role_id) != "4":
-        raise HTTPException(status_code=403, detail="No tienes permisos de Super Admin para revocar partners.")
-
     try:
         # 2. Actualizar partner_profiles a rejected
         db_partners.table("partner_profiles").update({"approval_status": "rejected"}).eq("user_id", partner_id).execute()
@@ -159,4 +174,168 @@ def revoke_partner(partner_id: str, body: RevokePayload, payload: dict = Depends
         print(f"[ERROR REVOKE] {e}")
         raise HTTPException(status_code=500, detail="Error interno al revocar partner.")
 
-
+
+#NUEVO: Ruta para obtener los partners pendientes de aprobacion, solo accesible para super admins
+@app.get("/api/v1/admin/partners/pending")
+def get_pending_partners(
+    payload: dict = Depends(verify_super_admin)):
+
+    try:
+        partners = obtener_partners_pendientes()
+
+        return {
+            "partners": partners,
+            "total": len(partners),
+            "status": "success"
+        }
+
+    except RuntimeError as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=str(e)
+        )
+
+    except Exception as e:
+        print(f"Error inesperado listando partners pendientes: {e}")
+
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Ocurrió un error inesperado obteniendo las solicitudes."
+        )
+
+#NUEVO: Ruta para obtener un partner pendiente de aprobacion por su ID, solo accesible para super admins
+@app.get("/api/v1/admin/partners/pending/{partner_id}")
+def get_pending_partner(
+    partner_id: UUID,
+    payload: dict = Depends(verify_super_admin)):
+
+    try:
+        partner = obtener_partner_pendiente(str(partner_id))
+
+        if partner is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=(
+                    "No se encontró el partner o la solicitud "
+                    "ya fue procesada."
+                )
+            )
+
+        return {
+            "partner": partner,
+            "status": "success"
+        }
+
+    except HTTPException:
+        raise
+
+    except RuntimeError as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=str(e)
+        )
+
+    except Exception as e:
+        print(f"Error inesperado consultando partner {partner_id}: {e}")
+
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Ocurrió un error inesperado consultando el partner."
+        )
+        
+#NUEVO: Ruta para aprobar un partner pendiente de aprobacion por su ID, solo accesible para super admins
+@app.patch("/api/v1/admin/partners/{partner_id}/approve")
+def approve_pending_partner(
+    partner_id: UUID,
+    payload: dict = Depends(verify_super_admin)):
+
+    try:
+        partner = aprobar_partner(str(partner_id))
+
+        if partner is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=(
+                    "No se encontró una solicitud pendiente para ese partner. "
+                    "Es posible que ya haya sido procesada."
+                )
+            )
+
+        return {
+            "message": "Partner aprobado correctamente.",
+            "partner": partner,
+            "status": "success"
+        }
+
+    except HTTPException:
+        raise
+
+    except RuntimeError as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=str(e)
+        )
+
+    except Exception as e:
+        print(f"Error inesperado aprobando partner {partner_id}: {e}")
+
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Ocurrió un error inesperado aprobando al partner."
+        )
+ 
+ #NUEVO: Ruta para rechazar un partner pendiente de aprobacion por su ID, solo accesible para super admins       
+@app.post("/api/v1/admin/partners/{partner_id}/reject")
+def reject_pending_partner(
+    partner_id: UUID,
+    request: RejectPartnerRequest,
+    payload: dict = Depends(verify_super_admin)):
+
+    admin_id = payload["sub"]
+    reason = request.reason.strip()
+
+    try:
+        resultado = rechazar_partner(
+            partner_id=str(partner_id),
+            admin_id=admin_id,
+            razon=reason
+        )
+
+        if resultado is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=(
+                    "No se encontró una solicitud pendiente para ese partner. "
+                    "Es posible que ya haya sido procesada."
+                )
+            )
+
+        return {
+            "message": "Partner rechazado correctamente.",
+            "partner": resultado["partner"],
+            "audit_log": resultado["audit_log"],
+            "status": "success"
+        }
+
+    except HTTPException:
+        raise
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(e)
+        )
+
+    except RuntimeError as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=str(e)
+        )
+
+    except Exception as e:
+        print(f"Error inesperado rechazando partner {partner_id}: {e}")
+
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Ocurrió un error inesperado rechazando al partner."
+        )

@@ -1,6 +1,7 @@
 from supabase import create_client, ClientOptions
 from datetime import datetime
 from app.core.config import settings
+from typing import Optional
 
 url = settings.supabase_url
 key = settings.supabase_service_key # Usar la service key en lugar de la anon key
@@ -119,3 +120,214 @@ def obtener_ids_cortex() -> list:
     except Exception as e:
         print(f"Error leyendo partners: {e}")
     return []
+
+
+    #Bloque 7: Gestion de partners y sus servicios
+def verificar_super_admin(admin_id: str) -> bool:
+        try:
+            respuesta = (
+                db_security
+                .table("users")
+                .select("id, role_id, is_active, deleted_at")
+                .eq("id", admin_id)
+                .eq("role_id", 4)
+                .eq("is_active", True)
+                .is_("deleted_at", "null")
+                .limit(1)
+                .execute()
+            )
+
+            return bool(respuesta.data)
+
+        except Exception as e:
+            print(f"Error verificando Super Admin: {e}")
+            return False
+
+
+def obtener_partners_pendientes() -> list:
+        try:
+            respuesta = (
+                db_partners
+                .table("partner_profiles")
+                .select(
+                    "user_id, commercial_name, business_category, "
+                    "logo_url, partner_tier, approval_status, "
+                    "created_at, updated_at"
+                )
+                .eq("approval_status", "pending")
+                .order("created_at", desc=False)
+                .execute()
+            )
+
+            return respuesta.data or []
+
+        except Exception as e:
+            print(f"Error obteniendo partners pendientes: {e}")
+            raise RuntimeError(
+                "No fue posible obtener las solicitudes pendientes."
+            ) from e
+
+
+def obtener_partner_pendiente(partner_id: str) -> Optional[dict]:
+        try:
+            respuesta = (
+                db_partners
+                .table("partner_profiles")
+                .select(
+                    "user_id, commercial_name, business_category, "
+                    "logo_url, partner_tier, approval_status, "
+                    "created_at, updated_at"
+                )
+                .eq("user_id", partner_id)
+                .eq("approval_status", "pending")
+                .limit(1)
+                .execute()
+            )
+
+            if not respuesta.data:
+                return None
+
+            return respuesta.data[0]
+
+        except Exception as e:
+            print(f"Error buscando partner pendiente {partner_id}: {e}")
+            raise RuntimeError(
+                "No fue posible consultar la solicitud del partner."
+            ) from e
+
+
+def aprobar_partner(partner_id: str) -> Optional[dict]:
+        try:
+            fecha_actualizacion = datetime.utcnow().isoformat()
+
+            respuesta = (
+                db_partners
+                .table("partner_profiles")
+                .update({
+                    "approval_status": "approved",
+                    "updated_at": fecha_actualizacion
+                })
+                .eq("user_id", partner_id)
+                .eq("approval_status", "pending")
+                .execute()
+            )
+
+            if not respuesta.data:
+                return None
+
+            return respuesta.data[0]
+
+        except Exception as e:
+            print(f"Error aprobando partner {partner_id}: {e}")
+            raise RuntimeError(
+                "No fue posible aprobar la solicitud del partner."
+            ) from e
+
+
+def rechazar_partner(
+        partner_id: str,
+        admin_id: str,
+        razon: str
+    ) -> Optional[dict]:
+        razon_limpia = razon.strip()
+
+        if not razon_limpia:
+            raise ValueError("La razón del rechazo es obligatoria.")
+
+        partner_anterior = obtener_partner_pendiente(partner_id)
+
+        if partner_anterior is None:
+            return None
+
+        fecha_actualizacion = datetime.utcnow().isoformat()
+
+        try:
+            respuesta_update = (
+                db_partners
+                .table("partner_profiles")
+                .update({
+                    "approval_status": "rejected",
+                    "updated_at": fecha_actualizacion
+                })
+                .eq("user_id", partner_id)
+                .eq("approval_status", "pending")
+                .execute()
+            )
+
+            if not respuesta_update.data:
+                return None
+
+            partner_rechazado = respuesta_update.data[0]
+
+        except Exception as e:
+            print(f"Error rechazando partner {partner_id}: {e}")
+            raise RuntimeError(
+                "No fue posible actualizar el estado del partner."
+            ) from e
+
+        try:
+            respuesta_auditoria = (
+                db_security
+                .table("super_admin_audit_logs")
+                .insert({
+                    "admin_id": admin_id,
+                    "target_table": "partner_profiles",
+                    "target_record_id": partner_id,
+                    "action_type": "REJECT_PARTNER",
+                    "previous_state": {
+                        "approval_status": partner_anterior.get(
+                            "approval_status"
+                        )
+                    },
+                    "new_state": {
+                        "approval_status": "rejected",
+                        "reason": razon_limpia
+                    }
+                })
+                .execute()
+            )
+
+            if not respuesta_auditoria.data:
+                raise RuntimeError(
+                    "Supabase no devolvió el registro de auditoría."
+                )
+
+            return {
+                "partner": partner_rechazado,
+                "audit_log": respuesta_auditoria.data[0]
+            }
+
+        except Exception as audit_error:
+            print(
+                "Error registrando auditoría del rechazo "
+                f"del partner {partner_id}: {audit_error}"
+            )
+
+            try:
+                (
+                    db_partners
+                    .table("partner_profiles")
+                    .update({
+                        "approval_status": "pending",
+                        "updated_at": datetime.utcnow().isoformat()
+                    })
+                    .eq("user_id", partner_id)
+                    .eq("approval_status", "rejected")
+                    .execute()
+                )
+
+                print(
+                    f"Partner {partner_id} restaurado a pending "
+                    "porque falló la auditoría."
+                )
+
+            except Exception as rollback_error:
+                print(
+                    "ERROR CRÍTICO: no se pudo restaurar el partner "
+                    f"{partner_id}: {rollback_error}"
+                )
+
+            raise RuntimeError(
+                "El rechazo no pudo completarse porque falló "
+                "el registro de auditoría."
+            ) from audit_error
