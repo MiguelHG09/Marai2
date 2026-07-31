@@ -3,7 +3,7 @@
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
   border: 1px solid #E5E7EB;
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .header {
@@ -12,6 +12,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
 }
 
 .titleArea {
@@ -51,7 +52,7 @@
 }
 
 .newBtn {
-  background-color: #7F77DD;
+  background-color: #534AB7; 
   color: #FFFFFF;
   border: none;
   border-radius: 6px;
@@ -59,6 +60,13 @@
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.newBtn:hover {
+  background-color: #4540A0; 
+}
+.newBtn:active {
+  background-color: #3A338A;
 }
 
 .table {
@@ -157,4 +165,21 @@
 }
 .actionBtn:hover {
   color: #4B5563;
+}
+
+.footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #E5E7EB;
+  text-align: center;
+}
+
+.footerLink {
+  color: #534AB7;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  text-decoration: underline;
 }

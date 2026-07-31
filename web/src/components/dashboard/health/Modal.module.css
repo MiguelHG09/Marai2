@@ -77,6 +77,21 @@
   border-color: #0F172A;
 }
 
+.field textarea {
+  padding: 0.75rem;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.field textarea:focus {
+  border-color: #0F172A;
+}
+
 .error {
   color: #EF4444;
   font-size: 0.875rem;
@@ -122,4 +137,19 @@
 .submitBtn:disabled, .cancelBtn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+.dangerBtn {
+  background-color: #EF4444;
+  border: 1px solid #EF4444;
+}
+
+.dangerBtn:hover:not(:disabled) {
+  background-color: #DC2626;
+  border-color: #DC2626;
+}
+
+.dangerBtn:active:not(:disabled) {
+  background-color: #B91C1C;
+  border-color: #B91C1C;
 }

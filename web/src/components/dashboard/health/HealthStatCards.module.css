@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
@@ -54,7 +54,6 @@
 
 .iconDiseases { background-color: #EFF6FF; color: #3B82F6; }
 .iconMeds { background-color: #F3F0FF; color: #7F77DD; }
-.iconCritical { background-color: #FEF2F2; color: #EF4444; }
 .iconDisabilities { background-color: #ECFDF5; color: #10B981; }
 
 @media (max-width: 1200px) {

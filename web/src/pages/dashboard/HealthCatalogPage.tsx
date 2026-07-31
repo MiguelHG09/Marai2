@@ -9,9 +9,10 @@ import SeverityAlert from '../../components/dashboard/health/SeverityAlert';
 export default function HealthCatalogPage() {
   return (
     <SuperAdminLayout>
-      <DashboardHeader 
-        title="Gestión de Catálogos de Salud" 
-        planLabel="CRUD maestro de patologías y medicamentos del sistema" 
+      <DashboardHeader
+        title="Gestión de Catálogos de Salud"
+        planLabel="CRUD maestro de patologías y medicamentos del sistema"
+        actions={<></>}
       />
       
       <div style={{ marginTop: '2rem' }}>
