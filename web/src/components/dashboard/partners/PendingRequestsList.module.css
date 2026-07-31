@@ -109,3 +109,229 @@
   align-items: center;
   gap: 0.25rem;
 }
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.stateMessage {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.errorMessage {
+  margin: 1rem 1.5rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.retryButton {
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 0.8rem;
+  background-color: #b91c1c;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnApprove:disabled,
+.btnReject:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 20px 25px rgba(0, 0, 0, 0.12),
+    0 8px 10px rgba(0, 0, 0, 0.08);
+}
+
+.modalHeader {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.modalTitle {
+  margin: 0;
+  color: #1f2937;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.modalSubtitle {
+  margin: 0.35rem 0 0;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.modalCloseButton {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #6b7280;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modalCloseButton:hover {
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+.modalBody {
+  padding: 1.5rem;
+}
+
+.reasonLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #374151;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.reasonTextarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #1f2937;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.reasonTextarea:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.reasonTextarea:disabled {
+  background-color: #f9fafb;
+  cursor: not-allowed;
+}
+
+.characterCounter {
+  margin-top: 0.4rem;
+  color: #9ca3af;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.modalError {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.8rem;
+}
+
+.modalFooter {
+  padding: 1rem 1.5rem 1.25rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.modalCancelButton,
+.modalRejectButton {
+  border: none;
+  border-radius: 7px;
+  padding: 0.65rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modalCancelButton {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.modalCancelButton:hover {
+  background-color: #e5e7eb;
+}
+
+.modalRejectButton {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.modalRejectButton:hover:not(:disabled) {
+  background-color: #dc2626;
+}
+
+.modalCancelButton:disabled,
+.modalRejectButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .header {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    min-width: 110px;
+  }
+
+  .btnApprove,
+  .btnReject {
+    justify-content: center;
+  }
+
+  .modalFooter {
+    flex-direction: column-reverse;
+  }
+
+  .modalCancelButton,
+  .modalRejectButton {
+    width: 100%;
+  }
+}
