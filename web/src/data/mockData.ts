@@ -73,38 +73,42 @@ export const catalogServices: CatalogService[] = [
   {
     id: 1,
     nombre: 'Yoga Grupal — Mañana',
-    detalle: 'Clase grupal · 60 min',
+    descripcion: 'Clase grupal de yoga para todos los niveles',
     categoria: 'Ejercicio',
     estado: 'activo',
-    impresiones: 843,
-    clics: 67
+    duracionMin: 60,
+    precio: 'L350.00',
+    url: 'www.yogastudiocentral.hn'
   },
   {
     id: 2,
     nombre: 'Meditación Guiada 30min',
-    detalle: 'Sesión individual · 30 min',
+    descripcion: 'Sesión individual de meditación guiada',
     categoria: 'Mindfulness',
     estado: 'activo',
-    impresiones: 612,
-    clics: 41
+    duracionMin: 30,
+    precio: 'L250.00',
+    url: 'www.yogastudiocentral.hn'
   },
   {
     id: 3,
     nombre: 'Clase de Stretching',
-    detalle: 'Clase grupal · 45 min',
+    descripcion: 'Clase grupal de estiramiento y movilidad',
     categoria: 'Ejercicio',
     estado: 'pausado',
-    impresiones: 204,
-    clics: 12
+    duracionMin: 45,
+    precio: 'L200.00',
+    url: 'Av. Principal #123'
   },
   {
     id: 4,
     nombre: 'Consulta Nutricional',
-    detalle: 'Consulta individual · 45 min',
+    descripcion: 'Consulta individual con nutricionista certificado',
     categoria: 'Nutrición',
     estado: 'borrador',
-    impresiones: 0,
-    clics: 0
+    duracionMin: 45,
+    precio: 'L400.00',
+    url: null
   }
 ];
 
@@ -117,6 +121,10 @@ export const activeCampaigns: ActiveCampaign[] = [
     descripcion: 'Válido para usuarios nuevos en Yoga Grupal',
     categoria: 'Ejercicio',
     estado: 'activa',
+    servicio: 'Yoga Grupal — Mañana',
+    tipoPromocion: 'Gratis',
+    valorPromocion: 0,
+    tags: ['nuevos-usuarios', 'yoga'],
     cuponesReclamados: 20,
     cuponesTotales: 50,
     fechaInicio: '15 abr',
@@ -128,6 +136,10 @@ export const activeCampaigns: ActiveCampaign[] = [
     descripcion: '30 min gratis para usuarios con estrés alto detectado',
     categoria: 'Mindfulness',
     estado: 'activa',
+    servicio: 'Meditación Guiada 30min',
+    tipoPromocion: 'Gratis',
+    valorPromocion: 0,
+    tags: ['estres-alto', 'meditacion'],
     cuponesReclamados: 8,
     cuponesTotales: 30,
     fechaInicio: '10 abr',
@@ -139,6 +151,10 @@ export const activeCampaigns: ActiveCampaign[] = [
     descripcion: 'Para usuarios con índice de vibrancia menor a 50',
     categoria: 'Nutrición',
     estado: 'por-vencer',
+    servicio: 'Consulta Nutricional',
+    tipoPromocion: 'Descuento %',
+    valorPromocion: 15,
+    tags: ['vibrancia-baja', 'nutricion'],
     cuponesReclamados: 10,
     cuponesTotales: 20,
     fechaInicio: '1 abr',

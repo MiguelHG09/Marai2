@@ -9,7 +9,7 @@ interface TextFieldProps {
   onChange: (value: string) => void;
   placeholder?: string;
   required?: boolean;
-  type?: 'text' | 'date';
+  type?: 'text' | 'date' | 'number';
   helperText?: string;
 }
 

@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Button from '../../common/Button';
 import Modal from './Modal';
 import TextField from '../forms/TextField';
 import SelectField from '../forms/SelectField';
 import formStyles from '../forms/FormFields.module.css';
-import { catalogServices } from '../../../data/mockData';
+import { partnerCatalogService, toCatalogService } from '../../../services/partnerCatalogService';
+import type { CatalogService } from '../../../types/dashboard.types';
 
 interface CreateCampaignModalProps {
   onClose: () => void;
@@ -15,6 +16,7 @@ interface CreateCampaignModalProps {
     valorPromocion: string;
     cantidadCupones: string;
     usuariosObjetivo: string;
+    tags: string[];
     fechaInicio: string;
     fechaFin: string;
   }) => void;
@@ -40,12 +42,30 @@ export default function CreateCampaignModal({ onClose, onCreate }: CreateCampaig
   const [valorPromocion, setValorPromocion] = useState('');
   const [cantidadCupones, setCantidadCupones] = useState('');
   const [usuariosObjetivo, setUsuariosObjetivo] = useState('');
+  const [tags, setTags] = useState('');
   const [fechaInicio, setFechaInicio] = useState('');
   const [fechaFin, setFechaFin] = useState('');
 
-  const servicioOptions = catalogServices.map((s) => ({ value: String(s.id), label: s.nombre }));
+  const [services, setServices] = useState<CatalogService[]>([]);
+  const [loadingServices, setLoadingServices] = useState(true);
+
+  useEffect(() => {
+    partnerCatalogService
+      .listServices()
+      .then((rows) => setServices(rows.map(toCatalogService)))
+      .catch(() => setServices([]))
+      .finally(() => setLoadingServices(false));
+  }, []);
+
+  const servicioOptions = services.map((s) => ({ value: String(s.id), label: s.nombre }));
+  const valorPromocionUnit = tipoPromocion === 'descuento' ? '%' : tipoPromocion === 'monto-fijo' ? 'L' : '';
 
   function handleSubmit() {
+    const tagList = tags
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
+
     onCreate?.({
       nombre,
       servicioId,
@@ -53,6 +73,7 @@ export default function CreateCampaignModal({ onClose, onCreate }: CreateCampaig
       valorPromocion,
       cantidadCupones,
       usuariosObjetivo,
+      tags: tagList,
       fechaInicio,
       fechaFin
     });
@@ -76,6 +97,13 @@ export default function CreateCampaignModal({ onClose, onCreate }: CreateCampaig
           value={servicioId}
           onChange={setServicioId}
           options={servicioOptions}
+          helperText={
+            loadingServices
+              ? 'Cargando servicios...'
+              : servicioOptions.length === 0
+                ? 'Aún no tienes servicios en tu catálogo'
+                : undefined
+          }
         />
         <SelectField
           id="tipo-promocion"
@@ -87,16 +115,20 @@ export default function CreateCampaignModal({ onClose, onCreate }: CreateCampaig
       </div>
 
       <div className={formStyles.row}>
-        <TextField
-          id="valor-promocion"
-          label="Valor de la promoción"
-          value={valorPromocion}
-          onChange={setValorPromocion}
-          placeholder="Ej: 20% o 'Gratis'"
-        />
+        {tipoPromocion !== 'gratis' && (
+          <TextField
+            id="valor-promocion"
+            label={`Valor de la promoción${valorPromocionUnit ? ` (${valorPromocionUnit})` : ''}`}
+            type="number"
+            value={valorPromocion}
+            onChange={setValorPromocion}
+            placeholder={tipoPromocion === 'monto-fijo' ? '500' : '20'}
+          />
+        )}
         <TextField
           id="cantidad-cupones"
           label="Cantidad de cupones"
+          type="number"
           value={cantidadCupones}
           onChange={setCantidadCupones}
           placeholder="50"
@@ -110,6 +142,15 @@ export default function CreateCampaignModal({ onClose, onCreate }: CreateCampaig
         onChange={setUsuariosObjetivo}
         options={USUARIOS_OBJETIVO_OPTIONS}
         helperText="El algoritmo priorizará esta campaña a usuarios en ese rango de Vibrancia (índice de bienestar)"
+      />
+
+      <TextField
+        id="tags-campana"
+        label="Tags"
+        value={tags}
+        onChange={setTags}
+        placeholder="Ej: nuevos-usuarios, yoga"
+        helperText="Sepáralos con comas"
       />
 
       <div className={formStyles.row}>

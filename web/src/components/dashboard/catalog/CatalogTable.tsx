@@ -28,10 +28,13 @@ export default function CatalogTable({ services, onEdit, onTogglePause, onDelete
               Estado
             </th>
             <th className={styles.thRight} style={{ backgroundColor: Colors.partnerLight, color: Colors.partner }}>
-              Impresiones
+              Duración estimada
             </th>
             <th className={styles.thRight} style={{ backgroundColor: Colors.partnerLight, color: Colors.partner }}>
-              Clics
+              Precio
+            </th>
+            <th className={styles.thLeft} style={{ backgroundColor: Colors.partnerLight, color: Colors.partner }}>
+              URL / Dirección
             </th>
             <th className={styles.thRight} style={{ backgroundColor: Colors.partnerLight, color: Colors.partner }}>
               Acciones
@@ -46,7 +49,7 @@ export default function CatalogTable({ services, onEdit, onTogglePause, onDelete
                   {service.nombre}
                 </div>
                 <div className={styles.detalle} style={{ color: Colors.textMutedWarm }}>
-                  {service.detalle}
+                  {service.descripcion}
                 </div>
               </td>
               <td className={styles.td}>
@@ -56,10 +59,13 @@ export default function CatalogTable({ services, onEdit, onTogglePause, onDelete
                 <StatusBadge status={service.estado} />
               </td>
               <td className={styles.tdRight} style={{ color: Colors.textDarkWarm }}>
-                {service.impresiones || 0}
+                {service.duracionMin ? `${service.duracionMin} min` : '—'}
               </td>
               <td className={styles.tdRight} style={{ color: Colors.textDarkWarm }}>
-                {service.clics || 0}
+                {service.precio}
+              </td>
+              <td className={styles.tdUrl} style={{ color: Colors.textBodyWarm }}>
+                {service.url || '—'}
               </td>
               <td className={styles.tdRight}>
                 <div className={styles.actions}>

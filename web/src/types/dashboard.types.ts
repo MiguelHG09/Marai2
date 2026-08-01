@@ -45,11 +45,12 @@ export type ServiceStatus = 'activo' | 'pausado' | 'borrador';
 export interface CatalogService {
   id: number;
   nombre: string;
-  detalle: string;
+  descripcion: string;
   categoria: ServiceCategory;
   estado: ServiceStatus;
-  impresiones: number;
-  clics: number;
+  duracionMin: number | null;
+  precio: string;
+  url: string | null;
 }
 
 // ---------- Campañas ----------
@@ -62,6 +63,10 @@ export interface ActiveCampaign {
   descripcion: string;
   categoria: ServiceCategory;
   estado: CampaignStatus;
+  servicio: string;
+  tipoPromocion: string;
+  valorPromocion: number;
+  tags: string[];
   cuponesReclamados: number;
   cuponesTotales: number;
   fechaInicio: string;

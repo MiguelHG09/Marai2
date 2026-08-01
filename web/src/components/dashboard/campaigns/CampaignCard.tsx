@@ -18,6 +18,17 @@ const CATEGORY_PROGRESS_COLOR: Record<ActiveCampaign['categoria'], string> = {
   Nutrición: Colors.partner
 };
 
+function formatPromoValue(campaign: ActiveCampaign): string {
+  switch (campaign.tipoPromocion) {
+    case 'Descuento %':
+      return `${campaign.valorPromocion}% de descuento`;
+    case 'Monto fijo':
+      return `L${campaign.valorPromocion} de descuento`;
+    default:
+      return campaign.tipoPromocion;
+  }
+}
+
 export default function CampaignCard({ campaign, onViewDetails }: CampaignCardProps) {
   const percent = Math.round((campaign.cuponesReclamados / campaign.cuponesTotales) * 100);
   const progressColor = CATEGORY_PROGRESS_COLOR[campaign.categoria];
@@ -35,6 +46,26 @@ export default function CampaignCard({ campaign, onViewDetails }: CampaignCardPr
       <p className={styles.description} style={{ color: Colors.textMutedWarm }}>
         {campaign.descripcion}
       </p>
+
+      <p className={styles.serviceLabel} style={{ color: Colors.textBodyWarm }}>
+        Servicio: <strong>{campaign.servicio}</strong>
+      </p>
+
+      <div className={styles.promoRow}>
+        <span className={styles.promoBadge} style={{ backgroundColor: Colors.partnerLight, color: Colors.partner }}>
+          {formatPromoValue(campaign)}
+        </span>
+      </div>
+
+      {campaign.tags.length > 0 && (
+        <div className={styles.tagsRow}>
+          {campaign.tags.map((tag) => (
+            <span key={tag} className={styles.tagChip} style={{ backgroundColor: Colors.plusLight, color: Colors.plusDark }}>
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
 
       <div className={styles.progressRow}>
         <span className={styles.progressLabel} style={{ color: Colors.textBodyWarm }}>

@@ -55,11 +55,12 @@ export function toCatalogService(row: PartnerServiceRow): CatalogService {
   return {
     id: row.id,
     nombre: row.name,
-    detalle: attrs.duration_mins ? `${attrs.duration_mins} min` : row.discount_description ?? '',
+    descripcion: row.description ?? '',
     categoria: (attrs.category as ServiceCategory) ?? 'Ejercicio',
     estado: row.is_active ? 'activo' : 'pausado',
-    impresiones: 0,
-    clics: 0
+    duracionMin: attrs.duration_mins ?? null,
+    precio: row.discount_description ?? (row.base_price ? `L${row.base_price.toFixed(2)}` : '—'),
+    url: attrs.url ?? null
   };
 }
 
