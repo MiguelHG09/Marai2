@@ -19,7 +19,7 @@ export default function TopPartnersList() {
         const { data: { session } } = await supabase.auth.getSession();
         if (!session) return;
 
-        const response = await fetch('http://localhost:8000/api/v1/admin/partners', {
+        const response = await fetch('http://localhost:8001/api/v1/admin/partners', {
           headers: {
             'Authorization': `Bearer ${session.access_token}`
           }

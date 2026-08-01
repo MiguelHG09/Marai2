@@ -48,7 +48,7 @@ export default function UserTable({ onUpdate }: { onUpdate?: () => void }) {
         return;
       }
 
-      const res = await fetch(`http://localhost:8000/api/v1/admin/users`, {
+      const res = await fetch(`http://localhost:8001/api/v1/admin/users`, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -75,7 +75,7 @@ export default function UserTable({ onUpdate }: { onUpdate?: () => void }) {
       const { data: { session } } = await supabase.auth.getSession();
       const token = session?.access_token;
       
-      const res = await fetch(`http://localhost:8000/api/v1/admin/users/${selectedUser.id}`, {
+      const res = await fetch(`http://localhost:8001/api/v1/admin/users/${selectedUser.id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`
@@ -100,7 +100,7 @@ export default function UserTable({ onUpdate }: { onUpdate?: () => void }) {
       const { data: { session } } = await supabase.auth.getSession();
       const token = session?.access_token;
       
-      const res = await fetch(`http://localhost:8000/api/v1/admin/users/${user.id}`, {
+      const res = await fetch(`http://localhost:8001/api/v1/admin/users/${user.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

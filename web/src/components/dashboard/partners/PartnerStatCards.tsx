@@ -17,7 +17,7 @@ export default function PartnerStatCards({ refreshTrigger }: { refreshTrigger?: 
         const token = session?.access_token;
         if (!token) return;
 
-        const res = await fetch(`http://localhost:8000/api/v1/admin/partners/stats`, {
+        const res = await fetch(`http://localhost:8001/api/v1/admin/partners/stats`, {
           headers: {
             Authorization: `Bearer ${token}`
           }

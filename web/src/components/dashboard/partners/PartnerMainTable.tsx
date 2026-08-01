@@ -35,7 +35,7 @@ export default function PartnerMainTable({ filter, refreshTrigger, onUpdate }: P
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error('No hay sesión activa.');
 
-      const response = await fetch('http://localhost:8000/api/v1/admin/partners', {
+      const response = await fetch('http://localhost:8001/api/v1/admin/partners', {
         headers: {
           'Authorization': `Bearer ${session.access_token}`
         }
@@ -73,7 +73,7 @@ export default function PartnerMainTable({ filter, refreshTrigger, onUpdate }: P
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error('No hay sesión activa.');
 
-      const response = await fetch(`http://localhost:8000/api/v1/admin/partners/${revokePartner.user_id}/revoke`, {
+      const response = await fetch(`http://localhost:8001/api/v1/admin/partners/${revokePartner.user_id}/revoke`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -18,7 +18,7 @@ export default function UserStatCards({ refreshTrigger }: { refreshTrigger?: num
         const token = session?.access_token;
         if (!token) return;
 
-        const res = await fetch(`http://localhost:8000/api/v1/admin/users/stats`, {
+        const res = await fetch(`http://localhost:8001/api/v1/admin/users/stats`, {
           headers: {
             Authorization: `Bearer ${token}`
           }
