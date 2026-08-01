@@ -49,7 +49,7 @@
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
   border: 1px solid #E5E7EB;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .header {
@@ -199,4 +199,121 @@
   background-color: #7F77DD;
   color: white;
   border-color: #7F77DD;
+}
+
+.formGroup {
+  margin-bottom: 1.25rem;
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.5rem;
+}
+
+.formInput, .formSelect {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #1e293b;
+  box-sizing: border-box;
+}
+
+.formInput:focus, .formSelect:focus {
+  outline: none;
+  border-color: #7F77DD;
+  box-shadow: 0 0 0 3px rgba(127, 119, 221, 0.2);
+}
+
+.modalBtn {
+  padding: 0.6rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.modalBtnCancel {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.modalBtnCancel:hover {
+  background-color: #e2e8f0;
+}
+
+.modalBtnSubmit {
+  background-color: #7F77DD;
+  color: white;
+}
+
+.modalBtnSubmit:hover {
+  background-color: #6a62c5;
+}
+
+.modalBtnDanger {
+  background-color: #ef4444;
+  color: white;
+}
+
+.modalBtnDanger:hover {
+  background-color: #dc2626;
+}
+
+.dropdownContainer {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdownMenu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 0.5rem;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  min-width: 180px;
+  z-index: 100;
+  padding: 0.5rem 0;
+  animation: dropdownFade 0.2s ease-out;
+}
+
+@keyframes dropdownFade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.6rem 1rem;
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.dropdownItem:hover {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.dropdownItemDanger {
+  color: #ef4444;
+}
+
+.dropdownItemDanger:hover {
+  background-color: #fef2f2;
+  color: #dc2626;
 }
