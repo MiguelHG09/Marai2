@@ -108,12 +108,17 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
     
     return datos
 
-# Bloque 6: Extraccion de servicios de partners
+# Bloque 6: Extraccion de servicios de partners para Cortex
 def obtener_ids_cortex() -> list:
     try:
-        resp = db_partners.table("partner_services").select("partner_id").execute()
+        # Extraemos solo el id de los servicios que esten activos
+        resp = db_partners.table("partner_services").select("id").eq("is_active", True).execute()
+        
         if resp.data:
-            return [item["partner_id"] for item in resp.data]
+            # Transformamos la respuesta en una lista plana de numeros
+            return [item["id"] for item in resp.data]
+            
     except Exception as e:
-        print(f"Error leyendo partners: {e}")
+        print(f"Error leyendo partner_services: {e}")
+        
     return []

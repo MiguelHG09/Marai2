@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.middleware.cors import CORSMiddleware
 import random
 
 from app.services.db_client import obtener_datos_usuario, obtener_ids_cortex, supabase
@@ -10,7 +11,18 @@ app = FastAPI(
     description="API predictiva para calculo de vibrancia y recomendaciones"
 )
 
+# Faltaba este bloque para que el front no sea bloqueado
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], 
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 security = HTTPBearer()
+
+# ... (todo el resto de tu codigo sigue exactamente igual hacia abajo)
 
 # Middleware de seguridad para interceptar todas las peticiones
 def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
@@ -93,12 +105,19 @@ def predict_amai(user_id: str, payload: dict = Depends(verify_jwt)):
 # Ruta para microservicios de recomendacion
 @app.post("/api/v1/predict/cortex/{user_id}")
 def predict_cortex(user_id: str, payload: dict = Depends(verify_jwt)):
+    # Obtenemos unicamente la lista de numeros (IDs)
     ids_reales = obtener_ids_cortex()
     
     if not ids_reales:
         cortex_recommendations = []
     else:
+        # Tomamos una muestra aleatoria de hasta 5 servicios para variar lo que ve el usuario
         cantidad = min(5, len(ids_reales))
         cortex_recommendations = random.sample(ids_reales, cantidad)
     
-    return {"user_id": user_id, "cortex_recommendations": cortex_recommendations, "status": "success"}
+    # Retornamos el array de numeros. El frontend movil se encargara de buscar la info completa
+    return {
+        "user_id": user_id, 
+        "cortex_recommendations": cortex_recommendations, 
+        "status": "success"
+    }
