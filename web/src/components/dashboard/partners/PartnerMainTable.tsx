@@ -16,9 +16,11 @@ interface Partner {
 
 interface PartnerMainTableProps {
   filter: FilterOption;
+  refreshTrigger?: number;
+  onUpdate?: () => void;
 }
 
-export default function PartnerMainTable({ filter }: PartnerMainTableProps) {
+export default function PartnerMainTable({ filter, refreshTrigger, onUpdate }: PartnerMainTableProps) {
   const [partners, setPartners] = useState<Partner[]>([]);
   const [loading, setLoading] = useState(true);
   const { user } = useAuth();
@@ -54,34 +56,15 @@ export default function PartnerMainTable({ filter }: PartnerMainTableProps) {
 
   useEffect(() => {
     fetchPartners();
-  }, []);
+  }, [refreshTrigger]);
 
   const filteredPartners = useMemo(() => {
     if (filter === 'Todos') return partners;
     if (filter === 'Activos') return partners.filter(p => p.approval_status === 'approved');
-    if (filter === 'Suspendidos') return partners.filter(p => p.approval_status === 'suspended');
-    if (filter === 'Rechazados') return partners.filter(p => p.approval_status === 'rejected');
+    if (filter === 'Revocados') return partners.filter(p => p.approval_status === 'rejected' || p.approval_status === 'suspended');
     return partners;
   }, [partners, filter]);
 
-  useEffect(() => {
-    const handleExportEvent = () => {
-      const csvContent = "data:text/csv;charset=utf-8," 
-        + "ID,Negocio,Rubro,Plan,Estado\n"
-        + filteredPartners.map(p => `${p.user_id},"${p.commercial_name}","${p.business_category}",${p.partner_tier},${p.approval_status}`).join("\n");
-      
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `partners_export_${filter}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    };
-
-    window.addEventListener('export-partners', handleExportEvent);
-    return () => window.removeEventListener('export-partners', handleExportEvent);
-  }, [filteredPartners, filter]);
 
   const handleRevokeConfirm = async (reason: string) => {
     if (!revokePartner || !user) return;
@@ -107,6 +90,7 @@ export default function PartnerMainTable({ filter }: PartnerMainTableProps) {
       // Refresh list and close modal
       await fetchPartners();
       setRevokePartner(null);
+      if (onUpdate) onUpdate();
     } catch (err: any) {
       console.error('Error revoking partner:', err);
       alert(`Hubo un error al revocar el partner: ${err.message}`);
@@ -123,7 +107,6 @@ export default function PartnerMainTable({ filter }: PartnerMainTableProps) {
         <div className={styles.col}>ID</div>
         <div className={styles.col}>Negocio</div>
         <div className={styles.col}>Rubro</div>
-        <div className={styles.col}>Plan</div>
         <div className={styles.col}>QRs</div>
         <div className={styles.col}>Comisión</div>
         <div className={styles.col}>Estado</div>
@@ -142,7 +125,6 @@ export default function PartnerMainTable({ filter }: PartnerMainTableProps) {
             </div>
             <div className={styles.cell}>{partner.commercial_name}</div>
             <div className={styles.cell}>{partner.business_category}</div>
-            <div className={styles.cell} style={{ textTransform: 'capitalize' }}>{partner.partner_tier}</div>
             <div className={styles.cell}>-</div> {/* Mock for MVP */}
             <div className={styles.cell}>-</div> {/* Mock for MVP */}
             <div className={styles.cell}>

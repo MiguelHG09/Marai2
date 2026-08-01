@@ -7,14 +7,14 @@ import PartnerMainTable from '../../components/dashboard/partners/PartnerMainTab
 import PendingRequestsList from '../../components/dashboard/partners/PendingRequestsList';
 import TopPartnersList from '../../components/dashboard/partners/TopPartnersList';
 
-export type FilterOption = 'Todos' | 'Activos' | 'Suspendidos' | 'Rechazados';
+export type FilterOption = 'Todos' | 'Activos' | 'Revocados';
 
 export default function PartnerManagementPage() {
   const [filter, setFilter] = useState<FilterOption>('Todos');
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
-  const handleExport = () => {
-    // Dispatch custom event to tell the table to export
-    window.dispatchEvent(new CustomEvent('export-partners'));
+  const handleUpdate = () => {
+    setRefreshTrigger(prev => prev + 1);
   };
 
   return (
@@ -25,11 +25,11 @@ export default function PartnerManagementPage() {
       />
       
       <div style={{ marginTop: '2rem' }}>
-        <PartnerStatCards />
+        <PartnerStatCards refreshTrigger={refreshTrigger} />
         
-        <PartnerTabs currentFilter={filter} onFilterChange={setFilter} onExport={handleExport} />
+        <PartnerTabs currentFilter={filter} onFilterChange={setFilter} />
         
-        <PartnerMainTable filter={filter} />
+        <PartnerMainTable filter={filter} refreshTrigger={refreshTrigger} onUpdate={handleUpdate} />
         
         <div style={{ 
           display: 'grid', 
@@ -37,7 +37,7 @@ export default function PartnerManagementPage() {
           gap: '1.5rem',
           alignItems: 'start'
         }}>
-          <PendingRequestsList />
+          <PendingRequestsList onUpdate={handleUpdate} />
           <TopPartnersList />
         </div>
       </div>

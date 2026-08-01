@@ -350,6 +350,28 @@ def get_all_partners(payload: dict = Depends(verify_super_admin)):
         print(f"[ERROR FETCH PARTNERS] {e}")
         raise HTTPException(status_code=500, detail="Error interno al obtener partners.")
 
+@app.get("/api/v1/admin/partners/stats")
+def get_partners_stats(payload: dict = Depends(verify_super_admin)):
+    try:
+        # Activos = approved
+        activos_resp = db_partners.table("partner_profiles").select("user_id", count="exact").eq("approval_status", "approved").execute()
+        activos = activos_resp.count or 0
+        
+        # Pendientes = pending
+        pendientes_resp = db_partners.table("partner_profiles").select("user_id", count="exact").eq("approval_status", "pending").execute()
+        pendientes = pendientes_resp.count or 0
+
+        return {
+            "activos": activos,
+            "pendientes": pendientes,
+            "qrs": "-",
+            "comisiones": "-",
+            "status": "success"
+        }
+    except Exception as e:
+        print(f"[ERROR FETCH PARTNER STATS] {e}")
+        raise HTTPException(status_code=500, detail="Error interno al obtener estadísticas de partners.")
+
 # NUEVO: Ruta para obtener el historial de auditoria de suspensiones de un partner
 @app.get("/api/v1/admin/partners/{partner_id}/audit-logs")
 def get_partner_audit_logs(partner_id: UUID, payload: dict = Depends(verify_super_admin)):

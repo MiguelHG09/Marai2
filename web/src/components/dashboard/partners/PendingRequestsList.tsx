@@ -6,7 +6,7 @@ import {
   type PendingPartner,
 } from '../../../services/partnerManagementService';
 
-export default function PendingRequestsList() {
+export default function PendingRequestsList({ onUpdate }: { onUpdate?: () => void }) {
   const [pendingRequests, setPendingRequests] = useState<PendingPartner[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
@@ -67,6 +67,7 @@ export default function PendingRequestsList() {
             currentPartner.user_id !== partner.user_id
         )
       );
+      if (onUpdate) onUpdate();
     } catch (error) {
       const message =
         error instanceof Error
@@ -128,6 +129,7 @@ export default function PendingRequestsList() {
 
       setSelectedPartner(null);
       setRejectionReason('');
+      if (onUpdate) onUpdate();
     } catch (error) {
       const message =
         error instanceof Error
@@ -211,7 +213,6 @@ export default function PendingRequestsList() {
                 <tr>
                   <th className={styles.th}>Negocio</th>
                   <th className={styles.th}>Rubro</th>
-                  <th className={styles.th}>Plan</th>
                   <th className={styles.th}>Fecha solicitud</th>
                   <th className={styles.th}>Acciones</th>
                 </tr>
@@ -241,19 +242,6 @@ export default function PendingRequestsList() {
                         <span className={styles.categoryText}>
                           {partner.business_category ||
                             'Sin categoría'}
-                        </span>
-                      </td>
-
-                      <td className={styles.td}>
-                        <span
-                          className={`${styles.planBadge} ${
-                            formattedPlan.toLowerCase() ===
-                            'premium'
-                              ? styles.planBadgePremium
-                              : ''
-                          }`}
-                        >
-                          {formattedPlan}
                         </span>
                       </td>
 
