@@ -122,8 +122,6 @@ def get_dashboard_summary(payload: dict = Depends(verify_super_admin)):
             
             partner_stats[pid]["commission"] += commission
             
-            # Para ingresos del mes, podríamos filtrar por scanned_at, pero por ahora sumaremos todos 
-            # (o los de este mes). Vamos a sumar todos para el demo.
             monthly_revenue += commission
             
         top_partners_list = []

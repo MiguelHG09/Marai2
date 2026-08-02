@@ -111,7 +111,6 @@ export default function DashboardCharts() {
               <div className={styles.requestDot} style={{ backgroundColor: '#8B5CF6' }}></div>
               <span className={styles.requestText}>{metrics.pending_requests.inactive_services} servicios inactivos/pausados</span>
             </div>
-            <a href="/admin/b2b" className={styles.requestLink}>Ver →</a>
           </div>
 
           <div className={styles.requestItem}>
