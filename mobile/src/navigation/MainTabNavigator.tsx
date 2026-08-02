@@ -1,18 +1,15 @@
-// ============================================================
-// MainTabNavigator — Navegación con bottom tabs + pantallas de perfil
-// ============================================================
 import React, { useState } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { View, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-// Tab screens
+// pantalla tab
 import HomeScreen from '../screens/main/HomeScreen';
 import HistorialScreen from '../screens/main/HistorialScreen';
 import AfiliadosScreen from '../screens/main/AfiliadosScreen';
 import PerfilScreen from '../screens/main/PerfilScreen';
 
-// Profile screens
+// perfiles
 import EditarPerfilScreen from '../screens/profile/EditarPerfilScreen';
 import MisConexionesScreen from '../screens/profile/MisConexionesScreen';
 import ConfigNotificacionesScreen from '../screens/profile/ConfigNotificacionesScreen';
@@ -24,40 +21,27 @@ import UsarServicioScreen from '../screens/main/UsarServicioScreen';
 import { BottomTabBar } from '../components/navigation/BottomTabBar';
 import { Colors } from '../constants/colors';
 
-/**
- * Lista de parametros y pantallas en la navegacion principal despues del Login.
- */
+
 export type MainStackParamList = {
-  /** Pantalla de inicio que hospeda la vista principal con pestañas */
+  
   Home: undefined;
-  /** Pantalla de historial de registros */
   Historial: undefined;
-  /** Pantalla de mapa de afiliados y profesionales */
   Afiliados: undefined;
-  /** Pantalla de perfil del usuario */
   Perfil: undefined;
-  /** Sub-pantalla para editar los datos de perfil */
   EditarPerfil: undefined;
-  /** Sub-pantalla para ver y editar conexiones de salud */
   MisConexiones: undefined;
-  /** Sub-pantalla para configurar notificaciones */
   ConfigNotificaciones: undefined;
-  /** Sub-pantalla de seguridad y cambio de contrasenia */
   Seguridad: undefined;
-  /** Sub-pantalla de suscripcion Marai Plus */
   MaraiPlus: undefined;
-  /** Sub-pantalla con los servicios activos de un partner */
   PartnerServicios: { partnerId: string; partnerName: string };
-  /** Sub-pantalla para generar y mostrar el QR de un servicio */
   UsarServicio: { servicioId: number; servicioNombre: string };
 };
 
 const Stack = createNativeStackNavigator<MainStackParamList>();
 
-// Screens que tienen el tab bar visible
 const TAB_SCREENS = ['Home', 'Historial', 'Afiliados', 'Perfil'];
 
-// Pantalla contenedora con bottom tab
+
 function TabContainer({ activeTab, setActiveTab }: { activeTab: string; setActiveTab: (t: string) => void }) {
   const navigation = { navigate: setActiveTab } as any;
 
@@ -74,11 +58,7 @@ function TabContainer({ activeTab, setActiveTab }: { activeTab: string; setActiv
   );
 }
 
-/**
- * Navegador de la aplicacion principal (usuario autenticado).
- * Define el stack que permite navegar entre las pantallas principales del bottom tab
- * y las pantallas secundarias de configuracion del perfil.
- */
+// navegador de la aplicacion principal para usr autenticado
 export default function MainTabNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
@@ -94,7 +74,6 @@ export default function MainTabNavigator() {
   );
 }
 
-// Pantalla host que renderiza los tabs
 function TabHostScreen({ navigation }: any) {
   const [activeTab, setActiveTab] = useState('Home');
 
@@ -106,7 +85,6 @@ function TabHostScreen({ navigation }: any) {
     }
   };
 
-  // El PerfilScreen y AfiliadosScreen necesitan poder navegar a las sub-pantallas del stack
   const perfilNavigation = {
     navigate: (screen: string, params?: object) => {
       if (TAB_SCREENS.includes(screen)) {

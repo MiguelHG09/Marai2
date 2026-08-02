@@ -1,6 +1,4 @@
-// ============================================================
-// UsarServicioScreen — Genera y muestra el código QR de un servicio
-// ============================================================
+// generar qr 
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
@@ -26,10 +24,8 @@ function formatSeconds(totalSeconds: number): string {
   return `${minutes}:${seconds.toString().padStart(2, '0')}`;
 }
 
-/**
- * Pantalla donde el usuario genera el código QR para usar un servicio de un partner.
- * El QR codifica el token de rewards.qr_claims que el partner escanea para registrar la conversión.
- */
+// usar servicio - qr
+
 export default function UsarServicioScreen({ navigation, route }: Props) {
   const { servicioId, servicioNombre } = route.params;
   const [qrToken, setQrToken] = useState<string | null>(null);

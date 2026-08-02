@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from core.db import db_partners, db_rewards
-from core.security import get_current_user_id, verify_partner
+from core.security import verify_end_user, verify_partner
 
 router = APIRouter()
 
@@ -18,7 +18,7 @@ class ValidarQrPayload(BaseModel):
     qr_token: str
 
 @router.post("/api/v1/qr/generar")
-def generar_qr(body: GenerarQrPayload, user_id: str = Depends(get_current_user_id)):
+def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
     try:
         servicio_resp = (
             db_partners.table("partner_services")

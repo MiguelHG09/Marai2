@@ -28,7 +28,6 @@ export default function ScanQrPage() {
       try {
         await scanner.pause(true);
       } catch {
-        // el scanner puede ya estar detenido si el componente se está desmontando
       }
 
       try {
@@ -53,7 +52,7 @@ export default function ScanQrPage() {
           handleDecoded(decodedText);
         },
         () => {
-          // errores de decodificación por frame — se ignoran, son esperados mientras no hay QR en cuadro
+          // errores de decodificación por frame de esperarse si no hay QR en cuadro, ignore
         }
       )
       .catch((err) => {
@@ -67,7 +66,7 @@ export default function ScanQrPage() {
         .stop()
         .then(() => scanner.clear())
         .catch(() => {
-          // el scanner puede no haber llegado a iniciar
+          // si no llego a iniciar el scannner
         });
     };
   }, []);

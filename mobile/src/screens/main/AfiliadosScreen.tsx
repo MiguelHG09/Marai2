@@ -1,6 +1,4 @@
-// ============================================================
-// AfiliadosScreen — Pantalla de servicios afiliados
-// ============================================================
+//servicios afiliados
 import React, { useState } from 'react';
 import {
   View,
@@ -18,20 +16,16 @@ import { MaraiButton } from '../../components/common/MaraiButton';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 
-// Categorías de servicios
+// Ccategorias
 const CATEGORIES = ['Yoga', 'Psicólogo', 'Nutrición', 'Gimnasio'];
 
 import { partnersService } from '../../services/partnersService';
-
-
 
 interface Props {
   navigation?: { navigate: (screen: string, params?: object) => void };
 }
 
-/**
- * Pantalla de servicios y profesionales afiliados (AfiliadosScreen) en MARAI.
-*/
+// servicios y profesionales afiliados (AfiliadosScreen)
 export default function AfiliadosScreen({ navigation }: Props) {
   const [searchText, setSearchText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -46,7 +40,7 @@ export default function AfiliadosScreen({ navigation }: Props) {
         if (error) throw error;
 
         if (data && data.length > 0) {
-          // Mape de datos de supabase a la estructura de la UI
+          // mapeo sb a ui
           const mapped = data.map((p: any) => ({
             id: p.user_id,
             nombre: p.commercial_name,

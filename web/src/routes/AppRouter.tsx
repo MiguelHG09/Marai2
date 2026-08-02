@@ -29,7 +29,7 @@ export default function AppRouter() {
       <Route path="/terminos" element={<TermsPage />} />
       <Route path="/privacidad" element={<PrivacyPage />} />
 
-      {/* Rutas de Partners y B2B (Requiere Role 2 o 3) */}
+      {/* partners y b2b (roles 2 o 3) */}
       <Route element={<ProtectedRoute allowedRoles={[2, 3]} />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/catalogo" element={<CatalogPage />} />
@@ -37,7 +37,7 @@ export default function AppRouter() {
         <Route path="/escanear" element={<ScanQrPage />} />
       </Route>
 
-      {/* Rutas de Super Admin (Requiere Role 4) */}
+      {/* super admin (rol 4) */}
       <Route element={<ProtectedRoute allowedRoles={[4]} />}>
         <Route path="/admin" element={<SuperAdminDashboard />} />
         <Route path="/admin/usuarios" element={<UserManagementPage />} />

@@ -15,7 +15,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # En producción cambiar por el dominio real
+    allow_origins=["*"], # en producción cambiar por el dominio real !!!
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

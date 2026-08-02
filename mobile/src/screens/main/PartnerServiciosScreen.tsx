@@ -1,6 +1,4 @@
-// ============================================================
-// PartnerServiciosScreen — Servicios activos de un partner
-// ============================================================
+//servicios activos de partner
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
 import { MaraiHeader } from '../../components/common/MaraiHeader';
@@ -23,10 +21,6 @@ interface Props {
   route: { params: { partnerId: string; partnerName: string } };
 }
 
-/**
- * Lista los servicios activos de un partner y permite navegar a la pantalla
- * de generación de QR para usar uno de ellos.
- */
 export default function PartnerServiciosScreen({ navigation, route }: Props) {
   const { partnerId, partnerName } = route.params;
   const [servicios, setServicios] = useState<PartnerServicioRow[]>([]);

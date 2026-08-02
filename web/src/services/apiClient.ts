@@ -27,7 +27,7 @@ async function readError(response: Response, fallbackMessage: string): Promise<s
       return body.detail;
     }
   } catch {
-    // ignore, se usa el mensaje de respaldo
+    // ignore, msj de backup
   }
 
   return fallbackMessage;
