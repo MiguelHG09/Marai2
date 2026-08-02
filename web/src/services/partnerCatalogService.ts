@@ -19,7 +19,7 @@ export interface PartnerServiceRow {
   target_audience: string;
   base_price: number;
   discount_description: string | null;
-  specific_attributes: { category?: string; duration_mins?: number; url?: string } | null;
+  specific_attributes: { category?: string; duration_mins?: number; url?: string; price?: number } | null;
   is_active: boolean;
 }
 
@@ -37,15 +37,17 @@ function parseBasePrice(precio: string): number {
 }
 
 function toPayload(form: ServiceFormData) {
+  const price = parseBasePrice(form.precio);
   return {
     name: form.nombre,
     description: form.descripcion || null,
-    base_price: parseBasePrice(form.precio),
+    base_price: price, // columna NOT NULL de la tabla — se mantiene sincronizada con specific_attributes.price
     discount_description: form.precio || null,
     specific_attributes: {
       category: form.categoria,
       duration_mins: form.duracion ? Number(form.duracion) : null,
-      url: form.url || null
+      url: form.url || null,
+      price
     }
   };
 }

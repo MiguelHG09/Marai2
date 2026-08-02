@@ -27,12 +27,6 @@ export default function ServicesTable({ services }: ServicesTableProps) {
               Categoría
             </th>
             <th className={styles.thRight} style={{ backgroundColor: Colors.partnerLight, color: Colors.partner }}>
-              Impresiones
-            </th>
-            <th className={styles.thRight} style={{ backgroundColor: Colors.partnerLight, color: Colors.partner }}>
-              Clics
-            </th>
-            <th className={styles.thRight} style={{ backgroundColor: Colors.partnerLight, color: Colors.partner }}>
               Conversiones
             </th>
           </tr>
@@ -45,12 +39,6 @@ export default function ServicesTable({ services }: ServicesTableProps) {
               </td>
               <td className={styles.tdCategoria}>
                 <CategoryTag categoria={service.categoria} />
-              </td>
-              <td className={styles.tdRight} style={{ color: Colors.textDarkWarm }}>
-                {service.impresiones}
-              </td>
-              <td className={styles.tdRight} style={{ color: Colors.textDarkWarm }}>
-                {service.clics}
               </td>
               <td className={styles.tdRight} style={{ color: conversionColor(service.id), fontWeight: 700 }}>
                 {service.conversiones}

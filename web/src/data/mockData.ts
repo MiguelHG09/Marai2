@@ -1,33 +1,16 @@
 import {
   MetricsData,
-  DayClick,
   Service,
   ServiceConversion,
   CatalogService,
   ActiveCampaign,
   CampaignHistoryItem,
-  CampaignMetrics,
-  PlanOption,
-  PaymentRecord
+  CampaignMetrics
 } from '../types/dashboard.types';
 
 // ---------- Métricas (vista Dashboard) ----------
 
 export const metricsData: MetricsData = {
-  impressions: {
-    title: 'Impresiones',
-    value: 1243,
-    change: '+12% vs semana anterior',
-    isPositive: true,
-    variant: 'amber'
-  },
-  ctr: {
-    title: 'Clics CTR',
-    value: '8.4%',
-    change: '+2.1% vs semana anterior',
-    isPositive: true,
-    variant: 'amber'
-  },
   conversions: {
     title: 'Conversiones',
     value: 23,
@@ -44,20 +27,10 @@ export const metricsData: MetricsData = {
   }
 };
 
-export const clicksByDay: DayClick[] = [
-  { day: 'Lun', clicks: 120 },
-  { day: 'Mar', clicks: 150 },
-  { day: 'Mié', clicks: 180 },
-  { day: 'Jue', clicks: 140 },
-  { day: 'Vie', clicks: 200 },
-  { day: 'Sáb', clicks: 170 },
-  { day: 'Dom', clicks: 90 }
-];
-
 export const servicesData: Service[] = [
-  { id: 1, servicio: 'Yoga Grupal — Mañana', categoria: 'Ejercicio', impresiones: 542, clics: 46, conversiones: 10 },
-  { id: 2, servicio: 'Meditación Guiada 30min', categoria: 'Mindfulness', impresiones: 456, clics: 38, conversiones: 8 },
-  { id: 3, servicio: 'Clase de Stretching', categoria: 'Ejercicio', impresiones: 245, clics: 21, conversiones: 5 }
+  { id: 1, servicio: 'Yoga Grupal — Mañana', categoria: 'Ejercicio', conversiones: 10 },
+  { id: 2, servicio: 'Meditación Guiada 30min', categoria: 'Mindfulness', conversiones: 8 },
+  { id: 3, servicio: 'Clase de Stretching', categoria: 'Ejercicio', conversiones: 5 }
 ];
 
 // Debe coincidir con servicesData: mismo id, mismo total de conversiones.
@@ -208,44 +181,3 @@ export const campaignMetrics: CampaignMetrics = {
     variant: 'purple'
   }
 };
-
-// ---------- Mi Plan ----------
-
-export const planOptions: PlanOption[] = [
-  {
-    id: 'freemium',
-    name: 'Freemium',
-    price: 'L 0',
-    priceNote: '/mes',
-    isCurrent: false,
-    features: [
-      { label: 'Apareces en recomendaciones (prioridad normal)', included: true },
-      { label: 'Hasta 5 servicios en catálogo', included: true },
-      { label: 'Métricas básicas (impresiones y clics)', included: true },
-      { label: 'Sin acceso a campañas segmentadas', included: false },
-      { label: 'Comisión del 8% por conversión', included: false },
-      { label: 'Soporte estándar', included: false }
-    ]
-  },
-  {
-    id: 'premium',
-    name: 'Premium',
-    price: 'L 1,300',
-    priceNote: '/mes',
-    isCurrent: true,
-    features: [
-      { label: 'Prioridad ALTA en el algoritmo de recomendaciones', included: true },
-      { label: 'Servicios ilimitados en catálogo', included: true },
-      { label: 'Métricas avanzadas + exportar CSV', included: true },
-      { label: 'Campañas segmentadas por Vibrancia', included: true },
-      { label: 'Sin comisiones por conversión', included: true },
-      { label: 'Soporte prioritario 24/7', included: true }
-    ]
-  }
-];
-
-export const paymentHistory: PaymentRecord[] = [
-  { id: 1, fecha: '1 abr 2025', concepto: 'Marai Premium — Mensual', monto: 'L 1300.00', estado: 'Pagado' },
-  { id: 2, fecha: '1 mar 2025', concepto: 'Marai Premium — Mensual', monto: 'L 1300.00', estado: 'Pagado' },
-  { id: 3, fecha: '1 feb 2025', concepto: 'Marai Premium — Mensual', monto: 'L 1300.00', estado: 'Pagado' }
-];

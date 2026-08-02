@@ -5,7 +5,6 @@ import LoginPage from '../pages/sections/LoginPage';
 import DashboardPage from '../pages/dashboard/DashboardPage';
 import CatalogPage from '../pages/dashboard/CatalogPage';
 import CampaignsPage from '../pages/dashboard/CampaignsPage';
-import PlanPage from '../pages/dashboard/PlanPage';
 import SuperAdminDashboard from '../pages/dashboard/SuperAdminDashboard';
 import UserManagementPage from '../pages/dashboard/UserManagementPage';
 import HealthCatalogPage from '../pages/dashboard/HealthCatalogPage';
@@ -34,7 +33,6 @@ export default function AppRouter() {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/catalogo" element={<CatalogPage />} />
         <Route path="/campanas" element={<CampaignsPage />} />
-        <Route path="/mi-plan" element={<PlanPage />} />
       </Route>
 
       {/* Rutas de Super Admin (Requiere Role 4) */}

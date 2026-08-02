@@ -15,8 +15,7 @@ interface NavEntry {
 const NAV_ITEMS: NavEntry[] = [
   { path: '/dashboard', label: 'Métricas' },
   { path: '/catalogo', label: 'Catálogo' },
-  { path: '/campanas', label: 'Campañas' },
-  { path: '/mi-plan', label: 'Mi Plan' }
+  { path: '/campanas', label: 'Campañas' }
 ];
 
 export default function Sidebar() {
