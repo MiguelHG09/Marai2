@@ -28,8 +28,6 @@ export interface ServiceConversion {
   colorKey: 'primaryDark' | 'plusDark' | 'partner';
 }
 
-// ---------- Catálogo ----------
-
 export type ServiceStatus = 'activo' | 'pausado' | 'borrador';
 
 export interface CatalogService {

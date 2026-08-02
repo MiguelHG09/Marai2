@@ -3,8 +3,9 @@
 // ============================================================
 import React, { useState } from 'react';
 import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert,
+  View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Modal,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { MaraiHeaderStrip } from '../../components/common/MaraiHeader';
 import { MaraiButton } from '../../components/common/MaraiButton';
 import { MaraiCard } from '../../components/common/MaraiCard';
@@ -17,21 +18,21 @@ interface Props { navigation: any; }
 
 const MENTAL_HEALTH_OPTIONS = [
   'Ninguno',
-  'Depresión mayor', 
-  'Trastorno de ansiedad generalizada', 
-  'TDAH', 
+  'Depresión mayor',
+  'Trastorno de ansiedad generalizada',
+  'TDAH',
   'Migraña crónica'
 ];
 
 const PHYSICAL_CONDITIONS = [
   'Ninguna',
-  'Diabetes Tipo 1', 
-  'Diabetes Tipo 2', 
-  'Hipotiroidismo', 
-  'Hipertiroidismo', 
-  'Hipertensión arterial', 
-  'Arritmia cardíaca', 
-  'Asma', 
+  'Diabetes Tipo 1',
+  'Diabetes Tipo 2',
+  'Hipotiroidismo',
+  'Hipertiroidismo',
+  'Hipertensión arterial',
+  'Arritmia cardíaca',
+  'Asma',
   'EPOC'
 ];
 
@@ -47,6 +48,7 @@ export default function EditarPerfilScreen({ navigation }: Props) {
   const [hasMedication, setHasMedication] = useState(false);
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(null);
 
   React.useEffect(() => {
@@ -60,7 +62,7 @@ export default function EditarPerfilScreen({ navigation }: Props) {
         // Separamos las enfermedades en Mentales y Físicas para el UI
         const mentales = saved.enfermedades.filter(e => MENTAL_HEALTH_OPTIONS.includes(e));
         const fisicas = saved.enfermedades.filter(e => PHYSICAL_CONDITIONS.includes(e));
-        
+
         setSelectedMental(mentales.length > 0 ? mentales : ['Ninguno']);
         setSelectedPhysical(fisicas.length > 0 ? fisicas : ['Ninguna']);
         setSavedDisabilities(saved.discapacidades); // Preserve disabilities to avoid wiping them
@@ -91,20 +93,23 @@ export default function EditarPerfilScreen({ navigation }: Props) {
         const mental = selectedMental.filter(x => x !== 'Ninguno');
         const physical = selectedPhysical.filter(x => x !== 'Ninguna');
         const enfermedades = [...mental, ...physical];
-        
+
         // Conservamos las discapacidades que venían de la base de datos (ya que no están en esta pantalla)
-        const discapacidades = savedDisabilities; 
-        
+        const discapacidades = savedDisabilities;
+
         const medicamentos = hasMedication ? ['Ibuprofeno'] : []; // Placeholder to satisfy DB schema
-        
+
         await profileService.updateSensibilidad(user.id, enfermedades, discapacidades, medicamentos);
-        
+
         // Refetch profile to update score
         const { data } = await profileService.fetchProfile(user.id);
         if (data) setProfile(data);
-        
-        Alert.alert('✓ Cambios guardados', 'Tu perfil de sensibilidad fue actualizado en la base de datos.');
-        navigation.goBack();
+
+        setShowSuccessModal(true);
+        setTimeout(() => {
+          setShowSuccessModal(false);
+          navigation.goBack();
+        }, 1500);
       }
     } catch (e) {
       Alert.alert('Error', 'No se pudieron guardar los cambios. Revisa los permisos de base de datos.');
@@ -121,12 +126,6 @@ export default function EditarPerfilScreen({ navigation }: Props) {
 
         <Text style={styles.pageTitle}>Mi perfil de sensibilidad</Text>
 
-        {/* Coeficiente actual */}
-        <MaraiCard variant="success" style={styles.coefCard}>
-          <Text style={styles.coefTitle}>Coeficiente actual S = {profile?.base_sensitivity_score || '0'}</Text>
-          <Text style={styles.coefSub}>Calculado en base a tus registros de salud</Text>
-        </MaraiCard>
-
         {/* Salud mental */}
         <MaraiCard style={styles.sectionCard}>
           <Text style={styles.sectionLabel}>Salud mental</Text>
@@ -134,9 +133,9 @@ export default function EditarPerfilScreen({ navigation }: Props) {
             {MENTAL_HEALTH_OPTIONS.map(opt => {
               const isActive = selectedMental.includes(opt);
               return (
-                <TouchableOpacity 
-                  key={opt} 
-                  style={[styles.chip, isActive && styles.chipActive]} 
+                <TouchableOpacity
+                  key={opt}
+                  style={[styles.chip, isActive && styles.chipActive]}
                   onPress={() => toggleSelection(opt, selectedMental, setSelectedMental, 'Ninguno')}
                 >
                   <Text style={[styles.chipText, isActive && styles.chipTextActive]}>{opt}</Text>
@@ -152,9 +151,9 @@ export default function EditarPerfilScreen({ navigation }: Props) {
             {PHYSICAL_CONDITIONS.map(opt => {
               const isActive = selectedPhysical.includes(opt);
               return (
-                <TouchableOpacity 
-                  key={opt} 
-                  style={[styles.chip, isActive && styles.chipActive]} 
+                <TouchableOpacity
+                  key={opt}
+                  style={[styles.chip, isActive && styles.chipActive]}
                   onPress={() => toggleSelection(opt, selectedPhysical, setSelectedPhysical, 'Ninguna')}
                 >
                   <Text style={[styles.chipText, isActive && styles.chipTextActive]}>{opt}</Text>
@@ -177,7 +176,7 @@ export default function EditarPerfilScreen({ navigation }: Props) {
               style={[styles.toggleOption, !hasMedication && styles.toggleOptionActive]}
               onPress={() => setHasMedication(false)}
             >
-              <Text style={[styles.toggleText, !hasMedication && styles.toggleTextActive]}>No ●</Text>
+              <Text style={[styles.toggleText, !hasMedication && styles.toggleTextActive]}>No</Text>
             </TouchableOpacity>
           </View>
           <Text style={styles.helperText}>Revisado por profesional de salud mental</Text>
@@ -185,6 +184,23 @@ export default function EditarPerfilScreen({ navigation }: Props) {
 
         <MaraiButton title="Guardar cambios" onPress={handleSave} loading={loading} />
       </ScrollView>
+
+      {/* SUCCESS MODAL */}
+      <Modal
+        visible={showSuccessModal}
+        transparent={true}
+        animationType="fade"
+      >
+        <View style={styles.successModalOverlay}>
+          <View style={styles.successModalContent}>
+            <View style={styles.successIconCircle}>
+              <Ionicons name="checkmark" size={32} color={Colors.white} />
+            </View>
+            <Text style={styles.successTitle}>¡Cambios guardados!</Text>
+            <Text style={styles.successDesc}>Tu perfil ha sido actualizado.</Text>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -202,7 +218,7 @@ const styles = StyleSheet.create({
   divider: { height: 1, backgroundColor: Colors.border, marginVertical: Theme.spacing.lg },
   toggleRow: { flexDirection: 'row', gap: Theme.spacing.sm, marginBottom: Theme.spacing.sm },
   toggleOption: { flex: 1, paddingVertical: Theme.spacing.sm, borderRadius: Theme.radius.md, borderWidth: 1.5, borderColor: Colors.border, alignItems: 'center', backgroundColor: Colors.surfaceElevated },
-  toggleOptionActive: { backgroundColor: Colors.surfaceElevated, borderColor: Colors.border },
+  toggleOptionActive: { backgroundColor: Colors.textMuted, borderColor: Colors.textSecondary },
   toggleOptionActiveGreen: { backgroundColor: Colors.primary, borderColor: Colors.primaryDark },
   toggleText: { fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.base, color: Colors.textSecondary },
   toggleTextActive: { color: Colors.white },
@@ -212,4 +228,9 @@ const styles = StyleSheet.create({
   chipText: { fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.sm, color: Colors.textSecondary },
   chipTextActive: { color: Colors.primaryDark, fontFamily: Theme.fonts.semiBold },
   helperText: { fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.xs, color: Colors.textMuted, marginTop: Theme.spacing.sm },
+  successModalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center' },
+  successModalContent: { backgroundColor: Colors.surface, padding: Theme.spacing.xl, borderRadius: Theme.radius.xl, alignItems: 'center', width: '80%' },
+  successIconCircle: { width: 60, height: 60, borderRadius: 30, backgroundColor: Colors.success, justifyContent: 'center', alignItems: 'center', marginBottom: Theme.spacing.md },
+  successTitle: { fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.lg, color: Colors.textPrimary, marginBottom: Theme.spacing.xs },
+  successDesc: { fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.sm, color: Colors.textSecondary, textAlign: 'center' },
 });

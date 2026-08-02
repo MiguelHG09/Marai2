@@ -1,6 +1,23 @@
 import { supabase } from '../supabase';
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8000';
+export function getBackendUrl(port: number = 8000) {
+  const debuggerHost = Constants.expoConfig?.hostUri;
+  if (debuggerHost) {
+    const ip = debuggerHost.split(':')[0];
+    return `http://${ip}:${port}`;
+  }
+
+  if (Platform.OS === 'android') {
+    return `http://10.0.2.2:${port}`;
+  }
+
+  return `http://localhost:${port}`;
+}
+
+
+const API_URL = getBackendUrl(8001);
 
 async function getAccessToken(): Promise<string> {
   const {
@@ -27,7 +44,7 @@ async function readError(response: Response, fallbackMessage: string): Promise<s
       return body.detail;
     }
   } catch {
-    // ignore, se usa el mensaje de respaldo
+
   }
 
   return fallbackMessage;

@@ -1,6 +1,6 @@
 import { supabase } from '../supabase';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8001';
 
 async function getAccessToken(): Promise<string> {
   const {
@@ -27,7 +27,7 @@ async function readError(response: Response, fallbackMessage: string): Promise<s
       return body.detail;
     }
   } catch {
-    // ignore, se usa el mensaje de respaldo
+    // ignore, msj de backup
   }
 
   return fallbackMessage;

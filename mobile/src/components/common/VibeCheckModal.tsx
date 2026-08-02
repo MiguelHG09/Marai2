@@ -31,8 +31,8 @@ interface VibeCheckModalProps {
   onClose: () => void;
   /** Indice de animo inicial opcional (0: Genial, 4: Estresado) */
   initialMoodIndex?: number | null;
-  /** Funcion de callback que se ejecuta al terminar el Vibe Check, devolviendo la vibrancia y el estado de la mascota */
-  onComplete: (vibranciaChange: number, finalVibrancia: number, estadoMascota: string) => void;
+  /** Funcion de callback que se ejecuta al terminar el Vibe Check, devolviendo la vibrancia, el estado, la descripcion y factores */
+  onComplete: (vibranciaChange: number, finalVibrancia: number, estadoMascota: string, selectedMoodDesc: string, factors: string[]) => void;
 }
 
 const MOODS = [
@@ -162,7 +162,9 @@ export const VibeCheckModal: React.FC<VibeCheckModalProps> = ({
       setStep(step + 1);
     } else {
       const res = calculateResult();
-      onComplete(res.change, res.final, res.estado);
+      const moodLabel = selectedMood !== null ? MOODS[selectedMood].label : 'Normal';
+      const factorsLabels = selectedFactors.map(id => FACTORS.find(f => f.id === id)?.label || id);
+      onComplete(res.change, res.final, res.estado, moodLabel, factorsLabels);
       onClose();
     }
   };

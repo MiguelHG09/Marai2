@@ -77,9 +77,9 @@ export default function DashboardCharts() {
         </div>
       </div>
 
-      {/* 3. Solicitudes Pendientes */}
+      {/* 3. Alertas y Novedades */}
       <div className={styles.card}>
-        <h3 className={styles.title} style={{ marginBottom: '1.5rem' }}>Solicitudes Pendientes</h3>
+        <h3 className={styles.title} style={{ marginBottom: '1.5rem' }}>Alertas y Novedades</h3>
         <div className={styles.requestList}>
           
           <div className={styles.requestItem}>
@@ -93,9 +93,33 @@ export default function DashboardCharts() {
           <div className={styles.requestItem}>
             <div className={styles.requestLeft}>
               <div className={styles.requestDot} style={{ backgroundColor: '#EF4444' }}></div>
-              <span className={styles.requestText}>{metrics.pending_requests.reported_accounts} cuentas reportadas (Próximamente)</span>
+              <span className={styles.requestText}>{metrics.pending_requests.inactive_users} usuarios finales inactivos</span>
             </div>
-            <span className={styles.requestLink}>-</span>
+            <a href="/admin/usuarios" className={styles.requestLink}>Ver →</a>
+          </div>
+
+          <div className={styles.requestItem}>
+            <div className={styles.requestLeft}>
+              <div className={styles.requestDot} style={{ backgroundColor: '#EF4444' }}></div>
+              <span className={styles.requestText}>{metrics.pending_requests.inactive_partners} partners suspendidos</span>
+            </div>
+            <a href="/admin/partners" className={styles.requestLink}>Ver →</a>
+          </div>
+
+          <div className={styles.requestItem}>
+            <div className={styles.requestLeft}>
+              <div className={styles.requestDot} style={{ backgroundColor: '#8B5CF6' }}></div>
+              <span className={styles.requestText}>{metrics.pending_requests.inactive_services} servicios inactivos/pausados</span>
+            </div>
+            <a href="/admin/b2b" className={styles.requestLink}>Ver →</a>
+          </div>
+
+          <div className={styles.requestItem}>
+            <div className={styles.requestLeft}>
+              <div className={styles.requestDot} style={{ backgroundColor: '#10B981' }}></div>
+              <span className={styles.requestText}>{metrics.pending_requests.new_users_today} nuevos usuarios registrados hoy</span>
+            </div>
+            <a href="/admin/usuarios" className={styles.requestLink}>Ver →</a>
           </div>
 
         </div>

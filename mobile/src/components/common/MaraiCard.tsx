@@ -2,7 +2,7 @@
 // MaraiCard — Contenedor tipo card de MARAI
 // ============================================================
 import React from 'react';
-import { View, StyleSheet, ViewStyle } from 'react-native';
+import { View, StyleSheet, ViewStyle, StyleProp } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
@@ -14,7 +14,7 @@ interface MaraiCardProps {
   /** Elementos hijos que se renderizaran dentro de la tarjeta */
   children?: React.ReactNode;
   /** Estilos adicionales para el contenedor de la tarjeta */
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
   /** Variante del disenio: default, primary, plus, warning, success, flat o mascot */
   variant?: 'default' | 'primary' | 'plus' | 'warning' | 'success' | 'flat' | 'mascot';
   /** Colores personalizados para el gradiente si se usa la variante mascot o un gradiente propio */

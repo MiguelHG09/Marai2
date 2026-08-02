@@ -1,5 +1,5 @@
 // ============================================================
-// HistorialScreen — Historial de vibrancia con gráficas
+// HistorialScreen — Historial de vibrancia con gráficas y UI pastel
 // ============================================================
 import React, { useState } from 'react';
 import {
@@ -10,13 +10,16 @@ import {
   TouchableOpacity,
   Dimensions,
   ActivityIndicator,
+  Image,
 } from 'react-native';
+import { LineChart } from 'react-native-chart-kit';
 import { MaraiCard } from '../../components/common/MaraiCard';
 import { MaraiHeader } from '../../components/common/MaraiHeader';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 import { useAuth } from '../../context/AuthContext';
 import { healthService } from '../../services/healthService';
+import { vibrancyService } from '../../services/vibrancyService';
 
 const { width } = Dimensions.get('window');
 
@@ -25,80 +28,14 @@ type PeriodKey = '7d' | '30d' | '3m';
 const MOCK_PATRON =
   '"Los jueves por la mañana sueles estresarte más. ¿Probamos una rutina previa?"';
 
-
-const BarChart = ({ data }: { data: { days: string[]; values: number[] } }) => {
-  const max = Math.max(...data.values, 1);
-
-  return (
-    <View style={chartStyles.container}>
-      {data.days.map((day, i) => {
-        const barPercent = Math.min(Math.max((data.values[i] / max) * 100, 8), 100);
-        return (
-          <View key={`${day}-${i}`} style={chartStyles.barColumn}>
-            <Text style={chartStyles.value} numberOfLines={1}>{Math.round(data.values[i])}</Text>
-            <View style={chartStyles.barWrapper}>
-              <View
-                style={[
-                  chartStyles.bar,
-                  {
-                    height: `${barPercent}%`,
-                    width: '60%',
-                    maxWidth: 24,
-                    minWidth: 14,
-                    backgroundColor: i === data.values.indexOf(max) ? Colors.primary : Colors.primaryLight,
-                  },
-                ]}
-              />
-            </View>
-            <Text style={chartStyles.label} numberOfLines={1}>{day}</Text>
-          </View>
-        );
-      })}
-    </View>
-  );
+const MOODS: Record<number, { label: string, image: any }> = {
+  1: { label: 'Estresado', image: require('../../../assets/images/estadito5.png') },
+  2: { label: 'Mal',       image: require('../../../assets/images/estadito4.png') },
+  3: { label: 'Regular',   image: require('../../../assets/images/estadito3.png') },
+  4: { label: 'Bien',      image: require('../../../assets/images/estadito2.png') },
+  5: { label: 'Genial',    image: require('../../../assets/images/estadito1.png') },
 };
 
-const chartStyles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-    height: 160,
-    paddingTop: 16,
-    paddingHorizontal: 4,
-    marginVertical: Theme.spacing.sm,
-  },
-  barColumn: {
-    alignItems: 'center',
-    flex: 1,
-    height: '100%',
-  },
-  barWrapper: {
-    flex: 1,
-    width: '100%',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    marginVertical: 4,
-  },
-  bar: {
-    borderRadius: Theme.radius.sm,
-    minHeight: 4,
-  },
-  value: {
-    fontFamily: Theme.fonts.bold,
-    fontSize: 11,
-    color: Colors.primary,
-  },
-  label: {
-    fontFamily: Theme.fonts.regular,
-    fontSize: 10,
-    color: Colors.textMuted,
-    marginTop: 4,
-  },
-});
-
-/**
- * Pantalla de historial de bienestar y vibrancia (HistorialScreen) de MARAI.*/
 export default function HistorialScreen() {
   const { user } = useAuth();
   const [period, setPeriod] = useState<PeriodKey>('7d');
@@ -106,6 +43,9 @@ export default function HistorialScreen() {
 
   const [chartData, setChartData] = useState<{ days: string[]; values: number[] }>({ days: [], values: [] });
   const [stats, setStats] = useState({ promedio: 0, mejorDia: '-', peorHora: '-' });
+  const [recentFactors, setRecentFactors] = useState<{label: string, value: string, color: string}[]>([]);
+  const [recentMood, setRecentMood] = useState<string>('');
+  const [mostFrequentMood, setMostFrequentMood] = useState<{label: string, image: any} | null>(null);
 
   React.useEffect(() => {
     if (!user) return;
@@ -120,31 +60,33 @@ export default function HistorialScreen() {
         else if (period === '30d') fromDate.setDate(now.getDate() - 30);
         else if (period === '3m') fromDate.setMonth(now.getMonth() - 3);
 
-        const { data, error } = await healthService.fetchMoodHistory(user.id, fromDate.toISOString());
+        const [moodResponse, vibrancyResponse] = await Promise.all([
+          healthService.fetchMoodHistory(user.id, fromDate.toISOString()),
+          healthService.fetchVibrancyLogs(user.id, fromDate.toISOString())
+        ]);
 
-        if (error) throw error;
+        if (moodResponse.error) throw moodResponse.error;
+        const data = moodResponse.data;
 
         if (data && data.length > 0) {
-
-          const formatStr = { '7d': 'short', '30d': 'numeric', '3m': 'short' };
-
           let sum = 0;
           let bestScore = -1;
           let bestDate = '';
 
-
           const dayGroups: Record<string, { date: Date, vals: number[] }> = {};
+          const moodFrequencies: Record<number, number> = {};
 
           data.forEach((d: any) => {
             const v = d.mood_score * 20;
             sum += v;
+            
+            // Count mood frequencies
+            if (d.mood_score >= 1 && d.mood_score <= 5) {
+              moodFrequencies[d.mood_score] = (moodFrequencies[d.mood_score] || 0) + 1;
+            }
 
-            // La BD guarda timestamp (sin zona) que es realmente UTC por el now().
-            // Agregamos 'Z' para que JS lo interprete como UTC y lo convierta bien a hora local (Tegucigalpa).
             const rawDateStr = d.recorded_at.endsWith('Z') ? d.recorded_at : d.recorded_at + 'Z';
             const dDate = new Date(rawDateStr);
-
-            // Extraer el año, mes y día de la fecha LOCAL (del dispositivo), no UTC
             const dateStr = `${dDate.getFullYear()}-${dDate.getMonth() + 1}-${dDate.getDate()}`;
 
             if (!dayGroups[dateStr]) {
@@ -153,7 +95,6 @@ export default function HistorialScreen() {
             dayGroups[dateStr].vals.push(v);
           });
 
-          // Calcular el promedio por día y encontrar el mejor día
           const aggregated = Object.values(dayGroups).map(group => {
             const avg = group.vals.reduce((a, b) => a + b, 0) / group.vals.length;
             if (avg > bestScore) {
@@ -166,13 +107,23 @@ export default function HistorialScreen() {
             };
           });
 
-          // Tomar los últimos 7, 30 o 90 días según corresponda (aquí simplificamos a 7 columnas para el UI actual)
           const finalData = aggregated.slice(0, 7).reverse();
 
           setChartData({
             days: finalData.map(g => g.date.toLocaleDateString('es-ES', { weekday: 'short' }).substring(0, 3)),
             values: finalData.map(g => g.val)
           });
+
+          let maxCount = 0;
+          let mostFrequent = 3;
+          Object.keys(moodFrequencies).forEach(scoreStr => {
+            const score = Number(scoreStr);
+            if (moodFrequencies[score] > maxCount) {
+              maxCount = moodFrequencies[score];
+              mostFrequent = score;
+            }
+          });
+          setMostFrequentMood(MOODS[mostFrequent]);
 
           setStats({
             promedio: Math.round(sum / data.length),
@@ -182,6 +133,30 @@ export default function HistorialScreen() {
         } else {
           setChartData({ days: [], values: [] });
           setStats({ promedio: 0, mejorDia: '-', peorHora: '-' });
+          setMostFrequentMood(null);
+        }
+
+        if (vibrancyResponse.data && vibrancyResponse.data.length > 0) {
+          // Extraemos los factores del registro más reciente (o del día actual)
+          const latestLog = vibrancyResponse.data[0];
+          if (latestLog.context_factors) {
+            setRecentMood(latestLog.context_factors.selected_mood || '');
+            const factors: string[] = latestLog.context_factors.factors || [];
+            
+            // Asignar colores/iconos mock dependiendo del factor, para mantener la estética visual
+            const mappedFactors = factors.map(f => {
+              const isBoost = f.toLowerCase().includes('ejercicio') || f.toLowerCase().includes('saludable');
+              return {
+                label: f,
+                value: isBoost ? '+10' : '-10',
+                color: isBoost ? Colors.success : Colors.danger
+              };
+            });
+            setRecentFactors(mappedFactors);
+          } else {
+            setRecentFactors([]);
+            setRecentMood('');
+          }
         }
       } catch (err) {
         console.error("Error cargando historial", err);
@@ -193,6 +168,23 @@ export default function HistorialScreen() {
     loadData();
   }, [user, period]);
 
+  const chartConfig = {
+    backgroundColor: '#ffffff',
+    backgroundGradientFrom: '#FDF2F8', 
+    backgroundGradientTo: '#FCE7F3', 
+    decimalPlaces: 0,
+    color: (opacity = 1) => `rgba(236, 72, 153, ${opacity})`, 
+    labelColor: (opacity = 1) => `rgba(100, 116, 139, ${opacity})`, 
+    style: {
+      borderRadius: 16,
+    },
+    propsForDots: {
+      r: '5',
+      strokeWidth: '2',
+      stroke: '#DB2777', 
+    },
+  };
+
   return (
     <View style={styles.container}>
       <MaraiHeader title="" />
@@ -201,8 +193,8 @@ export default function HistorialScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.pageTitle}>Mi historial de Vibrancia</Text>
-
+        <Text style={styles.pageTitle}>Observa cómo cambia tu estado de ánimo</Text>
+        <Text style={styles.pageSubtitle}>Tu vibrancia y nivel de balance</Text>
 
         <View style={styles.periodRow}>
           {(['7d', '30d', '3m'] as PeriodKey[]).map((p) => (
@@ -218,59 +210,115 @@ export default function HistorialScreen() {
           ))}
         </View>
 
-
-        <MaraiCard style={styles.chartCard}>
-          {loading ? (
-            <ActivityIndicator size="large" color={Colors.primary} style={{ height: 130 }} />
-          ) : chartData.values.length > 0 ? (
-            <BarChart data={chartData} />
-          ) : (
+        {loading ? (
+          <MaraiCard style={styles.chartCard}>
+            <ActivityIndicator size="large" color={Colors.primary} style={{ height: 220 }} />
+          </MaraiCard>
+        ) : chartData.values.length > 0 ? (
+          <View style={styles.chartContainer}>
+            <LineChart
+              data={{
+                labels: chartData.days,
+                datasets: [
+                  {
+                    data: chartData.values,
+                  },
+                  {
+                    data: chartData.values.length > 0 ? chartData.values.map(() => 100) : [100],
+                    withDots: false,
+                    color: () => 'rgba(0,0,0,0)'
+                  }
+                ],
+              }}
+              width={width - 32}
+              height={220}
+              yAxisLabel=""
+              yAxisSuffix=""
+              yAxisInterval={1}
+              chartConfig={chartConfig}
+              bezier
+              style={{
+                marginVertical: 8,
+                borderRadius: 24,
+              }}
+              withVerticalLines={false}
+              withHorizontalLines={true}
+              segments={3}
+              fromZero={true}
+              formatYLabel={(val) => {
+                const num = parseInt(val);
+                if (num >= 90) return " Óptimo";
+                if (num >= 60) return " Alerta";
+                if (num >= 30) return " Estrés";
+                return " Crítico";
+              }}
+            />
+          </View>
+        ) : (
+          <MaraiCard style={styles.chartCard}>
             <View style={{ height: 130, justifyContent: 'center', alignItems: 'center' }}>
               <Text style={{ color: Colors.textMuted }}>No hay datos suficientes para este período.</Text>
             </View>
-          )}
-        </MaraiCard>
-
+          </MaraiCard>
+        )}
 
         <View style={styles.statsRow}>
-          <MaraiCard style={styles.statCard}>
+          <MaraiCard style={[styles.statCard, { backgroundColor: '#F0FDF4' }]}>
             <Text style={styles.statLabel}>Promedio</Text>
-            <Text style={styles.statValue}>{stats.promedio || '-'}</Text>
+            <Text style={[styles.statValue, { color: '#15803D', fontSize: 16 }]} numberOfLines={1} adjustsFontSizeToFit>
+              {stats.promedio ? vibrancyService.getEstadoFromScore(Number(stats.promedio)).toUpperCase() : '-'}
+            </Text>
           </MaraiCard>
-          <MaraiCard style={styles.statCard}>
+          <MaraiCard style={[styles.statCard, { backgroundColor: '#FFFBEB' }]}>
             <Text style={styles.statLabel}>Mejor día</Text>
-            <Text style={styles.statValue} numberOfLines={1} adjustsFontSizeToFit>{stats.mejorDia}</Text>
+            <Text style={[styles.statValue, { color: '#B45309' }]} numberOfLines={1} adjustsFontSizeToFit>{stats.mejorDia}</Text>
           </MaraiCard>
-          <MaraiCard style={styles.statCard}>
+          <MaraiCard style={[styles.statCard, { backgroundColor: '#FEF2F2' }]}>
             <Text style={styles.statLabel}>Peor hora</Text>
-            <Text style={styles.statValue}>{stats.peorHora}</Text>
+            <Text style={[styles.statValue, { color: '#B91C1C' }]}>{stats.peorHora}</Text>
           </MaraiCard>
         </View>
 
+        {mostFrequentMood && (
+          <>
+            <Text style={styles.sectionTitle}>Estado más frecuente</Text>
+            <MaraiCard style={[styles.desglosCard, { alignItems: 'center', backgroundColor: '#FFF5F5' }]}>
+              <Image source={mostFrequentMood.image} style={{ width: 80, height: 80, marginBottom: 8 }} resizeMode="contain" />
+              <Text style={{ fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.lg, color: Colors.textPrimary }}>
+                {mostFrequentMood.label}
+              </Text>
+              <Text style={{ fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.sm, color: Colors.textMuted, marginTop: 4, textAlign: 'center' }}>
+                Este ha sido tu estado de ánimo más recurrente en este periodo.
+              </Text>
+            </MaraiCard>
+          </>
+        )}
 
-        <MaraiCard style={styles.patternCard} variant="plus">
-          <Text style={styles.patternTitle}>Patrón detectado</Text>
-          <Text style={styles.patternText}>{MOCK_PATRON}</Text>
-        </MaraiCard>
-
-
-        <Text style={styles.sectionTitle}>Desglose de factores</Text>
+        <Text style={styles.sectionTitle}>Desglose de factores recientes</Text>
         <MaraiCard style={styles.desglosCard}>
-          {[
-            { label: 'Sueño', value: '+12', color: Colors.success },
-            { label: 'Tráfico', value: '-19', color: Colors.danger },
-            { label: 'Ejercicio', value: '+14', color: Colors.success },
-            { label: 'Reuniones', value: '-8', color: Colors.danger },
-            { label: 'Calendario', value: '+6', color: Colors.success },
-          ].map((factor) => (
-            <View key={factor.label} style={styles.factorRow}>
-              <Text style={styles.factorLabel}>{factor.label}</Text>
-              <View style={[styles.factorBar, { backgroundColor: factor.value.startsWith('+') ? Colors.successLight : Colors.dangerLight }]}>
-                <View style={[styles.factorFill, { width: `${Math.abs(parseInt(factor.value))}%`, backgroundColor: factor.color }]} />
+          {recentMood ? (
+            <Text style={{ fontFamily: Theme.fonts.semiBold, marginBottom: 12, color: Colors.textSecondary }}>
+              Último estado: <Text style={{ color: Colors.primaryDark, fontFamily: Theme.fonts.bold }}>{recentMood}</Text>
+            </Text>
+          ) : null}
+
+          {recentFactors.length > 0 ? (
+            recentFactors.map((factor) => (
+              <View key={factor.label} style={styles.factorRow}>
+                <Text style={styles.factorLabel}>{factor.label}</Text>
+                <View style={[styles.factorBar, { backgroundColor: factor.value.startsWith('+') ? Colors.successLight : Colors.dangerLight }]}>
+                  <View style={[styles.factorFill, { width: `${Math.abs(parseInt(factor.value))}%`, backgroundColor: factor.color }]} />
+                </View>
+                <Text style={[styles.factorValue, { color: factor.color }]}>
+                  {factor.value.startsWith('+') ? 'Positivo' : 'Negativo'}
+                </Text>
               </View>
-              <Text style={[styles.factorValue, { color: factor.color }]}>{factor.value}</Text>
-            </View>
-          ))}
+            ))
+          ) : (
+            <Text style={{ color: Colors.textMuted, textAlign: 'center', marginVertical: 10 }}>
+              No hay factores registrados recientemente. ¡Haz tu Vibe Check!
+            </Text>
+          )}
         </MaraiCard>
       </ScrollView>
     </View>
@@ -288,6 +336,13 @@ const styles = StyleSheet.create({
     fontFamily: Theme.fonts.bold,
     fontSize: Theme.fontSize.xl,
     color: Colors.textPrimary,
+    textAlign: 'center',
+    marginBottom: 4,
+  },
+  pageSubtitle: {
+    fontFamily: Theme.fonts.regular,
+    fontSize: Theme.fontSize.md,
+    color: Colors.textMuted,
     textAlign: 'center',
     marginBottom: Theme.spacing.lg,
   },
@@ -315,6 +370,18 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
   },
   periodTextActive: { color: Colors.primaryDark },
+  chartContainer: {
+    alignItems: 'center',
+    backgroundColor: '#ffffff',
+    borderRadius: 24,
+    padding: 8,
+    marginBottom: Theme.spacing.lg,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+  },
   chartCard: { marginBottom: Theme.spacing.md, padding: Theme.spacing.md },
   statsRow: {
     flexDirection: 'row',
@@ -391,7 +458,7 @@ const styles = StyleSheet.create({
   factorValue: {
     fontFamily: Theme.fonts.bold,
     fontSize: Theme.fontSize.sm,
-    width: 30,
+    width: 60,
     textAlign: 'right',
   },
 });

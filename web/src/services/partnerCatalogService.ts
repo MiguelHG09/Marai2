@@ -43,7 +43,7 @@ function toPayload(form: ServiceFormData) {
   return {
     name: form.nombre,
     description: form.descripcion || null,
-    base_price: price, // columna NOT NULL de la tabla — se mantiene sincronizada con specific_attributes.price
+    base_price: price, // columna NOT NULL de la tabla sincronizar con specific_attributes.price
     discount_description: form.precio || null,
     specific_attributes: {
       category: form.categoria,

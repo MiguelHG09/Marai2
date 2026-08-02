@@ -3,7 +3,14 @@ import { authService } from '../services/authService';
 import { profileService } from '../services/profileService';
 import { vibrancyService } from '../services/vibrancyService';
 import { healthService } from '../services/healthService';
-import { Alert } from 'react-native';
+import { supabase } from '../supabase';
+import { Alert, Modal, View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Colors } from '../constants/colors';
+import { Theme } from '../constants/theme';
+
+export let pauseAuthListener = false;
+export const setPauseAuthListener = (val: boolean) => { pauseAuthListener = val; };
 
 interface User {
   id: string;
@@ -41,6 +48,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password?: string) => Promise<void>;
+  register: (data: RegisterData) => Promise<void>;
   logout: () => void;
   updateVibrancia: (vibrancia: number, estado: 'optimo' | 'alerta' | 'estres' | 'critico') => Promise<void>;
   upgradePlan: () => Promise<void>;
@@ -51,6 +59,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isMfaPending, setIsMfaPending] = useState(false);
+  const [mfaCode, setMfaCode] = useState('');
+  const [tempSessionUser, setTempSessionUser] = useState<any>(null);
 
   const fetchUserData = async (sessionUser: any) => {
     try {
@@ -107,7 +118,28 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     });
 
     const { data: authListener } = authService.onAuthStateChange(async (event, session) => {
+      if (pauseAuthListener) return;
       if (session?.user) {
+        // MFA Verification Check
+        const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (aal && aal.nextLevel === 'aal2' && aal.currentLevel === 'aal1') {
+          // Check if trusted device for 30 days
+          const lastVerifiedStr = await AsyncStorage.getItem(`mfa_verified_${session.user.id}`);
+          if (lastVerifiedStr) {
+             const lastVerified = parseInt(lastVerifiedStr);
+             const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+             if (Date.now() - lastVerified < thirtyDays) {
+                await fetchUserData(session.user);
+                return;
+             }
+          }
+          // Request MFA code
+          setTempSessionUser(session.user);
+          setIsMfaPending(true);
+          setIsLoading(false);
+          return;
+        }
+
         await fetchUserData(session.user);
       } else {
         setUser(null);
@@ -125,8 +157,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     try {
       const { error } = await authService.signIn(email, password);
       if (error) throw error;
-    } finally {
-      // setIsLoading(false) is handled in the listener
+      // Si tiene éxito, el listener onAuthStateChange manejará el setIsLoading(false)
+    } catch (error) {
+      setIsLoading(false);
+      throw error;
     }
   };
 
@@ -181,6 +215,32 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  const handleVerifyMfa = async () => {
+    setIsLoading(true);
+    try {
+      const factors = await supabase.auth.mfa.listFactors();
+      if (factors.data && factors.data.totp.length > 0) {
+        const factorId = factors.data.totp[0].id;
+        const challenge = await supabase.auth.mfa.challenge({ factorId });
+        if (challenge.data) {
+          const verify = await supabase.auth.mfa.verify({ factorId, challengeId: challenge.data.id, code: mfaCode });
+          if (!verify.error) {
+             await AsyncStorage.setItem(`mfa_verified_${tempSessionUser.id}`, Date.now().toString());
+             setIsMfaPending(false);
+             setMfaCode('');
+             await fetchUserData(tempSessionUser);
+             return;
+          }
+        }
+      }
+      Alert.alert('Error', 'Código incorrecto o expirado.');
+    } catch (e) {
+      Alert.alert('Error', 'Ocurrió un problema verificando tu código.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -195,9 +255,45 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }}
     >
       {children}
+      {isMfaPending && (
+        <Modal visible={true} transparent animationType="fade">
+          <View style={styles.mfaOverlay}>
+            <View style={styles.mfaContent}>
+              <Text style={styles.mfaTitle}>Verificación de 2 Pasos</Text>
+              <Text style={styles.mfaSub}>Ingresa el código de 6 dígitos de tu app Autenticadora.</Text>
+              <TextInput
+                style={styles.mfaInput}
+                placeholder="000000"
+                keyboardType="number-pad"
+                maxLength={6}
+                value={mfaCode}
+                onChangeText={setMfaCode}
+              />
+              <TouchableOpacity style={styles.mfaBtn} onPress={handleVerifyMfa}>
+                <Text style={styles.mfaBtnText}>{isLoading ? 'Verificando...' : 'Confirmar código'}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => { setIsMfaPending(false); logout(); }} style={styles.cancelBtn}>
+                <Text style={styles.cancelText}>Cancelar inicio de sesión</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
+      )}
     </AuthContext.Provider>
   );
 };
+
+const styles = StyleSheet.create({
+  mfaOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'center', padding: 20 },
+  mfaContent: { backgroundColor: Colors.surface, padding: 24, borderRadius: Theme.radius.xl, alignItems: 'center' },
+  mfaTitle: { fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.lg, color: Colors.textPrimary, marginBottom: 8 },
+  mfaSub: { fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.sm, color: Colors.textSecondary, textAlign: 'center', marginBottom: 20 },
+  mfaInput: { borderWidth: 1, borderColor: Colors.border, borderRadius: 8, padding: 12, width: '100%', textAlign: 'center', fontSize: 24, marginBottom: 20, backgroundColor: Colors.surfaceElevated, letterSpacing: 5 },
+  mfaBtn: { backgroundColor: Colors.primary, paddingVertical: 12, borderRadius: 8, width: '100%', alignItems: 'center' },
+  mfaBtnText: { color: Colors.white, fontFamily: Theme.fonts.semiBold, fontSize: Theme.fontSize.base },
+  cancelBtn: { marginTop: 15 },
+  cancelText: { color: Colors.textMuted, fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.sm }
+});
 
 export const useAuth = () => {
   const context = useContext(AuthContext);

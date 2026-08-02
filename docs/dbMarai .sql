@@ -235,6 +235,7 @@ CREATE TABLE "rewards"."qr_claims" (
   "user_id" uuid,
   "partner_service_id" int,
   "qr_token" varchar(255) UNIQUE NOT NULL,
+  "short_code" text UNIQUE,
   "status" varchar(30) NOT NULL DEFAULT 'generated',
   "commission_rate" decimal(5,2) NOT NULL,
   "generated_at" timestamp DEFAULT (now()),

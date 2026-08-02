@@ -27,10 +27,8 @@ type ProfileNavItem = {
 };
 
 const PROFILE_ITEMS: ProfileNavItem[] = [
-  { label: 'Coeficiente de Sensibilidad', icon: 'analytics-outline', screen: 'EditarPerfil' },
   { label: 'Editar Perfil', icon: 'create-outline', screen: 'EditarPerfil' },
-  { label: 'APIs Conectadas', icon: 'link-outline', screen: 'MisConexiones' },
-  { label: 'Notificaciones y horarios no molestar', icon: 'notifications-outline', screen: 'ConfigNotificaciones' },
+  { label: 'Notificaciones y horarios', icon: 'notifications-outline', screen: 'ConfigNotificaciones' },
   { label: 'Seguridad y 2FA', icon: 'lock-closed-outline', screen: 'Seguridad' },
 ];
 

@@ -10,6 +10,7 @@ import {
   ViewStyle,
   TextStyle,
   View,
+  StyleProp,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '../../constants/colors';
@@ -19,37 +20,30 @@ import { useAuth } from '../../context/AuthContext';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost' | 'plus';
 
-/**
- * Propiedades para el componente MaraiButton.
- */
+
 interface MaraiButtonProps {
-  /** Texto que se mostrara dentro del boton */
+
   title: string;
-  /** Funcion que se ejecuta al presionar el boton */
+
   onPress: () => void;
-  /** Estilo visual del boton: primary (por defecto), secondary, outline, danger, ghost o plus */
+
   variant?: ButtonVariant;
-  /** Indica si el boton esta en estado de carga (muestra un spinner) */
   loading?: boolean;
-  /** Deshabilita el boton e impide las interacciones */
   disabled?: boolean;
-  /** Estilos adicionales para el contenedor del boton */
-  style?: ViewStyle;
+
+  style?: StyleProp<ViewStyle>;
   /** Estilos adicionales para el texto del boton */
-  textStyle?: TextStyle;
-  /** Icono opcional que se renderiza a la izquierda del texto */
+  textStyle?: StyleProp<TextStyle>;
+
   leftIcon?: React.ReactNode;
-  /** Icono opcional que se renderiza a la derecha del texto */
+
   rightIcon?: React.ReactNode;
-  /** Si es true, el boton ocupara todo el ancho disponible. Por defecto es true. */
+
   fullWidth?: boolean;
 }
 
 /**
- * Componente de boton reutilizable y personalizado de la aplicacion MARAI.
- * Adapta sus colores de forma dinamica segun el estado de salud de la mascota del usuario
- * (optimo, alerta, estres, critico) cuando se usa la variante primary.
- */
+ * Componente de boton reutilizable y personalizado de la aplicacion MARAI.*/
 export const MaraiButton: React.FC<MaraiButtonProps> = ({
   title,
   onPress,
@@ -118,7 +112,7 @@ export const MaraiButton: React.FC<MaraiButtonProps> = ({
       case 'plus':
         return { ...base, backgroundColor: Colors.plus };
       default:
-        return base; // primary usa gradient, se maneja abajo
+        return base;
     }
   };
 
@@ -158,11 +152,11 @@ export const MaraiButton: React.FC<MaraiButtonProps> = ({
   if (variant === 'primary' || variant === 'secondary') {
     const gradientColors = variant === 'primary'
       ? buttonColorConfig.gradient
-      : ['#E7F3EB', '#BFECE0'] as const; // Light teal gradient for secondary button
+      : ['#E7F3EB', '#BFECE0'] as const;
 
-    // Extraer paddingHorizontal de style si existe para pasarlo al gradiente
-    const customPadding = style && ('paddingHorizontal' in style) 
-      ? { paddingHorizontal: style.paddingHorizontal } 
+
+    const customPadding = style && ('paddingHorizontal' in style)
+      ? { paddingHorizontal: style.paddingHorizontal }
       : {};
 
     return (
@@ -202,13 +196,13 @@ const styles = StyleSheet.create({
     borderRadius: Theme.radius.full,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: Theme.spacing.md, // Reducido a md (16px) por defecto para evitar desbordes
+    paddingHorizontal: Theme.spacing.md,
   },
   innerContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Theme.spacing.xs, // Reducido gap de sm a xs
+    gap: Theme.spacing.xs,
   },
   iconLeft: {
     marginRight: Theme.spacing.xs,

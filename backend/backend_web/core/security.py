@@ -1,4 +1,4 @@
-﻿from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from core.db import supabase, db_security
 
@@ -98,13 +98,40 @@ def verify_partner(payload: dict = Depends(verify_jwt)) -> str:
 
     return partner_id
 
-def get_current_user_id(payload: dict = Depends(verify_jwt)) -> str:
+def verify_end_user(payload: dict = Depends(verify_jwt)) -> str:
     user_id = payload.get("sub")
 
     if not user_id:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="No fue posible identificar al usuario autenticado."
+        )
+
+    try:
+        respuesta = (
+            db_security
+            .table("users")
+            .select("id, role_id, is_active, deleted_at")
+            .eq("id", user_id)
+            .eq("role_id", 1)
+            .eq("is_active", True)
+            .is_("deleted_at", "null")
+            .limit(1)
+            .execute()
+        )
+
+        if not bool(respuesta.data):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Solo cuentas de usuario final pueden generar códigos QR."
+            )
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"[ERROR VERIFY END USER] {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Error al verificar el usuario."
         )
 
     return user_id
