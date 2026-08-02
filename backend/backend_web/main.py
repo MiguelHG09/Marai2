@@ -1,7 +1,8 @@
-﻿from fastapi import FastAPI
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from api.api_gestion_usuarios import router as usuarios_router
 from api.api_gestion_partners import router as partners_router
+from api.api_dashboard import router as dashboard_router
 
 app = FastAPI(
     title="Marai Web Backend",
@@ -18,3 +19,4 @@ app.add_middleware(
 
 app.include_router(usuarios_router)
 app.include_router(partners_router)
+app.include_router(dashboard_router)

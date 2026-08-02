@@ -1,7 +1,15 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './DashboardCharts.module.css';
+import { adminService, DashboardMetrics } from '../../services/adminService';
 
 export default function DashboardCharts() {
+  const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
+
+  useEffect(() => {
+    adminService.getDashboardMetrics().then(setMetrics);
+  }, []);
+
+  if (!metrics) return null;
   return (
     <div className={styles.container}>
       
@@ -22,11 +30,13 @@ export default function DashboardCharts() {
             <circle cx="240" cy="60" r="4" fill="#5DCAA5" />
             <circle cx="400" cy="10" r="4" fill="#5DCAA5" />
             
-            {/* Línea Morada (Usuarios) */}
-            <polyline className={styles.lineNuevos} points="0,170 80,150 160,165 240,140 320,150 400,120 480,140" />
-            
-            {/* Línea Naranja (Suscripciones) */}
-            <polyline className={styles.lineSubs} points="0,190 80,185 160,190 240,180 320,185 400,170 480,175" />
+            {/* Línea Morada (Usuarios) - Ahora sí es un poco dinámico basado en la db */}
+            {(() => {
+              const u = metrics.charts.activity.users;
+              const max = Math.max(...u, 1);
+              const points = u.map((val, i) => `${i * (500/6)},${180 - (val/max * 100)}`).join(' ');
+              return <polyline className={styles.lineNuevos} points={points} />;
+            })()}
           </svg>
         </div>
         <div className={styles.legend}>
@@ -38,41 +48,30 @@ export default function DashboardCharts() {
             <div className={styles.legendColor} style={{ backgroundColor: '#5DCAA5' }}></div>
             <span>QRs escaneados</span>
           </div>
-          <div className={styles.legendItem}>
-            <div className={styles.legendColor} style={{ backgroundColor: '#EF9F27' }}></div>
-            <span>Suscripciones</span>
-          </div>
         </div>
       </div>
 
-      {/* 2. Distribución de Usuarios */}
+      {/* 2. Distribución de Roles */}
       <div className={styles.card}>
-        <h3 className={styles.title}>Distribución de Usuarios</h3>
+        <h3 className={styles.title}>Distribución por Roles</h3>
         <div className={styles.donutContainer}>
           <div className={styles.donutWrapper}>
-            <div className={styles.donutInner}>14.2K</div>
+            <div className={styles.donutInner}>{metrics.charts.distribution.total}</div>
           </div>
           <div className={styles.donutLegend}>
             <div className={styles.donutLegendItem}>
               <div className={styles.donutLabel}>
-                <div className={styles.donutDot} style={{ backgroundColor: '#E5E7EB' }}></div>
-                <span>Regular (Free)</span>
-              </div>
-              <span className={styles.donutValue}>68%</span>
-            </div>
-            <div className={styles.donutLegendItem}>
-              <div className={styles.donutLabel}>
                 <div className={styles.donutDot} style={{ backgroundColor: '#7F77DD' }}></div>
-                <span>Premium B2C</span>
+                <span>Usuarios Finales</span>
               </div>
-              <span className={styles.donutValue}>22%</span>
+              <span className={styles.donutValue}>{metrics.charts.distribution.total > 0 ? Math.round((metrics.charts.distribution.users / metrics.charts.distribution.total) * 100) : 0}%</span>
             </div>
             <div className={styles.donutLegendItem}>
               <div className={styles.donutLabel}>
                 <div className={styles.donutDot} style={{ backgroundColor: '#5DCAA5' }}></div>
-                <span>B2B (Empresa)</span>
+                <span>Partners Activos</span>
               </div>
-              <span className={styles.donutValue}>10%</span>
+              <span className={styles.donutValue}>{metrics.charts.distribution.total > 0 ? Math.round((metrics.charts.distribution.partners / metrics.charts.distribution.total) * 100) : 0}%</span>
             </div>
           </div>
         </div>
@@ -86,33 +85,17 @@ export default function DashboardCharts() {
           <div className={styles.requestItem}>
             <div className={styles.requestLeft}>
               <div className={styles.requestDot} style={{ backgroundColor: '#F59E0B' }}></div>
-              <span className={styles.requestText}>14 solicitudes de Partners nuevos</span>
+              <span className={styles.requestText}>{metrics.pending_requests.new_partners} solicitudes de Partners nuevos</span>
             </div>
-            <a href="#" className={styles.requestLink}>Ver →</a>
-          </div>
-
-          <div className={styles.requestItem}>
-            <div className={styles.requestLeft}>
-              <div className={styles.requestDot} style={{ backgroundColor: '#F59E0B' }}></div>
-              <span className={styles.requestText}>3 contratos B2B por activar</span>
-            </div>
-            <a href="#" className={styles.requestLink}>Ver →</a>
+            <a href="/admin/partners" className={styles.requestLink}>Ver →</a>
           </div>
 
           <div className={styles.requestItem}>
             <div className={styles.requestLeft}>
               <div className={styles.requestDot} style={{ backgroundColor: '#EF4444' }}></div>
-              <span className={styles.requestText}>2 cuentas reportadas</span>
+              <span className={styles.requestText}>{metrics.pending_requests.reported_accounts} cuentas reportadas (Próximamente)</span>
             </div>
-            <a href="#" className={styles.requestLink}>Ver →</a>
-          </div>
-
-          <div className={styles.requestItem}>
-            <div className={styles.requestLeft}>
-              <div className={styles.requestDot} style={{ backgroundColor: '#10B981' }}></div>
-              <span className={styles.requestText}>8 Partners aprobados hoy</span>
-            </div>
-            <a href="#" className={styles.requestLink}>Ver →</a>
+            <span className={styles.requestLink}>-</span>
           </div>
 
         </div>
