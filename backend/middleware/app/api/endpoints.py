@@ -30,8 +30,7 @@ def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
         return {"sub": "mock_user"}
         
     try:
-        # En lugar de decodificar manualmente y pelear con algoritmos (HS256/RS256), delegamos la validacion de la firma directamente al cliente oficial de Supabase.
-        # Esto nos previene de errores de rotacion de llaves de seguridad en el futuro.
+        # delegamos la validacion de la firma directamente al cliente oficial de Supabase
         user_response = supabase.auth.get_user(token)
         
         if not user_response or not getattr(user_response, 'user', None):

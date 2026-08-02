@@ -15,8 +15,7 @@ def _to_negocio_response(row: dict) -> dict:
     return {
         "commercial_name": row.get("commercial_name"),
         "business_category": row.get("business_category"),
-        # `logo_url` guarda hoy la dirección del negocio (ver authService.ts en el frontend web);
-        # no existe columna dedicada y no se agrega ninguna para mantener cero cambios de esquema.
+        # logo_url guarda la dirección del negocio (authService.ts en frontend web) no existe columna;
         "direccion": row.get("logo_url"),
         "partner_tier": row.get("partner_tier"),
         "approval_status": row.get("approval_status"),

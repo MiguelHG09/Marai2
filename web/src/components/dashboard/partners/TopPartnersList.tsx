@@ -28,15 +28,17 @@ export default function TopPartnersList() {
         const data = await response.json();
         if (data.status === 'success') {
           // Filtramos solo los activos
-          const activos = (data.partners || []).filter((p: any) => p.approval_status === 'approved');
+          let activos = (data.partners || []).filter((p: any) => p.approval_status === 'approved');
+          // Ordenamos por QRs descendente
+          activos.sort((a: any, b: any) => (b.qrs || 0) - (a.qrs || 0));
           // Tomamos los primeros 5
           const first5 = activos.slice(0, 5);
           
           setTopPartners(first5.map((p: any, i: number) => ({
             name: p.commercial_name,
             category: p.business_category,
-            qrs: '-',
-            comm: '-',
+            qrs: p.qrs || 0,
+            comm: `L.${(p.comision || 0).toLocaleString()}`,
             avatarClass: defaultIcons[i % defaultIcons.length].class,
             icon: defaultIcons[i % defaultIcons.length].icon
           })));

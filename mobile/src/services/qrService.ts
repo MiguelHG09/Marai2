@@ -3,6 +3,7 @@ import { apiClient } from './apiClient';
 export interface GenerarQrResponse {
   claim_id: string;
   qr_token: string;
+  short_code: string;
   expires_at: string;
   status: string;
 }

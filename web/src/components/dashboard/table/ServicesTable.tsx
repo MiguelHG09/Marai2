@@ -9,7 +9,6 @@ interface ServicesTableProps {
 }
 
 export default function ServicesTable({ services, conversionsByService }: ServicesTableProps) {
-  // Colorea el número de conversiones con el mismo color que su porción en el donut.
   const conversionColor = (serviceId: number): string | undefined => {
     const match = conversionsByService.find((c) => c.id === serviceId);
     return match ? Colors[match.colorKey] : undefined;

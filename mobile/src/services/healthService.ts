@@ -1,4 +1,5 @@
 import { supabase } from '../supabase';
+import { getBackendUrl } from './apiClient';
 
 export const healthService = {
   async logMoodEntry(userId: string, moodScore: number) {
@@ -21,5 +22,23 @@ export const healthService = {
       .eq('metric_type', metricType)
       .gte('recorded_at', fromDate)
       .order('recorded_at', { ascending: false });
+  },
+
+  async fetchVibrancyLogs(userId: string, fromDate: string) {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
+      if (!token) return { data: null };
+
+      const response = await fetch(`${getBackendUrl()}/api/v1/vibrancy/${userId}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!response.ok) return { data: null };
+      
+      const data = await response.json();
+      return { data: [data] }; // Envolvemos en array para compatibilidad con la UI actual
+    } catch (e) {
+      return { data: null, error: e };
+    }
   },
 };

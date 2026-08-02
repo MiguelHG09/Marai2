@@ -52,7 +52,7 @@ export default function LoginScreen({ navigation }: Props) {
     try {
       await login(email, password);
     } catch {
-      Alert.alert('Error', 'Credenciales incorrectas. Intenta de nuevo.');
+      Alert.alert('Inicio de sesión', 'Correo y/o contraseña incorrectos. Intenta de nuevo.');
     }
   };
 
