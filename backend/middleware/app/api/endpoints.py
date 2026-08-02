@@ -3,7 +3,6 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from uuid import UUID
-from pydantic import BaseModel
 from typing import List, Optional
 import random
 
@@ -62,7 +61,6 @@ def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
         print(f"\n[SEGURIDAD] Token rechazado: {str(e)}\n")
         raise HTTPException(status_code=401, detail="Token no autorizado o expirado.")
     
-
 #NUEVO: Comprobacion de permisos de super admin para administracion de negocios y partners
 def verify_super_admin(
     payload: dict = Depends(verify_jwt)) -> dict:
@@ -82,7 +80,6 @@ def verify_super_admin(
         )
 
     return payload
-
 # Ruta principal de calculo de vibrancia
 @app.post("/api/v1/predict/amai/{user_id}")
 def predict_amai(user_id: str, request_data: Optional[AmaiPredictPayload] = None, payload: dict = Depends(verify_jwt)):

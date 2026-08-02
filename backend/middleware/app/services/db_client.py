@@ -125,7 +125,7 @@ def obtener_ids_cortex() -> list:
     return []
 
 def verificar_super_admin(admin_id: str) -> bool:
-  \
+    # TODO: Implementar validación real con Supabase
     return True
 
 def obtener_partners_pendientes() -> list:
