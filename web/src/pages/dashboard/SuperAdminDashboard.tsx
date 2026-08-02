@@ -11,12 +11,11 @@ import { adminService } from '../../services/adminService';
 export default function SuperAdminDashboard() {
   const { user } = useAuth();
   
-  // Estado para controlar el modal de bienvenida usando sessionStorage
+  // Control de modal de bienvenida y carga de métricas
   const [showWelcome, setShowWelcome] = useState(() => {
     return !sessionStorage.getItem('welcomeShown');
   });
-
-  const [pendingCount, setPendingCount] = useState(0);
+  const [pendingCount, setPendingCount] = useState<number | null>(null);
 
   useEffect(() => {
     if (showWelcome) {
@@ -43,13 +42,17 @@ export default function SuperAdminDashboard() {
         />
       )}
       
-      <DashboardHeader title="Dashboard General" planLabel="Resumen operativo del sistema Marai" />
-      
-      <div style={{ marginTop: '2rem' }}>
-        <StatCards />
-        <DashboardCharts />
-        <TopPartnersTable />
-      </div>
+      {!showWelcome && (
+        <>
+          <DashboardHeader title="Dashboard General" planLabel="Resumen operativo del sistema Marai" />
+          
+          <div style={{ marginTop: '2rem' }}>
+            <StatCards />
+            <DashboardCharts />
+            <TopPartnersTable />
+          </div>
+        </>
+      )}
     </SuperAdminLayout>
   );
 }
