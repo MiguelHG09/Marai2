@@ -8,6 +8,7 @@ import {
   Image,
   Dimensions,
   Animated,
+  ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../constants/colors';
@@ -19,18 +20,18 @@ const { width } = Dimensions.get('window');
 interface CortexRecommendationModalProps {
   visible: boolean;
   onClose: () => void;
-  mockRecommendation: string;
+  cortexData: any;
 }
 
 export const CortexRecommendationModal: React.FC<CortexRecommendationModalProps> = ({
   visible,
   onClose,
-  mockRecommendation,
+  cortexData,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedCard, setSelectedCard] = useState<number | null>(null);
 
-  // Animated values
+
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const flipAnim = useRef(new Animated.Value(0)).current;
   const crossfadeAnim = useRef(new Animated.Value(0)).current;
@@ -191,18 +192,42 @@ export const CortexRecommendationModal: React.FC<CortexRecommendationModalProps>
           )}
 
           {step === 3 && (
-            <Animated.View style={[styles.stepContainer, styles.finalStep, { opacity: fadeAnim }]}>
-              <View style={styles.finalCard}>
-                <Ionicons name="star" size={40} color={'#F59E0B'} style={{ marginBottom: 16 }} />
-                <Text style={styles.finalCardTitle}>Tu recomendación</Text>
-                <Text style={styles.finalCardText}>{mockRecommendation}</Text>
-              </View>
+            <Animated.View style={[styles.stepContainer, styles.finalStep, { opacity: fadeAnim, width: '100%' }]}>
+              <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', paddingBottom: 20 }} showsVerticalScrollIndicator={false} style={{ width: '100%' }}>
+                <View style={styles.finalCard}>
+                  <Ionicons name="star" size={40} color={'#F59E0B'} style={{ marginBottom: 16 }} />
+                  <Text style={styles.finalCardTitle}>Tu Tip del Día</Text>
+                  <Text style={styles.finalCardText}>{cortexData?.routine?.text}</Text>
+                  {cortexData?.routine?.action_label && (
+                    <MaraiButton title={cortexData.routine.action_label} onPress={() => { }} style={{ marginTop: 16 }} />
+                  )}
+                </View>
 
-              <MaraiButton
-                title="Entendido, ¡gracias!"
-                onPress={onClose}
-                style={styles.closeBtn}
-              />
+                {cortexData?.partners?.length > 0 && (
+                  <View style={{ width: '100%', marginTop: 20 }}>
+                    <Text style={{ fontFamily: Theme.fonts.bold, fontSize: 16, marginBottom: 10, color: Colors.textPrimary }}>Especialistas Recomendados</Text>
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ paddingBottom: 15 }} contentContainerStyle={{ paddingHorizontal: 4 }}>
+                      {cortexData.partners.map((p: any, i: number) => (
+                        <View key={i} style={{ backgroundColor: Colors.surface, padding: 12, borderRadius: 12, marginRight: 12, width: 160, elevation: 3, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, marginBottom: 5 }}>
+                          <Text style={{ fontFamily: Theme.fonts.bold, color: Colors.textPrimary }} numberOfLines={1}>{p.commercial_name}</Text>
+                          <Text style={{ fontFamily: Theme.fonts.regular, color: Colors.textMuted, fontSize: 12 }}>{p.business_category}</Text>
+                          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
+                            <Ionicons name="star" size={12} color="#F59E0B" />
+                            <Text style={{ fontSize: 12, marginLeft: 4 }}>{p.rating || "5.0"}</Text>
+                          </View>
+                        </View>
+                      ))}
+                    </ScrollView>
+                  </View>
+                )}
+
+                <MaraiButton
+                  title="Entendido, ¡gracias!"
+                  onPress={onClose}
+                  style={[styles.closeBtn, { marginTop: 20 }]}
+                  variant="secondary"
+                />
+              </ScrollView>
             </Animated.View>
           )}
 

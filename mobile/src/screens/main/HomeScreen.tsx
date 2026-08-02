@@ -18,7 +18,8 @@ import { CortexRecommendationModal } from '../../components/common/CortexRecomme
 import { useAuth } from '../../context/AuthContext';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
-import { supabase } from '../../supabase'; // Cliente de base de datos
+import { supabase } from '../../supabase';
+import { getBackendUrl } from '../../services/apiClient';
 
 const { width } = Dimensions.get('window');
 
@@ -47,12 +48,12 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
   const [initialMoodIndex, setInitialMoodIndex] = useState<number | null>(null);
 
   const [cortexVisible, setCortexVisible] = useState(false);
-  const [cortexTip, setCortexTip] = useState('');
+  const [cortexData, setCortexData] = useState<any>(null);
 
   const vibrancia = user?.vibrancia ?? 87;
   const rawEstado = user?.estado ?? 'optimo';
 
-  // Transformamos el estado tecnico a texto amigable para la interfaz
+
   const estadoMascota = {
     optimo: 'Optimo',
     alerta: 'Alerta',
@@ -156,7 +157,7 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
       }
 
       // 5. Conectamos con el middleware de Python (AMAI) localmente para desarrollo
-      const amaiResponse = await fetch(`http://192.168.0.6:8000/api/v1/predict/amai/${user.id}`, {
+      const amaiResponse = await fetch(`${getBackendUrl()}/api/v1/predict/amai/${user.id}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -200,24 +201,41 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
     if (!user) return;
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3000);
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
 
-      const response = await fetch(`http://192.168.0.6:8000/api/v1/predict/cortex/${user.id}`, {
+      const response = await fetch(`${getBackendUrl()}/api/v1/predict/cortex/${user.id}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer fake-jwt-token` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer mock_invalid_token` },
         body: JSON.stringify({}),
         signal: controller.signal
       });
 
       clearTimeout(timeoutId);
       const data = await response.json();
-      if (data && data.cortex_recommendation) {
-        setCortexTip(data.cortex_recommendation);
+      if (data && data.status === 'success') {
+        setCortexData({
+          routine: data.cortex_routine,
+          partners: data.recommended_partners
+        });
       } else {
-        setCortexTip("Tómate un respiro de 5 minutos, cierra los ojos y desconéctate. Tu mente te lo agradecerá.");
+        setCortexData({
+          routine: {
+            text: "Tómate un respiro de 5 minutos, cierra los ojos y desconéctate. Tu mente te lo agradecerá.",
+            action_label: "Desconectar",
+            action_type: "timer"
+          },
+          partners: []
+        });
       }
     } catch (e) {
-      setCortexTip("Recuerda mantenerte hidratada y priorizar tus tareas más urgentes. Lo demás puede esperar.");
+      setCortexData({
+        routine: {
+          text: "Recuerda mantenerte hidratada y priorizar tus tareas más urgentes. Lo demás puede esperar.",
+          action_label: "Ver Tips",
+          action_type: "guide"
+        },
+        partners: []
+      });
     }
   };
 
@@ -267,10 +285,10 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
 
         <VibeCheckModal visible={vibeCheckVisible} onClose={() => setVibeCheckVisible(false)} initialMoodIndex={initialMoodIndex} onComplete={handleVibeCheckComplete} />
 
-        <CortexRecommendationModal 
-          visible={cortexVisible} 
-          onClose={() => setCortexVisible(false)} 
-          mockRecommendation={cortexTip} 
+        <CortexRecommendationModal
+          visible={cortexVisible}
+          onClose={() => setCortexVisible(false)}
+          cortexData={cortexData}
         />
 
         <MaraiCard style={styles.recCard}>

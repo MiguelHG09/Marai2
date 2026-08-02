@@ -22,6 +22,7 @@ import { Theme } from '../../constants/theme';
 const CATEGORIES = ['Yoga', 'Psicólogo', 'Nutrición', 'Gimnasio'];
 
 import { partnersService } from '../../services/partnersService';
+import { qrService } from '../../services/qrService';
 import { useAuth } from '../../context/AuthContext';
 
 
@@ -36,6 +37,15 @@ export default function AfiliadosScreen({ navigation }: any) {
   const [loading, setLoading] = useState(true);
   const [selectedOffer, setSelectedOffer] = useState<any>(null);
   const [modalVisible, setModalVisible] = useState(false);
+  const [offersModalVisible, setOffersModalVisible] = useState(false);
+  const [selectedPartner, setSelectedPartner] = useState<any>(null);
+
+  // Estados del QR Avanzado
+  const [qrToken, setQrToken] = useState<string | null>(null);
+  const [shortCode, setShortCode] = useState<string | null>(null);
+  const [qrLoading, setQrLoading] = useState(false);
+  const [qrError, setQrError] = useState<string | null>(null);
+
   const { user } = useAuth();
 
   React.useEffect(() => {
@@ -46,7 +56,7 @@ export default function AfiliadosScreen({ navigation }: any) {
         if (error) throw error;
 
         if (data && data.length > 0) {
-          // Mape de datos de supabase a la estructura de la UI
+          // Mapeo de datos de supabase a la estructura de la UI
           const mapped = data.map((p: any) => {
             const offer = p.offers && p.offers.length > 0 ? p.offers[0] : null;
             return {
@@ -60,9 +70,10 @@ export default function AfiliadosScreen({ navigation }: any) {
               isPartner: true,
               badge: 'Partner',
               badgeColor: Colors.partner,
-              actionLabel: 'Ver oferta',
+              actionLabel: 'Ver ofertas',
               actionVariant: 'partner' as const,
-              icon: p.business_category === 'gym' ? 'barbell-outline' : 'business-outline'
+              icon: p.business_category === 'gym' ? 'barbell-outline' : 'business-outline',
+              rawOffers: p.offers || [],
             };
           });
           setServices(mapped);
@@ -86,14 +97,41 @@ export default function AfiliadosScreen({ navigation }: any) {
 
   const handleAction = (service: any) => {
     if (service.isPartner) {
-      // Re-integrar la pantalla intermedia de selección de servicios
-      navigation.navigate('PartnerServicios', { 
-        partnerId: service.id, 
-        partnerName: service.nombre 
-      });
+      setSelectedPartner(service);
+      setOffersModalVisible(true);
     } else {
       setSelectedOffer(service);
       setModalVisible(true);
+    }
+  };
+
+  const handleOpenQR = async (offer: any, partner: any) => {
+    setSelectedOffer({
+      ...partner,
+      nombre: partner.nombre,
+      tipo: partner.tipo,
+      distancia: partner.distancia,
+      ofertaReal: offer.name,
+      descuento: offer.discount_description,
+      service_id: offer.id,
+    });
+    setOffersModalVisible(false);
+
+    // Preparar UI
+    setQrToken(null);
+    setShortCode(null);
+    setQrError(null);
+    setQrLoading(true);
+    setModalVisible(true);
+
+    try {
+      const response = await qrService.generarQr(offer.id);
+      setQrToken(response.qr_token);
+      setShortCode(response.short_code);
+    } catch (err: any) {
+      setQrError(err.message || 'No se pudo generar el código QR.');
+    } finally {
+      setQrLoading(false);
     }
   };
 
@@ -226,23 +264,94 @@ export default function AfiliadosScreen({ navigation }: any) {
                   <Text style={styles.offerDesc}>{selectedOffer.descuento}</Text>
                 </View>
 
-                <View style={styles.qrContainer}>
-                  <QRCode
-                    value={JSON.stringify({
-                      userId: user?.id || 'guest',
-                      partnerId: selectedOffer.id,
-                      serviceId: selectedOffer.service_id,
-                      timestamp: Date.now()
-                    })}
-                    size={200}
-                    color={Colors.textPrimary}
-                    backgroundColor="#ffffff"
-                  />
-                  <Text style={styles.qrHelperText}>Muestra este código en el establecimiento</Text>
-                </View>
+                {qrLoading ? (
+                  <View style={[styles.qrContainer, { padding: 40 }]}>
+                    <ActivityIndicator size="large" color={Colors.primary} />
+                    <Text style={{ marginTop: 20, color: Colors.textMuted }}>Generando código...</Text>
+                  </View>
+                ) : qrError ? (
+                  <View style={[styles.qrContainer, { padding: 40 }]}>
+                    <Text style={{ color: Colors.danger, textAlign: 'center' }}>{qrError}</Text>
+                  </View>
+                ) : qrToken ? (
+                  <View style={styles.qrContainer}>
+                    <QRCode
+                      value={JSON.stringify({
+                        userId: user?.id || 'guest',
+                        partnerId: selectedOffer.id,
+                        serviceId: selectedOffer.service_id,
+                        qr_token: qrToken,
+                        timestamp: Date.now()
+                      })}
+                      size={200}
+                      color={Colors.textPrimary}
+                      backgroundColor="#ffffff"
+                    />
+                    <Text style={{ fontFamily: Theme.fonts.bold, fontSize: 24, marginTop: 15, letterSpacing: 2, color: Colors.primary }}>
+                      {shortCode}
+                    </Text>
+                    <Text style={styles.qrHelperText}>Muestra este código en el establecimiento</Text>
+                  </View>
+                ) : null}
 
                 <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
                   <Text style={styles.closeButtonText}>Cerrar</Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
+
+      {/* MODAL DE LISTA DE OFERTAS (ESTILO TARJETAS) */}
+      <Modal
+        visible={offersModalVisible}
+        animationType="slide"
+        transparent={true}
+        onRequestClose={() => setOffersModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { maxHeight: '85%', backgroundColor: Colors.background, padding: 0, overflow: 'hidden' }]}>
+            {selectedPartner && (
+              <>
+                <View style={{ backgroundColor: Colors.partner, padding: Theme.spacing.lg, width: '100%' }}>
+                  <Text style={[styles.modalTitle, { color: Colors.white, textAlign: 'center', marginBottom: 0 }]}>
+                    {selectedPartner.nombre}
+                  </Text>
+                </View>
+
+                <ScrollView style={{ padding: Theme.spacing.md, width: '100%' }} showsVerticalScrollIndicator={false}>
+                  {selectedPartner.rawOffers.length > 0 ? (
+                    selectedPartner.rawOffers.map((offer: any) => (
+                      <MaraiCard key={offer.id} style={{ marginBottom: Theme.spacing.md, padding: Theme.spacing.md }}>
+                        <Text style={{ fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.base, color: Colors.textPrimary, marginBottom: 4 }}>
+                          {offer.name}
+                        </Text>
+                        {offer.description && (
+                          <Text style={{ fontFamily: Theme.fonts.regular, fontSize: Theme.fontSize.sm, color: Colors.textSecondary, marginBottom: 8 }}>
+                            {offer.description}
+                          </Text>
+                        )}
+                        <Text style={{ fontFamily: Theme.fonts.bold, fontSize: Theme.fontSize.sm, color: Colors.partner, marginBottom: Theme.spacing.md }}>
+                          {offer.discount_description ?? `L${offer.base_price}`}
+                        </Text>
+
+                        <MaraiButton
+                          title="Usar servicio"
+                          variant="secondary"
+                          style={{ alignSelf: 'flex-start' }}
+                          onPress={() => handleOpenQR(offer, selectedPartner)}
+                        />
+                      </MaraiCard>
+                    ))
+                  ) : (
+                    <Text style={{ textAlign: 'center', color: Colors.textSecondary, marginTop: 20 }}>No hay ofertas registradas en este momento.</Text>
+                  )}
+                  <View style={{ height: 40 }} />
+                </ScrollView>
+
+                <TouchableOpacity style={[styles.closeButton, { margin: Theme.spacing.md }]} onPress={() => setOffersModalVisible(false)}>
+                  <Text style={styles.closeButtonText}>Volver</Text>
                 </TouchableOpacity>
               </>
             )}

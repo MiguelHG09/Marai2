@@ -15,15 +15,16 @@ import { MaraiCard } from '../../components/common/MaraiCard';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 import { supabase } from '../../supabase';
+import { getBackendUrl } from '../../services/apiClient';
 import { setPauseAuthListener } from '../../context/AuthContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<AuthStackParamList, 'ForgotPassword'>;
 };
 
-const MIDDLEWARE_URL = 'http://192.168.0.6:8000';
+const MIDDLEWARE_URL = getBackendUrl();
 
-// Pantalla de recuperacion de contraseña via OTP de Supabase (codigo 6 digitos)
+// Pantalla de recuperacion de contraseña via OTP de Supabase 
 export default function ForgotPasswordScreen({ navigation }: Props) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [email, setEmail] = useState('');
@@ -32,7 +33,7 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Supabase envia un codigo de 6 digitos al correo
+  // Supabase envia un codigo al correo
   const handleSendCode = async () => {
     if (!email || !/\S+@\S+\.\S+/.test(email)) {
       Alert.alert('Error', 'Ingresa un correo electrónico válido');
@@ -57,7 +58,7 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
     }
   };
 
-  // Pasar al paso 3 sin verificar aun para evitar que el AuthContext redirija
+
   const handleVerifyCode = () => {
     if (!inputCode || inputCode.trim().length < 4) {
       Alert.alert('Error', 'Ingresa el código enviado a tu correo');
@@ -66,7 +67,7 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
     setStep(3);
   };
 
-  // Verificar OTP y actualizar contraseña en el mismo paso para evitar redireccion automatica
+
   const handleSavePassword = async () => {
     if (newPassword.length < 8) {
       Alert.alert('Error', 'La contraseña debe tener al menos 8 caracteres');
@@ -81,13 +82,12 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
       return;
     }
     setLoading(true);
-    
-    // Pausar el listener de auth para que AuthContext no nos redirija al Dashboard
-    // al momento de verificar el OTP (que crea una sesion)
+
+
     setPauseAuthListener(true);
-    
+
     try {
-      // Verificar OTP y crear sesion
+
       const { error: otpError } = await supabase.auth.verifyOtp({
         email: email.trim(),
         token: inputCode.trim(),
@@ -105,12 +105,12 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
         Alert.alert('Error', updateError.message);
       } else {
         await supabase.auth.signOut();
-        // Limpiamos los campos
+
         setNewPassword('');
         setConfirmPassword('');
         setInputCode('');
-        
-        // Redirigir directamente a la pantalla de Login
+
+
         navigation.reset({
           index: 0,
           routes: [{ name: 'Login' }],
@@ -132,7 +132,7 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {/* Boton volver */}
+
         <MaraiButton
           title="Volver"
           onPress={() => {

@@ -1,4 +1,5 @@
 import { supabase } from '../supabase';
+import { getBackendUrl } from './apiClient';
 
 export const healthService = {
   async logMoodEntry(userId: string, moodScore: number) {
@@ -29,7 +30,7 @@ export const healthService = {
       const token = session?.access_token;
       if (!token) return { data: null };
 
-      const response = await fetch(`http://192.168.0.6:8000/api/v1/vibrancy/${userId}`, {
+      const response = await fetch(`${getBackendUrl()}/api/v1/vibrancy/${userId}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (!response.ok) return { data: null };

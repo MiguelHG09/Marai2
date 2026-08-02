@@ -8,8 +8,9 @@ from typing import List, Optional
 import random
 
 from app.services.db_client import (obtener_datos_usuario,obtener_ids_cortex,verificar_super_admin,obtener_partners_pendientes,obtener_partner_pendiente,aprobar_partner,rechazar_partner,supabase,)
-from app.services.db_client import obtener_datos_usuario, supabase, db_admin
+from app.services.db_client import obtener_datos_usuario, supabase, db_admin, db_partners
 from app.ml.tft_model import amai_model
+from app.ml.clientes_ia import obtener_recomendaciones_cortex
 
 class AmaiPredictPayload(BaseModel):
     selected_mood: Optional[str] = None
@@ -160,7 +161,65 @@ def get_vibrancy(user_id: str, payload: dict = Depends(verify_jwt)):
         print(f"Error extrayendo vibrancia: {e}")
     return {"vibrancy_score": 87, "status": "default"}
 
-from app.services.db_client import db_security, db_partners, db_users
+@app.post("/api/v1/predict/cortex/{user_id}")
+def predict_cortex(user_id: str, payload: dict = Depends(verify_jwt)):
+    try:
+        # 1. Obtener vibrancia reciente
+        vibrancia = 87.0
+        resp_vib = db_admin.table("ai_vibrancy_logs").select("vibrancy_score").eq("user_id", user_id).order("calculated_at", desc=True).limit(1).execute()
+        if resp_vib.data:
+            vibrancia = float(resp_vib.data[0]["vibrancy_score"])
+            
+        # 2. Generar Rutina/Tip del día basado en vibrancia
+        if vibrancia < 40:
+            routine = {
+                "text": "Tómate 5 minutos de respiración profunda (4-7-8) para reducir tu carga de estrés actual.",
+                "action_label": "Iniciar 5 min",
+                "action_type": "timer"
+            }
+        elif vibrancia < 70:
+            routine = {
+                "text": "Estás en un buen punto. Haz un escaneo corporal rápido para liberar tensiones ocultas.",
+                "action_label": "Ver guía rápida",
+                "action_type": "guide"
+            }
+        else:
+            routine = {
+                "text": "Tu energía es alta. Aprovecha para dar una caminata o hacer una rutina de intensidad.",
+                "action_label": "Ver rutinas activas",
+                "action_type": "routines"
+            }
+            
+        # 3. Obtener recomendaciones de Partners (Cortex de Miguel)
+        user_data = obtener_datos_usuario(user_id)
+        partner_ids = obtener_recomendaciones_cortex(user_data, vibrancia)
+        
+        partners = []
+        if partner_ids:
+            # Ajustamos al esquema 'partners' encadenando la llamada
+            resp_partners = db_partners.schema("partners").table("partner_profiles").select("*").in_("user_id", partner_ids).execute()
+            if resp_partners.data:
+                partners = resp_partners.data
+
+        return {
+            "status": "success",
+            "cortex_routine": routine,
+            "recommended_partners": partners
+        }
+        
+    except Exception as e:
+        print(f"Error en Cortex endpoint: {e}")
+        return {
+            "status": "error",
+            "cortex_routine": {
+                "text": "Tómate un respiro de 5 minutos, cierra los ojos y desconéctate. Tu mente te lo agradecerá.",
+                "action_label": "Desconectar",
+                "action_type": "timer"
+            },
+            "recommended_partners": []
+        }
+
+from app.services.db_client import db_security, db_users
 
 
 

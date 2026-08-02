@@ -117,9 +117,7 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
     
     return datos
 
-# ==========================================
-# FUNCIONES FALTANTES PARA EL PANEL DE ADMIN
-# ==========================================
+
 
 db_partners = create_client(url, service_key, options=ClientOptions(schema="public")) # Ajustar esquema real
 
@@ -127,7 +125,7 @@ def obtener_ids_cortex() -> list:
     return []
 
 def verificar_super_admin(admin_id: str) -> bool:
-    # Dummy logic, always true for now to prevent crash
+  \
     return True
 
 def obtener_partners_pendientes() -> list:
