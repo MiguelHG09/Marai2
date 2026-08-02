@@ -1,71 +1,58 @@
 import { supabase } from '../supabase';
 
 export interface DashboardMetrics {
-  totalUsers: number;
-  totalB2CSubscriptions: number;
-  totalPartners: number;
-  totalB2BCompanies: number;
-  qrsRedeemed: number;
-  monthlyRevenue: number;
+  cards: {
+    total_users: number;
+    total_partners: number;
+    qrs_scanned: number;
+    monthly_revenue: number;
+  };
+  charts: {
+    distribution: {
+      users: number;
+      partners: number;
+      admins: number;
+      total: number;
+    };
+    activity: {
+      users: number[];
+      qrs: number[];
+    };
+  };
+  pending_requests: {
+    new_partners: number;
+    reported_accounts: number;
+  };
 }
 
 export const adminService = {
   async getDashboardMetrics(): Promise<DashboardMetrics> {
     try {
-      // 1. Usuarios activos (Usuarios Finales -> role_id = 1)
-      const { count: totalUsers, error: err1 } = await supabase
-        .schema('security')
-        .from('users')
-        .select('*', { count: 'exact', head: true })
-        .eq('role_id', 1);
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error('No hay sesión activa.');
 
-      if (err1) console.error('Error totalUsers:', err1);
-
-      // 2. Suscripciones B2C (Usuarios finales con plan 'plus' o 'premium')
-      const { count: totalB2C, error: err2 } = await supabase
-        .schema('security')
-        .from('users')
-        .select('*', { count: 'exact', head: true })
-        .eq('role_id', 1)
-        .in('plan_type', ['plus', 'premium']);
-
-      if (err2) console.error('Error totalB2C:', err2);
-
-      // 3. Partners activos (role_id = 2)
-      const { count: totalPartners, error: err3 } = await supabase
-        .schema('security')
-        .from('users')
-        .select('*', { count: 'exact', head: true })
-        .eq('role_id', 2);
-        
-      if (err3) console.error('Error totalPartners:', err3);
-
-      // 4. Empresas B2B (role_id = 3)
-      const { count: totalB2B, error: err4 } = await supabase
-        .schema('security')
-        .from('users')
-        .select('*', { count: 'exact', head: true })
-        .eq('role_id', 3);
-
-      if (err4) console.error('Error totalB2B:', err4);
-
-      return {
-        totalUsers: totalUsers || 0,
-        totalB2CSubscriptions: totalB2C || 0,
-        totalPartners: totalPartners || 0,
-        totalB2BCompanies: totalB2B || 0,
-        qrsRedeemed: 0, // Placeholder, requires rewards/partner tracking tables
-        monthlyRevenue: 0, // Placeholder
-      };
+      const response = await fetch('http://localhost:8001/api/v1/admin/dashboard/summary', {
+        headers: {
+          'Authorization': `Bearer ${session.access_token}`
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error('Error fetching dashboard summary');
+      }
+      
+      const data = await response.json();
+      return data;
     } catch (error) {
       console.error('Error fetching dashboard metrics:', error);
+      // Fallback empty data structure
       return {
-        totalUsers: 0,
-        totalB2CSubscriptions: 0,
-        totalPartners: 0,
-        totalB2BCompanies: 0,
-        qrsRedeemed: 0,
-        monthlyRevenue: 0,
+        cards: { total_users: 0, total_partners: 0, qrs_scanned: 0, monthly_revenue: 0 },
+        charts: {
+          distribution: { users: 0, partners: 0, admins: 0, total: 0 },
+          activity: { users: [0,0,0,0,0,0,0], qrs: [0,0,0,0,0,0,0] }
+        },
+        pending_requests: { new_partners: 0, reported_accounts: 0 }
       };
     }
   },
