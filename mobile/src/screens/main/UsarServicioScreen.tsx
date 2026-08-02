@@ -70,7 +70,14 @@ export default function UsarServicioScreen({ navigation, route }: Props) {
 
         {qrToken && !expired ? (
           <MaraiCard style={styles.qrCard}>
-            <QRCode value={qrToken} size={220} />
+            <QRCode 
+              value={JSON.stringify({ 
+                qr_token: qrToken, 
+                servicioId: servicioId, 
+                timestamp: Date.now() 
+              })} 
+              size={220} 
+            />
             <Text style={{ fontFamily: Theme.fonts.bold, fontSize: 24, marginTop: 15, letterSpacing: 2, color: Colors.primary }}>
               {shortCode}
             </Text>

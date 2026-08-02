@@ -29,7 +29,7 @@ import { useAuth } from '../../context/AuthContext';
 /**
  * Pantalla de servicios y profesionales afiliados (AfiliadosScreen) en MARAI.
 */
-export default function AfiliadosScreen() {
+export default function AfiliadosScreen({ navigation }: any) {
   const [searchText, setSearchText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [services, setServices] = useState<any[]>([]);
@@ -85,8 +85,16 @@ export default function AfiliadosScreen() {
   });
 
   const handleAction = (service: any) => {
-    setSelectedOffer(service);
-    setModalVisible(true);
+    if (service.isPartner) {
+      // Re-integrar la pantalla intermedia de selección de servicios
+      navigation.navigate('PartnerServicios', { 
+        partnerId: service.id, 
+        partnerName: service.nombre 
+      });
+    } else {
+      setSelectedOffer(service);
+      setModalVisible(true);
+    }
   };
 
   return (

@@ -32,7 +32,17 @@ export default function ScanQrPage() {
     } catch {}
 
     try {
-      const response = await qrService.validateQrToken(token.trim());
+      let finalToken = token.trim();
+      try {
+        const parsed = JSON.parse(finalToken);
+        if (parsed && parsed.qr_token) {
+          finalToken = parsed.qr_token;
+        }
+      } catch (e) {
+        // Fallback for simple shortcodes or raw tokens
+      }
+
+      const response = await qrService.validateQrToken(finalToken);
       setResult({ type: 'success', message: `${response.mensaje} (${response.servicio})` });
       setManualCode(''); // Clear if success
     } catch (err) {
