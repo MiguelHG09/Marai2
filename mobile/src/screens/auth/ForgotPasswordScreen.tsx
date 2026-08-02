@@ -15,6 +15,7 @@ import { MaraiCard } from '../../components/common/MaraiCard';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 import { supabase } from '../../supabase';
+import { setPauseAuthListener } from '../../context/AuthContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<AuthStackParamList, 'ForgotPassword'>;
@@ -80,6 +81,11 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
       return;
     }
     setLoading(true);
+    
+    // Pausar el listener de auth para que AuthContext no nos redirija al Dashboard
+    // al momento de verificar el OTP (que crea una sesion)
+    setPauseAuthListener(true);
+    
     try {
       // Verificar OTP y crear sesion
       const { error: otpError } = await supabase.auth.verifyOtp({
@@ -89,23 +95,31 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
       });
       if (otpError) {
         Alert.alert('Error', 'Código inválido o expirado. Regresa y solicita uno nuevo.');
+        setPauseAuthListener(false);
         setLoading(false);
         return;
       }
 
-      // Actualizar contraseña inmediatamente con la sesion activa
       const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
       if (updateError) {
         Alert.alert('Error', updateError.message);
       } else {
         await supabase.auth.signOut();
-        Alert.alert('Éxito', 'Tu contraseña ha sido actualizada correctamente', [
-          { text: 'Ir al Login', onPress: () => navigation.navigate('Login') },
-        ]);
+        // Limpiamos los campos
+        setNewPassword('');
+        setConfirmPassword('');
+        setInputCode('');
+        
+        // Redirigir directamente a la pantalla de Login
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Login' }],
+        });
       }
     } catch (e: any) {
       Alert.alert('Error', 'No se pudo actualizar la contraseña');
     } finally {
+      setPauseAuthListener(false);
       setLoading(false);
     }
   };
@@ -137,7 +151,7 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
           <MaraiCard style={styles.card}>
             <Text style={styles.title}>Recuperar acceso</Text>
             <Text style={styles.subtitle}>
-              Ingresa tu correo registrado para recibir un código de 6 dígitos
+              Ingresa tu correo registrado para recibir un código de verificación.
             </Text>
 
             <MaraiInput
@@ -162,7 +176,7 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
           <MaraiCard style={styles.card}>
             <Text style={styles.title}>Verificar código</Text>
             <Text style={styles.subtitle}>
-              Ingresa el código de 6 dígitos enviado a {email}
+              Ingresa el código de verificación enviado a {email}
             </Text>
 
             <MaraiInput

@@ -22,4 +22,22 @@ export const healthService = {
       .gte('recorded_at', fromDate)
       .order('recorded_at', { ascending: false });
   },
+
+  async fetchVibrancyLogs(userId: string, fromDate: string) {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.access_token;
+      if (!token) return { data: null };
+
+      const response = await fetch(`http://192.168.0.6:8000/api/v1/vibrancy/${userId}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!response.ok) return { data: null };
+      
+      const data = await response.json();
+      return { data: [data] }; // Envolvemos en array para compatibilidad con la UI actual
+    } catch (e) {
+      return { data: null, error: e };
+    }
+  },
 };

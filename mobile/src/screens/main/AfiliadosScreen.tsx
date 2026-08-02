@@ -8,7 +8,9 @@ import {
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
+  Modal,
 } from 'react-native';
+import QRCode from 'react-native-qrcode-svg';
 import { Ionicons } from '@expo/vector-icons';
 import { MaraiCard } from '../../components/common/MaraiCard';
 import { MaraiHeader } from '../../components/common/MaraiHeader';
@@ -20,17 +22,21 @@ import { Theme } from '../../constants/theme';
 const CATEGORIES = ['Yoga', 'Psicólogo', 'Nutrición', 'Gimnasio'];
 
 import { partnersService } from '../../services/partnersService';
+import { useAuth } from '../../context/AuthContext';
 
-interface Props {
-  navigation?: { navigate: (screen: string, params?: object) => void };
-}
 
-// servicios y profesionales afiliados (AfiliadosScreen)
-export default function AfiliadosScreen({ navigation }: Props) {
+
+/**
+ * Pantalla de servicios y profesionales afiliados (AfiliadosScreen) en MARAI.
+*/
+export default function AfiliadosScreen() {
   const [searchText, setSearchText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [services, setServices] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedOffer, setSelectedOffer] = useState<any>(null);
+  const [modalVisible, setModalVisible] = useState(false);
+  const { user } = useAuth();
 
   React.useEffect(() => {
     const fetchServices = async () => {
@@ -40,20 +46,25 @@ export default function AfiliadosScreen({ navigation }: Props) {
         if (error) throw error;
 
         if (data && data.length > 0) {
-          // mapeo sb a ui
-          const mapped = data.map((p: any) => ({
-            id: p.user_id,
-            nombre: p.commercial_name,
-            distancia: 'Cercano',
-            descuento: p.partner_tier === 'premium' ? 'Descuento Premium' : 'Socio Regular',
-            tipo: p.business_category,
-            isPartner: true,
-            badge: 'Partner',
-            badgeColor: Colors.partner,
-            actionLabel: 'Ver oferta',
-            actionVariant: 'partner' as const,
-            icon: p.business_category === 'gym' ? 'barbell-outline' : 'business-outline'
-          }));
+          // Mape de datos de supabase a la estructura de la UI
+          const mapped = data.map((p: any) => {
+            const offer = p.offers && p.offers.length > 0 ? p.offers[0] : null;
+            return {
+              id: p.user_id,
+              service_id: offer ? offer.id : 'oferta-general-123',
+              nombre: p.commercial_name,
+              distancia: 'Cercano',
+              descuento: offer ? offer.discount_description : (p.partner_tier === 'premium' ? 'Descuento Premium' : 'Socio Regular'),
+              ofertaReal: offer ? offer.name : 'Beneficio General',
+              tipo: p.business_category,
+              isPartner: true,
+              badge: 'Partner',
+              badgeColor: Colors.partner,
+              actionLabel: 'Ver oferta',
+              actionVariant: 'partner' as const,
+              icon: p.business_category === 'gym' ? 'barbell-outline' : 'business-outline'
+            };
+          });
           setServices(mapped);
         } else {
           setServices([]);
@@ -74,7 +85,8 @@ export default function AfiliadosScreen({ navigation }: Props) {
   });
 
   const handleAction = (service: any) => {
-    navigation?.navigate('PartnerServicios', { partnerId: service.id, partnerName: service.nombre });
+    setSelectedOffer(service);
+    setModalVisible(true);
   };
 
   return (
@@ -186,6 +198,49 @@ export default function AfiliadosScreen({ navigation }: Props) {
           <Text style={styles.verMasText}>Ver más resultados...</Text>
         </TouchableOpacity>
       </ScrollView>
+
+      {/* MODAL DE OFERTA Y QR */}
+      <Modal
+        visible={modalVisible}
+        animationType="slide"
+        transparent={true}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            {selectedOffer && (
+              <>
+                <Text style={styles.modalTitle}>{selectedOffer.nombre}</Text>
+                <Text style={styles.modalSubtitle}>{selectedOffer.tipo} - {selectedOffer.distancia}</Text>
+
+                <View style={styles.offerBox}>
+                  <Text style={styles.offerTitle}>{selectedOffer.ofertaReal || 'Oferta Especial'}</Text>
+                  <Text style={styles.offerDesc}>{selectedOffer.descuento}</Text>
+                </View>
+
+                <View style={styles.qrContainer}>
+                  <QRCode
+                    value={JSON.stringify({
+                      userId: user?.id || 'guest',
+                      partnerId: selectedOffer.id,
+                      serviceId: selectedOffer.service_id,
+                      timestamp: Date.now()
+                    })}
+                    size={200}
+                    color={Colors.textPrimary}
+                    backgroundColor="#ffffff"
+                  />
+                  <Text style={styles.qrHelperText}>Muestra este código en el establecimiento</Text>
+                </View>
+
+                <TouchableOpacity style={styles.closeButton} onPress={() => setModalVisible(false)}>
+                  <Text style={styles.closeButtonText}>Cerrar</Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -322,5 +377,82 @@ const styles = StyleSheet.create({
     fontFamily: Theme.fonts.semiBold,
     fontSize: Theme.fontSize.sm,
     color: Colors.textMuted,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: Theme.spacing.md,
+  },
+  modalContent: {
+    backgroundColor: Colors.surface,
+    borderRadius: 24,
+    padding: Theme.spacing.lg,
+    width: '100%',
+    alignItems: 'center',
+  },
+  modalTitle: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.xl,
+    color: Colors.textPrimary,
+    textAlign: 'center',
+  },
+  modalSubtitle: {
+    fontFamily: Theme.fonts.regular,
+    fontSize: Theme.fontSize.sm,
+    color: Colors.textMuted,
+    marginBottom: Theme.spacing.lg,
+  },
+  offerBox: {
+    backgroundColor: Colors.primaryPastel,
+    padding: Theme.spacing.md,
+    borderRadius: Theme.radius.lg,
+    width: '100%',
+    alignItems: 'center',
+    marginBottom: Theme.spacing.xl,
+  },
+  offerTitle: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.md,
+    color: Colors.primaryDark,
+    marginBottom: 4,
+    textAlign: 'center',
+  },
+  offerDesc: {
+    fontFamily: Theme.fonts.semiBold,
+    fontSize: Theme.fontSize.sm,
+    color: Colors.primary,
+    textAlign: 'center',
+  },
+  qrContainer: {
+    padding: Theme.spacing.lg,
+    backgroundColor: '#ffffff',
+    borderRadius: Theme.radius.xl,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    alignItems: 'center',
+    marginBottom: Theme.spacing.xl,
+  },
+  qrHelperText: {
+    fontFamily: Theme.fonts.regular,
+    fontSize: 12,
+    color: Colors.textMuted,
+    marginTop: Theme.spacing.md,
+    textAlign: 'center',
+  },
+  closeButton: {
+    backgroundColor: Colors.textSecondary,
+    paddingVertical: Theme.spacing.sm,
+    paddingHorizontal: Theme.spacing.xl,
+    borderRadius: Theme.radius.full,
+  },
+  closeButtonText: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.sm,
+    color: '#ffffff',
   },
 });

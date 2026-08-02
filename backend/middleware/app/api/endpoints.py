@@ -3,10 +3,17 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from uuid import UUID
+from pydantic import BaseModel
+from typing import List, Optional
 import random
 
 from app.services.db_client import (obtener_datos_usuario,obtener_ids_cortex,verificar_super_admin,obtener_partners_pendientes,obtener_partner_pendiente,aprobar_partner,rechazar_partner,supabase,)
+from app.services.db_client import obtener_datos_usuario, supabase, db_admin
 from app.ml.tft_model import amai_model
+
+class AmaiPredictPayload(BaseModel):
+    selected_mood: Optional[str] = None
+    factors: Optional[List[str]] = None
 
 app = FastAPI(
     title="Marai IA Middleware", 
@@ -77,7 +84,7 @@ def verify_super_admin(
 
 # Ruta principal de calculo de vibrancia
 @app.post("/api/v1/predict/amai/{user_id}")
-def predict_amai(user_id: str, payload: dict = Depends(verify_jwt)):
+def predict_amai(user_id: str, request_data: Optional[AmaiPredictPayload] = None, payload: dict = Depends(verify_jwt)):
     # 1. Recopilacion de perfil completo del usuario desde la base en supabase
     user_data = obtener_datos_usuario(user_id)
     
@@ -121,28 +128,37 @@ def predict_amai(user_id: str, payload: dict = Depends(verify_jwt)):
     vibrancy_index = max(0.0, min(100.0, vibrancy_index))
     vibrancy_index = round(vibrancy_index, 2)
     
-    # 5. Registro pasivo de la prediccion para metricas futuras
+    # 5. Registro pasivo de la prediccion para metricas futuras usando cliente de admin que salta RLS
     try:
-        supabase.table("ai_vibrancy_logs").insert({
-            "user_id": user_id, "vibrancy_score": vibrancy_index
-        }).execute()
-    except Exception:
-        pass
+        insert_data = {
+            "user_id": user_id, 
+            "vibrancy_score": vibrancy_index
+        }
+        if request_data and (request_data.selected_mood or request_data.factors):
+            insert_data["context_factors"] = {
+                "selected_mood": request_data.selected_mood,
+                "factors": request_data.factors or []
+            }
+        
+        db_admin.table("ai_vibrancy_logs").insert(insert_data).execute()
+    except Exception as e:
+        print(f"Error insertando log de vibrancia: {e}")
     
     return {"user_id": user_id, "vibrancy_index": vibrancy_index, "status": "success"}
 
-# Ruta para microservicios de recomendacion
-@app.post("/api/v1/predict/cortex/{user_id}")
-def predict_cortex(user_id: str, payload: dict = Depends(verify_jwt)):
-    ids_reales = obtener_ids_cortex()
-    
-    if not ids_reales:
-        cortex_recommendations = []
-    else:
-        cantidad = min(5, len(ids_reales))
-        cortex_recommendations = random.sample(ids_reales, cantidad)
-    
-    return {"user_id": user_id, "cortex_recommendations": cortex_recommendations, "status": "success"}
+@app.get("/api/v1/vibrancy/{user_id}")
+def get_vibrancy(user_id: str, payload: dict = Depends(verify_jwt)):
+    try:
+        resp = db_admin.table("ai_vibrancy_logs").select("vibrancy_score, context_factors").eq("user_id", user_id).order("calculated_at", desc=True).limit(1).execute()
+        if resp.data:
+            return {
+                "vibrancy_score": resp.data[0]["vibrancy_score"], 
+                "context_factors": resp.data[0].get("context_factors"),
+                "status": "success"
+            }
+    except Exception as e:
+        print(f"Error extrayendo vibrancia: {e}")
+    return {"vibrancy_score": 87, "status": "default"}
 
 from app.services.db_client import db_security, db_partners, db_users
 

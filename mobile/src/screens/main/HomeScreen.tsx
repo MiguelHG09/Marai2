@@ -14,6 +14,7 @@ import { MaraiCard } from '../../components/common/MaraiCard';
 import { MaraiButton } from '../../components/common/MaraiButton';
 import { MaraiHeader } from '../../components/common/MaraiHeader';
 import { VibeCheckModal } from '../../components/common/VibeCheckModal';
+import { CortexRecommendationModal } from '../../components/common/CortexRecommendationModal';
 import { useAuth } from '../../context/AuthContext';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
@@ -26,7 +27,7 @@ const MOCK_HOME_DATA = {
   trafico: { estado: 'Fluido' },
   recomendacion: {
     titulo: 'Respiracion 2 minutos',
-    descripcion: 'Reduce el estres antes de tu reunion',
+    descripcion: 'Reduce el estrés antes de tu reunión',
   },
 };
 
@@ -45,6 +46,9 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
   const [vibeCheckVisible, setVibeCheckVisible] = useState(false);
   const [initialMoodIndex, setInitialMoodIndex] = useState<number | null>(null);
 
+  const [cortexVisible, setCortexVisible] = useState(false);
+  const [cortexTip, setCortexTip] = useState('');
+
   const vibrancia = user?.vibrancia ?? 87;
   const rawEstado = user?.estado ?? 'optimo';
 
@@ -57,11 +61,11 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
   }[rawEstado] || 'Optimo';
 
   const estadoText = {
-    optimo: 'Estado optimo — sigue asi',
+    optimo: 'Estado óptimo — sigue así',
     alerta: 'Estado alerta — toma un descanso',
-    estres: 'Estado de estres — respira profundo',
-    critico: 'Estado critico — requiere atencion urgente',
-  }[rawEstado] || 'Estado optimo — sigue asi';
+    estres: 'Estado de estrés — respira profundo',
+    critico: 'Estado crítico — requiere atención urgente',
+  }[rawEstado] || 'Estado óptimo — sigue así';
 
   const vibPct = (vibrancia / 100) * 100;
 
@@ -115,16 +119,16 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
   };
 
   // Logica de VibeCheck: Guardamos en base de datos, llamamos a la IA y refrescamos pantalla
-  const handleVibeCheckComplete = async (change: number, final: number, estado: string) => {
+  const handleVibeCheckComplete = async (change: number, final: number, estado: string, selectedMoodDesc: string, factorsLabels: string[]) => {
     if (!user?.id) return;
 
     try {
       // 1. Convertimos la seleccion visual a la escala numerica (1-5) que espera el modelo
       const moodScore = {
-        'Optimo': 5,
+        'Óptimo': 5,
         'Alerta': 3,
-        'Estres': 2,
-        'Critico': 1,
+        'Estrés': 2,
+        'Crítico': 1,
       }[estado] || 3;
 
       // 2. Guardamos el registro historico usando el esquema de salud
@@ -137,10 +141,10 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
 
       // 3. Traducimos el resultado para el estado global de la app
       const mappedEstado = {
-        'Optimo': 'optimo',
-        'Alerta': 'alerta',
-        'Estres': 'estres',
-        'Critico': 'critico',
+        'optimo': 'optimo',
+        'alerta': 'alerta',
+        'estres': 'estres',
+        'critico': 'critico',
       }[estado] || 'optimo';
 
       // 4. Extraemos la sesion segura actual para autorizar la peticion HTTP
@@ -148,16 +152,20 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
       const token = session?.access_token;
 
       if (!token) {
-        throw new Error("Sesion invalida. Por favor, inicia sesion de nuevo.");
+        throw new Error("Sesión inválida. Por favor, inicia sesión de nuevo.");
       }
 
-      // 5. Conectamos con el middleware de Python (AMAI)
-      const amaiResponse = await fetch(`https://ai.marai.app/api/v1/predict/amai/${user.id}`, {
+      // 5. Conectamos con el middleware de Python (AMAI) localmente para desarrollo
+      const amaiResponse = await fetch(`http://192.168.0.6:8000/api/v1/predict/amai/${user.id}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
+        body: JSON.stringify({
+          selected_mood: selectedMoodDesc,
+          factors: factorsLabels
+        })
       });
 
       let newVibrancy = final;
@@ -168,9 +176,9 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
         const amaiData = await amaiResponse.json();
         newVibrancy = Math.round(amaiData.vibrancy_index) ?? final;
 
-        if (newVibrancy >= 80) newEstadoIA = 'optimo';
-        else if (newVibrancy >= 60) newEstadoIA = 'alerta';
-        else if (newVibrancy >= 40) newEstadoIA = 'estres';
+        if (newVibrancy >= 75) newEstadoIA = 'optimo';
+        else if (newVibrancy >= 50) newEstadoIA = 'alerta';
+        else if (newVibrancy >= 25) newEstadoIA = 'estres';
         else newEstadoIA = 'critico';
       } else {
         console.warn(`AMAI fallo con status: ${amaiResponse.status}`);
@@ -179,11 +187,37 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
 
       // 6. Impactamos la interfaz grafica inmediatamente
       updateVibrancia(newVibrancy, newEstadoIA);
-      Alert.alert("Registro guardado", `AMAI ajusto tu vibrancia a ${newVibrancy}/100.`);
+      Alert.alert("Registro guardado", `AMAI ha actualizado tu estado a: ${newEstadoIA.toUpperCase()}.`);
 
-    } catch (error: any) {
-      console.error(error);
-      Alert.alert("Error de conexion", error.message || "No pudimos procesar tu estado.");
+    } catch (err) {
+      console.error(err);
+      Alert.alert('Error', 'No pudimos registrar tu vibe check.');
+    }
+  };
+
+  const handleOpenCortex = async () => {
+    setCortexVisible(true);
+    if (!user) return;
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+      const response = await fetch(`http://192.168.0.6:8000/api/v1/predict/cortex/${user.id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer fake-jwt-token` },
+        body: JSON.stringify({}),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+      const data = await response.json();
+      if (data && data.cortex_recommendation) {
+        setCortexTip(data.cortex_recommendation);
+      } else {
+        setCortexTip("Tómate un respiro de 5 minutos, cierra los ojos y desconéctate. Tu mente te lo agradecerá.");
+      }
+    } catch (e) {
+      setCortexTip("Recuerda mantenerte hidratada y priorizar tus tareas más urgentes. Lo demás puede esperar.");
     }
   };
 
@@ -207,7 +241,7 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
         <MaraiCard variant="mascot" gradientColors={mascotConfig.gradient} style={styles.mascotCard}>
           <Image source={mascotConfig.image} style={styles.mascot} resizeMode="contain" />
           <Text style={[styles.vibranciaValue, { color: mascotConfig.textColor }]}>
-            Vibrancia {vibrancia}/100
+            Estado Actual
           </Text>
           <View style={styles.progressBar}>
             <View style={[styles.progressFill, { width: `${vibPct}%`, backgroundColor: mascotConfig.barColor }]} />
@@ -233,12 +267,18 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
 
         <VibeCheckModal visible={vibeCheckVisible} onClose={() => setVibeCheckVisible(false)} initialMoodIndex={initialMoodIndex} onComplete={handleVibeCheckComplete} />
 
+        <CortexRecommendationModal 
+          visible={cortexVisible} 
+          onClose={() => setCortexVisible(false)} 
+          mockRecommendation={cortexTip} 
+        />
+
         <MaraiCard style={styles.recCard}>
-          <Text style={styles.recHeader}>Recomendacion del dia</Text>
-          <Text style={styles.recTitle}>{MOCK_HOME_DATA.recomendacion.titulo}</Text>
-          <Text style={styles.recDesc}>{MOCK_HOME_DATA.recomendacion.descripcion}</Text>
+          <Text style={styles.recHeader}>Tu recomendación mágica</Text>
+          <Text style={styles.recTitle}>Tip de Ayuda</Text>
+          <Text style={styles.recDesc}>Descubre qué ha preparado la inteligencia de MARAI para ti hoy.</Text>
           <View style={styles.recButtonWrapper}>
-            <MaraiButton title="Empezar Ahora" onPress={() => { }} style={styles.recButton} />
+            <MaraiButton title="Revelar mi carta" onPress={handleOpenCortex} style={styles.recButton} />
           </View>
         </MaraiCard>
       </ScrollView>
