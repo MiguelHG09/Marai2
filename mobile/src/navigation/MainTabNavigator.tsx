@@ -16,7 +16,7 @@ import ConfigNotificacionesScreen from '../screens/profile/ConfigNotificacionesS
 import SeguridadScreen from '../screens/profile/SeguridadScreen';
 import MaraiPlusScreen from '../screens/profile/MaraiPlusScreen';
 import PartnerServiciosScreen from '../screens/main/PartnerServiciosScreen';
-import UsarServicioScreen from '../screens/main/UsarServicioScreen';
+
 
 import { BottomTabBar } from '../components/navigation/BottomTabBar';
 import { Colors } from '../constants/colors';
@@ -34,7 +34,7 @@ export type MainStackParamList = {
   Seguridad: undefined;
   MaraiPlus: undefined;
   PartnerServicios: { partnerId: string; partnerName: string };
-  UsarServicio: { servicioId: number; servicioNombre: string };
+
 };
 
 const Stack = createNativeStackNavigator<MainStackParamList>();
@@ -69,7 +69,7 @@ export default function MainTabNavigator() {
       <Stack.Screen name="Seguridad" component={SeguridadScreen} />
       <Stack.Screen name="MaraiPlus" component={MaraiPlusScreen} />
       <Stack.Screen name="PartnerServicios" component={PartnerServiciosScreen} />
-      <Stack.Screen name="UsarServicio" component={UsarServicioScreen} />
+
     </Stack.Navigator>
   );
 }
