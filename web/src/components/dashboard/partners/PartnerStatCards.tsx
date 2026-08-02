@@ -27,8 +27,8 @@ export default function PartnerStatCards({ refreshTrigger }: { refreshTrigger?: 
           setData({
             activos: json.activos.toString(),
             pendientes: json.pendientes.toString(),
-            qrs: json.qrs,
-            comisiones: json.comisiones
+            qrs: json.qrs.toLocaleString(),
+            comisiones: `L.${json.comisiones.toLocaleString()}`
           });
         }
       } catch (error) {

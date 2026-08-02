@@ -1,4 +1,5 @@
 import secrets
+import string
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -17,12 +18,16 @@ class GenerarQrPayload(BaseModel):
 class ValidarQrPayload(BaseModel):
     qr_token: str
 
+def generate_short_code(length=6):
+    alphabet = string.ascii_uppercase + string.digits
+    return ''.join(secrets.choice(alphabet) for _ in range(length))
+
 @router.post("/api/v1/qr/generar")
 def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
     try:
         servicio_resp = (
             db_partners.table("partner_services")
-            .select("id, is_active, deleted_at")
+            .select("id, is_active, deleted_at, partner_id, base_price")
             .eq("id", body.partner_service_id)
             .single()
             .execute()
@@ -34,18 +39,33 @@ def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
         if not servicio.get("is_active"):
             raise HTTPException(status_code=409, detail="El servicio no está disponible actualmente.")
 
+        # Obtener el tier del partner para la comisión (Porcentaje)
+        partner_resp = (
+            db_partners.table("partner_profiles")
+            .select("partner_tier")
+            .eq("user_id", servicio["partner_id"])
+            .single()
+            .execute()
+        )
+        partner_tier = partner_resp.data.get("partner_tier", "freemium") if partner_resp.data else "freemium"
+        
+        # 2% para premium, 5% para regular/freemium (se guarda como 2.00 o 5.00)
+        commission = 2.00 if partner_tier.lower() == "premium" else 5.00
+
         now = datetime.now(timezone.utc)
         expires_at = now + timedelta(minutes=QR_EXPIRATION_MINUTES)
         qr_token = secrets.token_urlsafe(24)
+        short_code = generate_short_code()
 
         claim = {
             "qr_token": qr_token,
+            "short_code": short_code,
             "user_id": user_id,
             "partner_service_id": body.partner_service_id,
             "status": "pendiente",
             "generated_at": now.isoformat(),
             "expires_at": expires_at.isoformat(),
-            "commission_rate": 0,
+            "commission_rate": commission,
         }
 
         response = db_rewards.table("qr_claims").insert(claim).execute()
@@ -54,6 +74,7 @@ def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
         return {
             "claim_id": created["id"],
             "qr_token": created["qr_token"],
+            "short_code": created["short_code"],
             "expires_at": created["expires_at"],
             "status": "success",
         }
@@ -66,17 +87,19 @@ def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
 @router.post("/api/v1/qr/validar")
 def validar_qr(body: ValidarQrPayload, partner_id: str = Depends(verify_partner)):
     try:
+        # Buscar por token largo o código corto
         claim_resp = (
             db_rewards.table("qr_claims")
             .select("*")
-            .eq("qr_token", body.qr_token)
-            .single()
+            .or_(f"qr_token.eq.{body.qr_token},short_code.eq.{body.qr_token}")
             .execute()
         )
-        claim = claim_resp.data
+        claims = claim_resp.data
 
-        if not claim:
-            raise HTTPException(status_code=404, detail="Código QR no encontrado.")
+        if not claims or len(claims) == 0:
+            raise HTTPException(status_code=404, detail="Código no encontrado.")
+            
+        claim = claims[0]
 
         servicio_resp = (
             db_partners.table("partner_services")
@@ -93,7 +116,11 @@ def validar_qr(body: ValidarQrPayload, partner_id: str = Depends(verify_partner)
         if claim["status"] != "pendiente":
             raise HTTPException(status_code=409, detail="Este código QR ya fue utilizado.")
 
-        expires_at = datetime.fromisoformat(claim["expires_at"].replace("Z", "+00:00"))
+        expires_str = claim["expires_at"]
+        if not expires_str.endswith("Z") and "+" not in expires_str:
+            expires_str += "+00:00"
+            
+        expires_at = datetime.fromisoformat(expires_str.replace("Z", "+00:00"))
         if expires_at < datetime.now(timezone.utc):
             raise HTTPException(status_code=410, detail="Este código QR ha expirado.")
 

@@ -6,22 +6,18 @@ export default function TopPartnersTable() {
   const [partners, setPartners] = useState<any[]>([]);
 
   useEffect(() => {
-    adminService.getTopPartners().then(data => {
-      // Si la BD está vacía, mostramos los hardcodeados por ahora como demo
-      if (data && data.length > 0) {
-        setPartners(data.map((p, idx) => ({
+    adminService.getDashboardMetrics().then(data => {
+      if (data && data.top_partners && data.top_partners.length > 0) {
+        setPartners(data.top_partners.map((p, idx) => ({
           rank: `0${idx + 1}`.slice(-2),
-          name: p.company_name,
-          category: p.business_type || 'General',
-          qrs: '0',
-          commission: 'L.0'
+          name: p.name,
+          category: p.category,
+          qrs: p.qrs.toLocaleString(),
+          commission: `L.${p.commission.toLocaleString()}`
         })));
       } else {
         setPartners([
-          { rank: '01', name: 'Farmacia Salud Vital', category: 'Farmacia', qrs: '1,240', commission: 'L.9000' },
-          { rank: '02', name: 'Clínica del Sol', category: 'Medicina Prepaga', qrs: '980', commission: 'L.8000' },
-          { rank: '03', name: 'Laboratorios Beta', category: 'Análisis Clínicos', qrs: '850', commission: 'L.7500' },
-          { rank: '04', name: 'Centro Kinesiología Sur', category: 'Rehabilitación', qrs: '640', commission: 'L.2000' },
+          { rank: '01', name: 'Sin Datos Aún', category: '-', qrs: '0', commission: 'L.0' }
         ]);
       }
     });

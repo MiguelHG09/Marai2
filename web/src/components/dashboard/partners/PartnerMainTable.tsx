@@ -12,6 +12,8 @@ interface Partner {
   business_category: string;
   partner_tier: string;
   approval_status: string;
+  qrs?: number;
+  comision?: number;
 }
 
 interface PartnerMainTableProps {
@@ -125,8 +127,8 @@ export default function PartnerMainTable({ filter, refreshTrigger, onUpdate }: P
             </div>
             <div className={styles.cell}>{partner.commercial_name}</div>
             <div className={styles.cell}>{partner.business_category}</div>
-            <div className={styles.cell}>-</div> {/* Mock for MVP */}
-            <div className={styles.cell}>-</div> {/* Mock for MVP */}
+            <div className={styles.cell}>{partner.qrs !== undefined ? partner.qrs.toLocaleString() : '-'}</div>
+            <div className={styles.cell}>{partner.comision !== undefined ? `L.${partner.comision.toLocaleString()}` : '-'}</div>
             <div className={styles.cell}>
               <span className={`${styles.statusBadge} ${partner.approval_status === 'approved' ? styles.statusApproved : styles.statusRejected}`}>
                 {partner.approval_status === 'approved' ? 'Activo' : 'Revocado'}

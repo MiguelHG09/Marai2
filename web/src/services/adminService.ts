@@ -1,10 +1,19 @@
 import { supabase } from '../supabase';
 
+export interface TopPartner {
+  partner_id: string;
+  name: string;
+  category: string;
+  qrs: number;
+  commission: number;
+}
+
 export interface DashboardMetrics {
   cards: {
     total_users: number;
     total_partners: number;
     qrs_scanned: number;
+    active_services: number;
     monthly_revenue: number;
   };
   charts: {
@@ -21,8 +30,12 @@ export interface DashboardMetrics {
   };
   pending_requests: {
     new_partners: number;
-    reported_accounts: number;
+    inactive_users: number;
+    inactive_services: number;
+    inactive_partners: number;
+    new_users_today: number;
   };
+  top_partners: TopPartner[];
 }
 
 export const adminService = {
@@ -47,12 +60,13 @@ export const adminService = {
       console.error('Error fetching dashboard metrics:', error);
       // Fallback empty data structure
       return {
-        cards: { total_users: 0, total_partners: 0, qrs_scanned: 0, monthly_revenue: 0 },
+        cards: { total_users: 0, total_partners: 0, qrs_scanned: 0, active_services: 0, monthly_revenue: 0 },
         charts: {
           distribution: { users: 0, partners: 0, admins: 0, total: 0 },
           activity: { users: [0,0,0,0,0,0,0], qrs: [0,0,0,0,0,0,0] }
         },
-        pending_requests: { new_partners: 0, reported_accounts: 0 }
+        pending_requests: { new_partners: 0, inactive_users: 0, inactive_services: 0, inactive_partners: 0, new_users_today: 0 },
+        top_partners: []
       };
     }
   },

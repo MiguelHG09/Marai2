@@ -29,6 +29,7 @@ function formatSeconds(totalSeconds: number): string {
 export default function UsarServicioScreen({ navigation, route }: Props) {
   const { servicioId, servicioNombre } = route.params;
   const [qrToken, setQrToken] = useState<string | null>(null);
+  const [shortCode, setShortCode] = useState<string | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,6 +40,7 @@ export default function UsarServicioScreen({ navigation, route }: Props) {
     try {
       const response = await qrService.generarQr(servicioId);
       setQrToken(response.qr_token);
+      setShortCode(response.short_code);
       setSecondsLeft(secondsUntil(response.expires_at));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo generar el código QR.');
@@ -69,6 +71,9 @@ export default function UsarServicioScreen({ navigation, route }: Props) {
         {qrToken && !expired ? (
           <MaraiCard style={styles.qrCard}>
             <QRCode value={qrToken} size={220} />
+            <Text style={{ fontFamily: Theme.fonts.bold, fontSize: 24, marginTop: 15, letterSpacing: 2, color: Colors.primary }}>
+              {shortCode}
+            </Text>
             <Text style={styles.expiryText}>Muéstralo al negocio — expira en {formatSeconds(secondsLeft)}</Text>
           </MaraiCard>
         ) : (

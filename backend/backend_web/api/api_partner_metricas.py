@@ -10,6 +10,8 @@ def _parse_dt(value: str | None) -> datetime | None:
     if not value:
         return None
     try:
+        if not value.endswith("Z") and "+" not in value:
+            value += "+00:00"
         return datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         return None
