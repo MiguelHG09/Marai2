@@ -4,7 +4,8 @@ import BusinessRegister from "../pages/sections/BusinessRegister";
 import LoginPage from '../pages/sections/LoginPage';
 import DashboardPage from '../pages/dashboard/DashboardPage';
 import CatalogPage from '../pages/dashboard/CatalogPage';
-import CampaignsPage from '../pages/dashboard/CampaignsPage';
+import BusinessInfoPage from '../pages/dashboard/BusinessInfoPage';
+import ScanQrPage from '../pages/dashboard/ScanQrPage';
 import SuperAdminDashboard from '../pages/dashboard/SuperAdminDashboard';
 import UserManagementPage from '../pages/dashboard/UserManagementPage';
 import HealthCatalogPage from '../pages/dashboard/HealthCatalogPage';
@@ -32,7 +33,8 @@ export default function AppRouter() {
       <Route element={<ProtectedRoute allowedRoles={[2, 3]} />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/catalogo" element={<CatalogPage />} />
-        <Route path="/campanas" element={<CampaignsPage />} />
+        <Route path="/negocio" element={<BusinessInfoPage />} />
+        <Route path="/escanear" element={<ScanQrPage />} />
       </Route>
 
       {/* Rutas de Super Admin (Requiere Role 4) */}

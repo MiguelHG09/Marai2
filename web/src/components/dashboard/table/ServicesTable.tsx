@@ -1,20 +1,20 @@
 import { Colors } from '../../../constants/colors';
-import { Service } from '../../../types/dashboard.types';
-import { conversionsByService } from '../../../data/mockData';
+import { Service, ServiceConversion } from '../../../types/dashboard.types';
 import CategoryTag from '../badges/CategoryTag';
 import styles from './ServicesTable.module.css';
 
 interface ServicesTableProps {
   services: Service[];
+  conversionsByService: ServiceConversion[];
 }
 
-// Colorea el número de conversiones con el mismo color que su porción en el donut.
-const conversionColor = (serviceId: number): string | undefined => {
-  const match = conversionsByService.find((c) => c.id === serviceId);
-  return match ? Colors[match.colorKey] : undefined;
-};
+export default function ServicesTable({ services, conversionsByService }: ServicesTableProps) {
+  // Colorea el número de conversiones con el mismo color que su porción en el donut.
+  const conversionColor = (serviceId: number): string | undefined => {
+    const match = conversionsByService.find((c) => c.id === serviceId);
+    return match ? Colors[match.colorKey] : undefined;
+  };
 
-export default function ServicesTable({ services }: ServicesTableProps) {
   return (
     <div className={styles.tableCard} style={{ backgroundColor: Colors.white, boxShadow: `0 1px 8px ${Colors.shadow}` }}>
       <table className={styles.table}>

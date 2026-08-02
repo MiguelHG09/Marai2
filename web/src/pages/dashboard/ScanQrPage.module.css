@@ -1,0 +1,32 @@
+.footerText {
+  margin: -0.75rem 0 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8125rem;
+}
+
+.scannerCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.75rem;
+  border-radius: 16px;
+  max-width: 28rem;
+}
+
+.reader {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.resultBanner {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}

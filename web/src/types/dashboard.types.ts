@@ -19,7 +19,6 @@ export interface Service {
 
 export interface MetricsData {
   conversions: Metric;
-  cpa: Metric;
 }
 
 export interface ServiceConversion {
@@ -42,41 +41,4 @@ export interface CatalogService {
   duracionMin: number | null;
   precio: string;
   url: string | null;
-}
-
-// ---------- Campañas ----------
-
-export type CampaignStatus = 'activa' | 'por-vencer' | 'finalizada';
-
-export interface ActiveCampaign {
-  id: number;
-  nombre: string;
-  descripcion: string;
-  categoria: ServiceCategory;
-  estado: CampaignStatus;
-  servicio: string;
-  tipoPromocion: string;
-  valorPromocion: number;
-  tags: string[];
-  cuponesReclamados: number;
-  cuponesTotales: number;
-  fechaInicio: string;
-  fechaFin: string;
-}
-
-export interface CampaignMetrics {
-  activeCampaigns: Metric;
-  totalReach: Metric;
-  couponsRedeemed: Metric;
-}
-
-export interface CampaignHistoryItem {
-  id: number;
-  nombre: string;
-  categoria: ServiceCategory;
-  periodo: string;
-  cuponesUsados: number;
-  cuponesTotales: number;
-  conversiones: number;
-  estado: 'Finalizada';
 }

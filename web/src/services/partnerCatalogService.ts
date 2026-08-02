@@ -1,4 +1,4 @@
-import { supabase } from '../supabase';
+import { apiClient } from './apiClient';
 import type { CatalogService, ServiceCategory } from '../types/dashboard.types';
 
 export interface ServiceFormData {
@@ -23,12 +23,14 @@ export interface PartnerServiceRow {
   is_active: boolean;
 }
 
-async function getCurrentPartnerId(): Promise<string> {
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) {
-    throw new Error('Debes iniciar sesión para gestionar tu catálogo.');
-  }
-  return data.user.id;
+interface ServiciosListResponse {
+  servicios: PartnerServiceRow[];
+  status: string;
+}
+
+interface ServicioResponse {
+  servicio: PartnerServiceRow;
+  status: string;
 }
 
 function parseBasePrice(precio: string): number {
@@ -48,7 +50,8 @@ function toPayload(form: ServiceFormData) {
       duration_mins: form.duracion ? Number(form.duracion) : null,
       url: form.url || null,
       price
-    }
+    },
+    is_active: form.publicarInmediatamente
   };
 }
 
@@ -81,59 +84,36 @@ export function toFormValues(row: PartnerServiceRow): ServiceFormData {
 
 export const partnerCatalogService = {
   async listServices(): Promise<PartnerServiceRow[]> {
-    const partnerId = await getCurrentPartnerId();
-
-    const { data, error } = await supabase
-      .schema('partners')
-      .from('partner_services')
-      .select('*')
-      .eq('partner_id', partnerId)
-      .order('created_at', { ascending: false });
-
-    if (error) throw new Error('No se pudo cargar el catálogo de servicios.');
-    return data ?? [];
+    const result = await apiClient.get<ServiciosListResponse>(
+      '/api/v1/partner/servicios',
+      'No se pudo cargar el catálogo de servicios.'
+    );
+    return result.servicios;
   },
 
   async createService(form: ServiceFormData): Promise<PartnerServiceRow> {
-    const partnerId = await getCurrentPartnerId();
-
-    const { data, error } = await supabase
-      .schema('partners')
-      .from('partner_services')
-      .insert({ ...toPayload(form), partner_id: partnerId, is_active: form.publicarInmediatamente })
-      .select()
-      .single();
-
-    if (error) throw new Error('No se pudo guardar el servicio.');
-    return data;
+    const result = await apiClient.post<ServicioResponse>(
+      '/api/v1/partner/servicios',
+      toPayload(form),
+      'No se pudo guardar el servicio.'
+    );
+    return result.servicio;
   },
 
   async updateService(id: number, form: ServiceFormData): Promise<PartnerServiceRow> {
-    const partnerId = await getCurrentPartnerId();
-
-    const { data, error } = await supabase
-      .schema('partners')
-      .from('partner_services')
-      .update(toPayload(form))
-      .eq('id', id)
-      .eq('partner_id', partnerId)
-      .select()
-      .single();
-
-    if (error) throw new Error('No se pudo actualizar el servicio.');
-    return data;
+    const result = await apiClient.put<ServicioResponse>(
+      `/api/v1/partner/servicios/${id}`,
+      toPayload(form),
+      'No se pudo actualizar el servicio.'
+    );
+    return result.servicio;
   },
 
   async setActive(id: number, isActive: boolean): Promise<void> {
-    const partnerId = await getCurrentPartnerId();
-
-    const { error } = await supabase
-      .schema('partners')
-      .from('partner_services')
-      .update({ is_active: isActive })
-      .eq('id', id)
-      .eq('partner_id', partnerId);
-
-    if (error) throw new Error('No se pudo actualizar el estado del servicio.');
+    await apiClient.patch(
+      `/api/v1/partner/servicios/${id}/estado`,
+      { is_active: isActive },
+      'No se pudo actualizar el estado del servicio.'
+    );
   }
 };
