@@ -9,7 +9,6 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
-  Alert,
   ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,10 +25,14 @@ import { partnersService } from '../../services/partnersService';
 
 
 
+interface Props {
+  navigation?: { navigate: (screen: string, params?: object) => void };
+}
+
 /**
  * Pantalla de servicios y profesionales afiliados (AfiliadosScreen) en MARAI.
 */
-export default function AfiliadosScreen() {
+export default function AfiliadosScreen({ navigation }: Props) {
   const [searchText, setSearchText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [services, setServices] = useState<any[]>([]);
@@ -77,7 +80,7 @@ export default function AfiliadosScreen() {
   });
 
   const handleAction = (service: any) => {
-    Alert.alert(service.nombre, `${service.descuento}\n\nConectado al partner en Supabase!`);
+    navigation?.navigate('PartnerServicios', { partnerId: service.id, partnerName: service.nombre });
   };
 
   return (

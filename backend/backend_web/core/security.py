@@ -59,3 +59,52 @@ def verify_super_admin(payload: dict = Depends(verify_jwt)) -> dict:
         )
 
     return payload
+
+def verify_partner(payload: dict = Depends(verify_jwt)) -> str:
+    partner_id = payload.get("sub")
+
+    if not partner_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="No fue posible identificar al usuario autenticado."
+        )
+
+    try:
+        respuesta = (
+            db_security
+            .table("users")
+            .select("id, role_id, is_active, deleted_at")
+            .eq("id", partner_id)
+            .in_("role_id", [2, 3])
+            .eq("is_active", True)
+            .is_("deleted_at", "null")
+            .limit(1)
+            .execute()
+        )
+
+        if not bool(respuesta.data):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Acceso solo para partners."
+            )
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"[ERROR VERIFY PARTNER] {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Error al verificar permisos de partner."
+        )
+
+    return partner_id
+
+def get_current_user_id(payload: dict = Depends(verify_jwt)) -> str:
+    user_id = payload.get("sub")
+
+    if not user_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="No fue posible identificar al usuario autenticado."
+        )
+
+    return user_id

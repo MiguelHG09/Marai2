@@ -18,6 +18,8 @@ import MisConexionesScreen from '../screens/profile/MisConexionesScreen';
 import ConfigNotificacionesScreen from '../screens/profile/ConfigNotificacionesScreen';
 import SeguridadScreen from '../screens/profile/SeguridadScreen';
 import MaraiPlusScreen from '../screens/profile/MaraiPlusScreen';
+import PartnerServiciosScreen from '../screens/main/PartnerServiciosScreen';
+import UsarServicioScreen from '../screens/main/UsarServicioScreen';
 
 import { BottomTabBar } from '../components/navigation/BottomTabBar';
 import { Colors } from '../constants/colors';
@@ -44,6 +46,10 @@ export type MainStackParamList = {
   Seguridad: undefined;
   /** Sub-pantalla de suscripcion Marai Plus */
   MaraiPlus: undefined;
+  /** Sub-pantalla con los servicios activos de un partner */
+  PartnerServicios: { partnerId: string; partnerName: string };
+  /** Sub-pantalla para generar y mostrar el QR de un servicio */
+  UsarServicio: { servicioId: number; servicioNombre: string };
 };
 
 const Stack = createNativeStackNavigator<MainStackParamList>();
@@ -82,6 +88,8 @@ export default function MainTabNavigator() {
       <Stack.Screen name="ConfigNotificaciones" component={ConfigNotificacionesScreen} />
       <Stack.Screen name="Seguridad" component={SeguridadScreen} />
       <Stack.Screen name="MaraiPlus" component={MaraiPlusScreen} />
+      <Stack.Screen name="PartnerServicios" component={PartnerServiciosScreen} />
+      <Stack.Screen name="UsarServicio" component={UsarServicioScreen} />
     </Stack.Navigator>
   );
 }
@@ -98,13 +106,13 @@ function TabHostScreen({ navigation }: any) {
     }
   };
 
-  // El PerfilScreen necesita poder navegar a las sub-pantallas del stack
+  // El PerfilScreen y AfiliadosScreen necesitan poder navegar a las sub-pantallas del stack
   const perfilNavigation = {
-    navigate: (screen: string) => {
+    navigate: (screen: string, params?: object) => {
       if (TAB_SCREENS.includes(screen)) {
         setActiveTab(screen);
       } else {
-        navigation.navigate(screen);
+        navigation.navigate(screen, params);
       }
     },
     goBack: () => navigation.goBack(),
@@ -115,7 +123,7 @@ function TabHostScreen({ navigation }: any) {
       <View style={styles.screenArea}>
         {activeTab === 'Home' && <HomeScreen onNavigateProfile={() => handleTabPress('Perfil')} />}
         {activeTab === 'Historial' && <HistorialScreen />}
-        {activeTab === 'Afiliados' && <AfiliadosScreen />}
+        {activeTab === 'Afiliados' && <AfiliadosScreen navigation={perfilNavigation} />}
         {activeTab === 'Perfil' && <PerfilScreen navigation={perfilNavigation} />}
       </View>
       <BottomTabBar activeTab={activeTab} onTabPress={handleTabPress} />
