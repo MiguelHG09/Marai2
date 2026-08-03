@@ -13,7 +13,7 @@ class ServicioPayload(BaseModel):
     base_price: float
     discount_description: str | None = None
     specific_attributes: dict[str, Any] | None = None
-    target_audience: str | None = None
+    target_audience: str = "BOTH"
     is_active: bool = True
 
 class ServicioEstadoPayload(BaseModel):
