@@ -33,11 +33,13 @@ interface ServicioResponse {
   status: string;
 }
 
+// Extrae el valor numérico de un string de precio (ej. "L120.00") para guardarlo como base_price.
 function parseBasePrice(precio: string): number {
   const match = precio.replace(',', '.').match(/[\d.]+/);
   return match ? parseFloat(match[0]) : 0;
 }
 
+// Convierte el formulario del modal al payload que espera el backend (name, base_price, specific_attributes, etc.).
 function toPayload(form: ServiceFormData) {
   const price = parseBasePrice(form.precio);
   return {
@@ -55,6 +57,7 @@ function toPayload(form: ServiceFormData) {
   };
 }
 
+// Mapea una fila de la API al shape que consume la tabla del catálogo (CatalogTable) en la UI.
 export function toCatalogService(row: PartnerServiceRow): CatalogService {
   const attrs = row.specific_attributes ?? {};
   return {
@@ -69,6 +72,7 @@ export function toCatalogService(row: PartnerServiceRow): CatalogService {
   };
 }
 
+// Mapea una fila de la API a los valores iniciales del formulario del modal de edición.
 export function toFormValues(row: PartnerServiceRow): ServiceFormData {
   const attrs = row.specific_attributes ?? {};
   return {
@@ -82,7 +86,9 @@ export function toFormValues(row: PartnerServiceRow): ServiceFormData {
   };
 }
 
+// CRUD del catálogo de servicios del partner (consume /api/v1/partner/servicios).
 export const partnerCatalogService = {
+  // Lista todos los servicios del partner autenticado.
   async listServices(): Promise<PartnerServiceRow[]> {
     const result = await apiClient.get<ServiciosListResponse>(
       '/api/v1/partner/servicios',
@@ -91,6 +97,7 @@ export const partnerCatalogService = {
     return result.servicios;
   },
 
+  // Crea un nuevo servicio a partir del formulario del modal.
   async createService(form: ServiceFormData): Promise<PartnerServiceRow> {
     const result = await apiClient.post<ServicioResponse>(
       '/api/v1/partner/servicios',
@@ -100,6 +107,7 @@ export const partnerCatalogService = {
     return result.servicio;
   },
 
+  // Actualiza un servicio existente por id.
   async updateService(id: number, form: ServiceFormData): Promise<PartnerServiceRow> {
     const result = await apiClient.put<ServicioResponse>(
       `/api/v1/partner/servicios/${id}`,
@@ -109,6 +117,7 @@ export const partnerCatalogService = {
     return result.servicio;
   },
 
+  // Activa o pausa un servicio (toggle rápido desde la tabla del catálogo).
   async setActive(id: number, isActive: boolean): Promise<void> {
     await apiClient.patch(
       `/api/v1/partner/servicios/${id}/estado`,

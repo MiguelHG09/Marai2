@@ -8,6 +8,8 @@ export interface RegisterPartnerData {
   password?: string;
 }
 
+// Servicio de auto-registro de negocios: crea la cuenta pero la deja en estado "pending",
+// por lo que useAuth.login la bloqueará hasta que un super admin la apruebe.
 export const authService = {
   async registerPartner(data: RegisterPartnerData) {
     // 1. Crear usuario en Supabase Auth

@@ -19,6 +19,7 @@ import ProtectedRoute from './ProtectedRoute';
 import FinanzasPage from '../pages/dashboard/FinanzasPage';
 import SettingsPage from '../pages/dashboard/SettingsPage';
 
+// Router principal de la app web: define rutas públicas y rutas protegidas por rol.
 export default function AppRouter() {
   return (
     <Routes>
@@ -29,7 +30,7 @@ export default function AppRouter() {
       <Route path="/terminos" element={<TermsPage />} />
       <Route path="/privacidad" element={<PrivacyPage />} />
 
-      {/* partners y b2b (roles 2 o 3) */}
+      {/* Portal de partner: métricas, catálogo, info de negocio y escaneo QR (roles 2 y 3) */}
       <Route element={<ProtectedRoute allowedRoles={[2, 3]} />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/catalogo" element={<CatalogPage />} />

@@ -24,10 +24,13 @@ interface Props {
   route: { params: { partnerId: string; partnerName: string } };
 }
 
+// Calcula cuántos segundos faltan para que expire el código QR generado (usado en el countdown del modal).
 function secondsUntil(isoDate: string): number {
   return Math.max(0, Math.floor((new Date(isoDate).getTime() - Date.now()) / 1000));
 }
 
+// Pantalla con el listado de servicios de un partner específico; genera el QR de un servicio con
+// cuenta regresiva de expiración, igual que AfiliadosScreen pero para un solo negocio.
 export default function PartnerServiciosScreen({ navigation, route }: Props) {
   const { partnerId, partnerName } = route.params;
   const [servicios, setServicios] = useState<PartnerServicioRow[]>([]);
@@ -44,6 +47,7 @@ export default function PartnerServiciosScreen({ navigation, route }: Props) {
   const [qrLoading, setQrLoading] = useState(false);
   const [qrError, setQrError] = useState<string | null>(null);
 
+  // Carga los servicios activos del partner recibido por parámetro de navegación.
   useEffect(() => {
     const fetchServicios = async () => {
       setLoading(true);
@@ -60,6 +64,7 @@ export default function PartnerServiciosScreen({ navigation, route }: Props) {
     fetchServicios();
   }, [partnerId]);
 
+  // Cuenta regresiva de 1 segundo mientras el QR generado siga vigente.
   useEffect(() => {
     if (!qrToken || secondsLeft <= 0) return;
     const interval = setInterval(() => {
@@ -68,6 +73,7 @@ export default function PartnerServiciosScreen({ navigation, route }: Props) {
     return () => clearInterval(interval);
   }, [qrToken, secondsLeft]);
 
+  // Pide al backend un QR/short_code nuevo para el servicio elegido y arranca su cuenta regresiva.
   const generarCodigo = async (servicio: PartnerServicioRow) => {
     setSelectedService(servicio);
     setQrToken(null);

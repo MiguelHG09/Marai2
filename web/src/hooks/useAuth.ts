@@ -9,6 +9,7 @@ type UseAuthResult = {
 
 const SUSPENDED_MESSAGE = 'Tu cuenta aún no está aprobada o fue suspendida';
 
+// Traduce los mensajes de error de Supabase Auth a texto en español para mostrar en el login.
 function translateAuthError(message: string): string {
   const normalized = message.toLowerCase();
 
@@ -27,6 +28,8 @@ function translateAuthError(message: string): string {
   return 'Ocurrió un error al iniciar sesión. Intenta de nuevo.';
 }
 
+// Hook con la lógica de login del portal web (Partners/Empresas/Admin).
+// Aquí vive la intercepción de negocios no aprobados: solo esta función decide si la sesión se mantiene o se cierra.
 export function useAuth(): UseAuthResult {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,6 +38,7 @@ export function useAuth(): UseAuthResult {
     setLoading(true);
     setError(null);
 
+    // 1. Autenticación normal contra Supabase Auth (email/password).
     const { data, error: signInError } = await supabase.auth.signInWithPassword({ email, password });
 
     if (signInError) {
@@ -72,6 +76,8 @@ export function useAuth(): UseAuthResult {
 
     const roleId = userRow.role_id;
 
+    // 3. Si es cuenta de negocio (Partner, role_id 2), exige approval_status === 'approved'.
+    // Si el negocio está pendiente/rechazado/suspendido, se cierra la sesión recién creada y se bloquea el acceso.
     if (roleId === 2) {
       const { data: profile, error: profileError } = await supabase
         .schema('partners')
@@ -88,6 +94,7 @@ export function useAuth(): UseAuthResult {
       }
     }
 
+    // 4. Redirige según el rol: super admin va a /admin, el resto (partner/B2B) va al dashboard.
     if (roleId === 4) {
       window.location.href = '/admin';
     } else {

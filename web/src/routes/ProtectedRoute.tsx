@@ -7,6 +7,9 @@ interface ProtectedRouteProps {
   allowedRoles: number[]; // 1: Usuario Final, 2: Partner, 3: B2B Admin, 4: Super Admin
 }
 
+// Guarda de rutas del portal web: exige sesión activa y rol permitido antes de renderizar la página.
+// No repite la validación de approval_status (ya se hizo en el login); si un partner no aprobado nunca
+// consiguió sesión, tampoco puede llegar hasta aquí.
 export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   const { user, isLoading } = useAuth();
 

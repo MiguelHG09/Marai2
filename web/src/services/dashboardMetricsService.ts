@@ -16,7 +16,9 @@ export interface DashboardMetrics {
   conversionsByService: ServiceConversion[];
 }
 
+// Servicio HTTP para la página de Métricas del portal de partner.
 export const dashboardMetricsService = {
+  // Pide las métricas de conversión del partner autenticado y asigna un color a cada serie del gráfico.
   async getMetrics(): Promise<DashboardMetrics> {
     const result = await apiClient.get<MetricasResponse>(
       '/api/v1/partner/metricas',
