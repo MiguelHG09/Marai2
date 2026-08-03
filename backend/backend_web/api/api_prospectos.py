@@ -40,7 +40,9 @@ def consultar_estado_prospecto(tracking_id: str):
             "status": estado,
             "rejection_reason": razon_rechazo
         }
-        
+
+    except HTTPException:
+        raise
     except Exception as e:
         print(f"Error consultando prospecto: {e}")
         raise HTTPException(status_code=500, detail="Error interno del servidor")

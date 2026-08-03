@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8001';
+
 export default function ConsultaSolicitud() {
     const [trackingId, setTrackingId] = useState('');
     const [statusData, setStatusData] = useState<any>(null);
@@ -20,8 +22,7 @@ export default function ConsultaSolicitud() {
         setStatusData(null);
 
         try {
-            // UNICA URL VALIDA: Apuntando al tunel y usando cleanId
-            const url = `https://api.marai.app/api/v1/prospectos/status/${cleanId}`;
+            const url = `${API_URL}/api/v1/prospectos/status/${cleanId}`;
 
             const res = await fetch(url);
             const data = await res.json();
