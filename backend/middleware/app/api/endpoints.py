@@ -52,7 +52,7 @@ def predict_amai(user_id: str, payload: dict = Depends(verify_jwt)):
     pasos = user_data["metricas_salud"]["pasos"]
     actividad_score = 3 if pasos > 8000 else (2 if pasos > 3000 else 1)
     
-    # El puntaje de animo viene de health.mood_tracking_logs como tabla la cual actualiza al usuario, por defecto es neutral (3)
+    # El puntaje de animo viene de health.mood_tracking_logs como tabla la cual actualiza al usuario, por defecto es neutral osea 3 
     mood_score = user_data.get("mood_score", 3)
 
     # 2. Armamos la matriz exacta de 11 variables que espera la red neuronal
@@ -74,7 +74,6 @@ def predict_amai(user_id: str, payload: dict = Depends(verify_jwt)):
     vibrancy_index = amai_model.predict(tensor_data)
     
     # 4. Fase de post procesamiento
-    # Forzamos matematicamente que una crisis de animo se refleje de inmediato en la app
     if mood_score == 1:
         vibrancy_index *= 0.40  
     elif mood_score == 2:

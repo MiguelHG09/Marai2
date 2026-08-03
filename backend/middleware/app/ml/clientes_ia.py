@@ -1,11 +1,9 @@
 import httpx
-
-# URL temporal 
 URL_TUNEL_LOCAL = "https://api.marai.app"
 
 def obtener_indice_amai(datos_usuario: dict) -> float:
     try:
-        # Peticion real al motor de IA.
+        # Peticion real al motor de IA
         respuesta = httpx.post(f"{URL_TUNEL_LOCAL}/amai", json=datos_usuario)
         return respuesta.json()["vibrancia"]
     except Exception:
