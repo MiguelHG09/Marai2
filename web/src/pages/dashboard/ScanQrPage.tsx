@@ -11,15 +11,19 @@ const RESULT_DISPLAY_MS = 2500;
 
 type ScanResult = { type: 'success' | 'error'; message: string } | null;
 
+// Página "Escanear QR" del portal de partner: usa la cámara del navegador (html5-qrcode) o un código corto manual
+// para validar/canjear el código QR que el cliente muestra desde la app móvil.
 export default function ScanQrPage() {
   const [result, setResult] = useState<ScanResult>(null);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [manualCode, setManualCode] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
-  
+
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const processingRef = useRef(false);
 
+  // Procesa un token leído por la cámara o escrito manualmente: pausa el escáner, lo valida contra el backend
+  // y muestra el resultado (éxito/error) antes de reanudar el escaneo.
   async function handleToken(token: string) {
     if (processingRef.current) return;
     processingRef.current = true;
@@ -68,6 +72,7 @@ export default function ScanQrPage() {
     }
   };
 
+  // Al montar la página, inicia la cámara trasera del dispositivo y engancha el callback de decodificación.
   useEffect(() => {
     let isMounted = true;
     const scanner = new Html5Qrcode(READER_ELEMENT_ID);

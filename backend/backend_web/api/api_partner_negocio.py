@@ -11,6 +11,7 @@ class NegocioPayload(BaseModel):
     business_category: str | None = None
     direccion: str | None = None
 
+# Da forma a la fila de partner_profiles para la respuesta de la API de "Info de Negocio".
 def _to_negocio_response(row: dict) -> dict:
     return {
         "commercial_name": row.get("commercial_name"),
@@ -22,6 +23,7 @@ def _to_negocio_response(row: dict) -> dict:
         "created_at": row.get("created_at"),
     }
 
+# Devuelve el perfil comercial (nombre, categoría, tier, estado de aprobación) del partner autenticado.
 @router.get("/api/v1/partner/negocio")
 def obtener_negocio(partner_id: str = Depends(verify_partner)):
     try:
@@ -43,6 +45,7 @@ def obtener_negocio(partner_id: str = Depends(verify_partner)):
         print(f"[ERROR OBTENER NEGOCIO] {e}")
         raise HTTPException(status_code=500, detail="Error interno al obtener la información del negocio.")
 
+# Actualiza solo los campos enviados del perfil comercial del negocio.
 @router.put("/api/v1/partner/negocio")
 def actualizar_negocio(body: NegocioPayload, partner_id: str = Depends(verify_partner)):
     try:

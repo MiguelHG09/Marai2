@@ -17,7 +17,9 @@ export interface BusinessInfoUpdate {
 
 type BusinessInfoResponse = BusinessInfo & { status: string };
 
+// Servicio HTTP para la página "Info de Negocio" (consume /api/v1/partner/negocio).
 export const businessInfoService = {
+  // Obtiene el perfil comercial del partner autenticado.
   async getBusinessInfo(): Promise<BusinessInfo> {
     return apiClient.get<BusinessInfoResponse>(
       '/api/v1/partner/negocio',
@@ -25,6 +27,7 @@ export const businessInfoService = {
     );
   },
 
+  // Actualiza nombre comercial, categoría y/o dirección del negocio.
   async updateBusinessInfo(payload: BusinessInfoUpdate): Promise<BusinessInfo> {
     return apiClient.put<BusinessInfoResponse>(
       '/api/v1/partner/negocio',

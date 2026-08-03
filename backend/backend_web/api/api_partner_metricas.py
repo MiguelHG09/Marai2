@@ -6,6 +6,7 @@ from core.security import verify_partner
 
 router = APIRouter()
 
+# Convierte un string ISO (con o sin sufijo de zona horaria) a datetime; retorna None si no es parseable.
 def _parse_dt(value: str | None) -> datetime | None:
     if not value:
         return None
@@ -16,9 +17,12 @@ def _parse_dt(value: str | None) -> datetime | None:
     except ValueError:
         return None
 
+# Endpoint de la página "Métricas": calcula conversiones totales, nuevas de la última semana
+# y el desglose de conversiones por servicio, a partir de los qr_claims ya canjeados del partner.
 @router.get("/api/v1/partner/metricas")
 def obtener_metricas(partner_id: str = Depends(verify_partner)):
     try:
+        # 1. Trae los servicios activos (no eliminados) del partner autenticado.
         servicios_resp = (
             db_partners.table("partner_services")
             .select("id, name, specific_attributes")
@@ -29,6 +33,7 @@ def obtener_metricas(partner_id: str = Depends(verify_partner)):
         servicios = servicios_resp.data or []
         servicio_ids = [s["id"] for s in servicios]
 
+        # 2. Trae los QR ya canjeados ("conversiones") para esos servicios.
         claims = []
         if servicio_ids:
             claims_resp = (
@@ -55,6 +60,7 @@ def obtener_metricas(partner_id: str = Depends(verify_partner)):
 
         total_conversiones = len(claims)
 
+        # 3. Arma la tabla de servicios con su conteo y la lista para el gráfico de conversiones por servicio.
         servicios_out = []
         conversions_by_service = []
         for s in servicios:

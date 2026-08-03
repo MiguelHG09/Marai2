@@ -29,6 +29,8 @@ import { useAuth } from '../../context/AuthContext';
 
 /**
  * Pantalla de servicios y profesionales afiliados (AfiliadosScreen) en MARAI.
+ * Lista los negocios/partners cercanos y sus ofertas; al elegir "Usar servicio" genera un QR
+ * (no lo escanea: el usuario final solo lo muestra para que el partner lo valide desde el portal web).
 */
 export default function AfiliadosScreen({ navigation }: any) {
   const [searchText, setSearchText] = useState('');
@@ -48,6 +50,7 @@ export default function AfiliadosScreen({ navigation }: any) {
 
   const { user } = useAuth();
 
+  // Al montar la pantalla, trae la lista de partners afiliados y sus ofertas.
   React.useEffect(() => {
     const fetchServices = async () => {
       setLoading(true);
@@ -95,6 +98,7 @@ export default function AfiliadosScreen({ navigation }: any) {
     return matchSearch && matchCat;
   });
 
+  // Abre el modal de ofertas de un partner, o el detalle simple si no es un partner afiliado.
   const handleAction = (service: any) => {
     if (service.isPartner) {
       setSelectedPartner(service);
@@ -105,6 +109,7 @@ export default function AfiliadosScreen({ navigation }: any) {
     }
   };
 
+  // Genera el QR/short_code para la oferta elegida (llama a qrService.generarQr) y lo muestra en el modal.
   const handleOpenQR = async (offer: any, partner: any) => {
     setSelectedOffer({
       ...partner,

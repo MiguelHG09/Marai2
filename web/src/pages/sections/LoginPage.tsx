@@ -17,7 +17,9 @@ const ROLE_REDIRECTS = [
   { role: 'Usuario final', destination: '→ Descarga la app móvil', dotColor: Colors.stateEstres },
 ];
 
-// Marai — Login Portal Partners
+// Página de login del portal para Partners/Empresas/Admin. La lógica de negocio (incluida la
+// intercepción de cuentas no aprobadas) vive en el hook useAuth; esta página solo captura el
+// formulario y muestra el error que ese hook retorne.
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

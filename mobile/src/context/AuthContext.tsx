@@ -63,6 +63,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [mfaCode, setMfaCode] = useState('');
   const [tempSessionUser, setTempSessionUser] = useState<any>(null);
 
+  // Carga el perfil, la vibrancia y el rol del usuario tras autenticarse.
+  // Aquí también vive el bloqueo inverso al del portal web: si la cuenta es de negocio (role_id > 1),
+  // se cierra la sesión en el móvil y se le pide iniciar sesión desde el portal web en su lugar.
   const fetchUserData = async (sessionUser: any) => {
     try {
       const [profileRes, vibrancyRes, settingsRes] = await Promise.all([
@@ -80,7 +83,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const plan = settingsRes?.plan_type || 'gratuito';
       const role_id = settingsRes?.role_id || 1;
 
-      // Smart Redirect (HU 1.2)
+      // Cuentas de negocio/admin no pueden usar la app móvil: se cierra sesión y se redirige al portal web.
       if (role_id > 1) {
         await authService.signOut();
         setUser(null);

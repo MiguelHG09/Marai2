@@ -18,10 +18,13 @@ class GenerarQrPayload(BaseModel):
 class ValidarQrPayload(BaseModel):
     qr_token: str
 
+# Genera un código corto alfanumérico (alternativa al token largo, útil si el cliente no puede mostrar el QR).
 def generate_short_code(length=6):
     alphabet = string.ascii_uppercase + string.digits
     return ''.join(secrets.choice(alphabet) for _ in range(length))
 
+# Genera un "claim" de QR para un servicio: solo lo puede pedir un usuario final (verify_end_user).
+# Crea el token/short_code con 15 minutos de expiración y calcula la comisión según el tier del partner.
 @router.post("/api/v1/qr/generar")
 def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
     try:
@@ -84,6 +87,8 @@ def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
         print(f"[ERROR GENERAR QR] {e}")
         raise HTTPException(status_code=500, detail="No se pudo generar el código QR.")
 
+# Valida/canjea un código QR o short_code: solo lo puede ejecutar el partner dueño del servicio (verify_partner).
+# Verifica que el claim exista, pertenezca al partner, siga "pendiente" y no haya expirado antes de marcarlo "canjeado".
 @router.post("/api/v1/qr/validar")
 def validar_qr(body: ValidarQrPayload, partner_id: str = Depends(verify_partner)):
     try:

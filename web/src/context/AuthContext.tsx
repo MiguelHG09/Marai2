@@ -15,10 +15,14 @@ interface AuthContextProps {
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 
+// Contexto global de sesión del portal web: expone el usuario autenticado (id, email, role_id) a toda la app.
+// No valida approval_status (eso ya lo hizo useAuth.login antes de crear la sesión); solo refleja el rol para
+// que ProtectedRoute decida a qué páginas puede entrar.
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<UserContextType | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  // Busca el role_id del usuario autenticado en security.users para completar el contexto.
   const fetchUserData = async (authUser: any) => {
     try {
       const { data, error } = await supabase
@@ -71,6 +75,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
   }, []);
 
+  // Cierra la sesión de Supabase y limpia el estado local.
   const signOut = async () => {
     await supabase.auth.signOut();
     sessionStorage.removeItem('welcomeShown');
