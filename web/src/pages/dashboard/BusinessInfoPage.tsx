@@ -14,7 +14,7 @@ const APPROVAL_LABELS: Record<string, string> = {
   suspended: 'Suspendido'
 };
 
-// Página "Info de Negocio" del portal de partner: muestra y edita el perfil comercial (nombre, categoría, dirección, tier y estado de aprobación).
+// Informacion de cuenta/negocio: muestra y edita el perfil comercial
 export default function BusinessInfoPage() {
   const [info, setInfo] = useState<BusinessInfo | null>(null);
   const [commercialName, setCommercialName] = useState('');
@@ -26,7 +26,7 @@ export default function BusinessInfoPage() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    // Carga el perfil del negocio del partner autenticado (GET /api/v1/partner/negocio).
+    // carga el perfil del partner autenticado (GET /api/v1/partner/negocio).
     async function loadInfo() {
       setLoading(true);
       setError(null);
@@ -46,7 +46,7 @@ export default function BusinessInfoPage() {
     loadInfo();
   }, []);
 
-  // Envía los campos editados al backend (PUT /api/v1/partner/negocio) y refresca el perfil mostrado.
+  // pasa los campos editados al backend (PUT /api/v1/partner/negocio) y actualiza el perfil
   async function handleSave() {
     setSaving(true);
     setError(null);

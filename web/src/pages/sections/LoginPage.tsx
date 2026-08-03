@@ -17,9 +17,8 @@ const ROLE_REDIRECTS = [
   { role: 'Usuario final', destination: '→ Descarga la app móvil', dotColor: Colors.stateEstres },
 ];
 
-// Página de login del portal para Partners/Empresas/Admin. La lógica de negocio (incluida la
-// intercepción de cuentas no aprobadas) vive en el hook useAuth; esta página solo captura el
-// formulario y muestra el error que ese hook retorne.
+// login para partners y admin 
+// captura el formulario y muestra el error que si retorna el hook
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

@@ -9,14 +9,14 @@ import ActionButtons from '../../components/dashboard/actions/ActionButtons';
 import { dashboardMetricsService, type DashboardMetrics } from '../../services/dashboardMetricsService';
 import styles from './DashboardPage.module.css';
 
-// Página "Métricas" del portal de partner: muestra conversiones totales, gráfico por servicio y tabla de servicios.
+// Metricas: conversiones totales, grafico por servicio y tabla de servicios
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Al montar la página, pide las métricas al backend (GET /api/v1/partner/metricas).
+    // solicita metricas al backend (GET /api/v1/partner/metricas)
     async function loadMetrics() {
       setLoading(true);
       setError(null);

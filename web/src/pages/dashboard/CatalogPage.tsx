@@ -13,7 +13,7 @@ import {
 } from '../../services/partnerCatalogService';
 import styles from './CatalogPage.module.css';
 
-// Página "Catálogo" del portal de partner: lista los servicios del negocio y permite crear, editar y pausar/activar cada uno.
+// Catalogo: listado de servicios, permite crear, editar y pausar o activar c/u
 export default function CatalogPage() {
   const [rows, setRows] = useState<PartnerServiceRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -22,7 +22,7 @@ export default function CatalogPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [showModal, setShowModal] = useState(false);
 
-  // Trae la lista de servicios del partner autenticado.
+  // lista de servicios del partner autenticado
   async function loadServices() {
     setLoading(true);
     setError(null);
@@ -40,19 +40,19 @@ export default function CatalogPage() {
     loadServices();
   }, []);
 
-  // Abre el modal en modo "crear servicio nuevo".
+  // abre modal en modo "crear servicio nuevo".
   function handleAddClick() {
     setEditingId(null);
     setShowModal(true);
   }
 
-  // Abre el modal en modo "editar" precargado con el servicio seleccionado.
+  // abre modal en modo "editar" seleccionando el servicio
   function handleEdit(id: number) {
     setEditingId(id);
     setShowModal(true);
   }
 
-  // Guarda el formulario del modal: crea el servicio si no hay editingId, o actualiza el existente.
+  // guarda el formulario del modal: crea el servicio si no hay editingId, o actualiza el que existe
   async function handleSave(form: ServiceFormValues) {
     setSaving(true);
     setError(null);
@@ -73,7 +73,9 @@ export default function CatalogPage() {
     }
   }
 
-  // Pausa/activa un servicio con actualización optimista en la UI; si falla la llamada, revierte el estado.
+  // pausa/activacion de un servicio actualizando en la UI
+  // si falla revierte el estado
+  
   async function handleTogglePause(id: number) {
     const row = rows.find((r) => r.id === id);
     if (!row) return;

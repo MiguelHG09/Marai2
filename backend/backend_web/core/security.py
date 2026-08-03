@@ -4,7 +4,8 @@ from core.db import supabase, db_security
 
 security = HTTPBearer()
 
-# Dependencia base de FastAPI: valida el JWT (Bearer token) contra Supabase Auth y devuelve el id del usuario ({"sub": user_id}).
+# Ddpendencia base de FastAPI 
+# valida el JWT (Bearer token) contra Supabase Auth y devuelve el id del usr
 def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
     token = credentials.credentials
     
@@ -23,7 +24,7 @@ def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
         print(f"\n[SEGURIDAD] Token rechazado: {str(e)}\n")
         raise HTTPException(status_code=401, detail="Token no autorizado o expirado.")
 
-# Restringe un endpoint a cuentas de super admin (role_id 4, activas y no eliminadas).
+# restringe un endpoint a cuentas de super admin (role_id= 4, activas y no eliminadas)
 def verify_super_admin(payload: dict = Depends(verify_jwt)) -> dict:
     admin_id = payload.get("sub")
 
@@ -62,9 +63,9 @@ def verify_super_admin(payload: dict = Depends(verify_jwt)) -> dict:
 
     return payload
 
-# Restringe un endpoint a cuentas de negocio (role_id 2 o 3), activas y no eliminadas; retorna el partner_id.
-# Nota: aquí solo se valida el rol/estado activo, NO el approval_status del negocio (esa revisión vive en el
-# frontend web, en hooks/useAuth.ts, al momento del login).
+# restringe un endpoint a cuentas de negocio (role_id 2 o 3), activas y no eliminadas y retorna el partner_id
+# aquí solo se valida el rol/estado activo, NO el approval_status del negocio
+# frontend web hooks/useAuth.ts, al momento del login
 def verify_partner(payload: dict = Depends(verify_jwt)) -> str:
     partner_id = payload.get("sub")
 
@@ -103,7 +104,7 @@ def verify_partner(payload: dict = Depends(verify_jwt)) -> str:
 
     return partner_id
 
-# Restringe un endpoint a cuentas de usuario final (role_id 1), activas y no eliminadas.
+# restringe un endpoint a cuentas de usuario final (role_id 1), activas y no eliminadas.
 def verify_end_user(payload: dict = Depends(verify_jwt)) -> str:
     user_id = payload.get("sub")
 

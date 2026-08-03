@@ -8,9 +8,9 @@ export interface GenerarQrResponse {
   status: string;
 }
 
-// Servicio HTTP del lado móvil: solo genera el código QR/short_code, no lo valida (eso lo hace el partner en la web).
+// genera el QR/short_code
 export const qrService = {
-  // Pide al backend un nuevo "claim" de QR para el servicio elegido por el usuario final.
+  // pide al backend un nuevo "claim" de QR para el servicio elegido por el usuario
   async generarQr(partnerServiceId: number): Promise<GenerarQrResponse> {
     return apiClient.post<GenerarQrResponse>(
       '/api/v1/qr/generar',

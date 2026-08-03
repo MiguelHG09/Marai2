@@ -4,12 +4,10 @@ import { useAuth } from '../context/AuthContext';
 import { Colors } from '../constants/colors';
 
 interface ProtectedRouteProps {
-  allowedRoles: number[]; // 1: Usuario Final, 2: Partner, 3: B2B Admin, 4: Super Admin
+  allowedRoles: number[]; // 1: usr final, 2: partner, 4: super admin
 }
 
-// Guarda de rutas del portal web: exige sesión activa y rol permitido antes de renderizar la página.
-// No repite la validación de approval_status (ya se hizo en el login); si un partner no aprobado nunca
-// consiguió sesión, tampoco puede llegar hasta aquí.
+// guarda de rutas del portal web: exige sesión activa y rol permitido antes de renderizar la pag
 export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   const { user, isLoading } = useAuth();
 
@@ -25,8 +23,7 @@ export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
     return <Navigate to="/login" replace />;
   }
 
-  // Cross-Platform Redirection (HU 1.2)
-  // Si un "Usuario Final" intenta entrar a la web, lo bloqueamos.
+  // el usuario movil no puede entrar en web
   if (user.role_id === 1) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.background, padding: '2rem', textAlign: 'center' }}>
@@ -45,12 +42,12 @@ export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
     );
   }
 
-  // Si tiene un rol válido corporativo pero intenta acceder a un área que no le corresponde
+  // si tiene un rol valido corporativo pero intenta acceder a un area ajena
   if (!allowedRoles.includes(user.role_id)) {
-    // Si es super admin y trata de entrar al dashboard normal, mandarlo a su portal
+    // si es super admin y trata de entrar al dashboard normal, mandarlo a su portal
     if (user.role_id === 4) return <Navigate to="/admin" replace />;
     
-    // Si es partner/b2b y trata de entrar al super admin, mandarlo a su dashboard
+    // Si es partnery trata de entrar al super admin, mandarlo a su dashboard
     if (user.role_id === 2 || user.role_id === 3) return <Navigate to="/dashboard" replace />;
   }
 

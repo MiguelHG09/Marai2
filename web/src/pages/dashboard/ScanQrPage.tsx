@@ -11,8 +11,7 @@ const RESULT_DISPLAY_MS = 2500;
 
 type ScanResult = { type: 'success' | 'error'; message: string } | null;
 
-// Página "Escanear QR" del portal de partner: usa la cámara del navegador (html5-qrcode) o un código corto manual
-// para validar/canjear el código QR que el cliente muestra desde la app móvil.
+// Escanear QR: usa la cmara o un cOdigo corto manual para validar y canjear el QR que el cliente muestra de la app 
 export default function ScanQrPage() {
   const [result, setResult] = useState<ScanResult>(null);
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -22,8 +21,7 @@ export default function ScanQrPage() {
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const processingRef = useRef(false);
 
-  // Procesa un token leído por la cámara o escrito manualmente: pausa el escáner, lo valida contra el backend
-  // y muestra el resultado (éxito/error) antes de reanudar el escaneo.
+  // procesa el token leido en camara o escrito manualmente: pausa el escáner, se valida en backend y muestra el resultado antes de reanudar el escaner
   async function handleToken(token: string) {
     if (processingRef.current) return;
     processingRef.current = true;
@@ -43,12 +41,11 @@ export default function ScanQrPage() {
           finalToken = parsed.qr_token;
         }
       } catch (e) {
-        // Fallback for simple shortcodes or raw tokens
       }
 
       const response = await qrService.validateQrToken(finalToken);
       setResult({ type: 'success', message: `${response.mensaje} (${response.servicio})` });
-      setManualCode(''); // Clear if success
+      setManualCode(''); 
     } catch (err) {
       setResult({ type: 'error', message: err instanceof Error ? err.message : 'No se pudo validar el código.' });
     }
@@ -58,7 +55,7 @@ export default function ScanQrPage() {
       processingRef.current = false;
       setIsProcessing(false);
       try {
-        if (scannerRef.current?.getState() === 2) { // 2 = PAUSED
+        if (scannerRef.current?.getState() === 2) { 
           scannerRef.current.resume();
         }
       } catch {}
@@ -72,7 +69,7 @@ export default function ScanQrPage() {
     }
   };
 
-  // Al montar la página, inicia la cámara trasera del dispositivo y engancha el callback de decodificación.
+  // al montar la pag. inicia la camara trasera del dispositivo 
   useEffect(() => {
     let isMounted = true;
     const scanner = new Html5Qrcode(READER_ELEMENT_ID);
@@ -86,7 +83,7 @@ export default function ScanQrPage() {
           (decodedText) => {
             if (isMounted) handleToken(decodedText);
           },
-          () => {} // Ignore frame errors
+          () => {} 
         );
       } catch (err) {
         if (isMounted) {

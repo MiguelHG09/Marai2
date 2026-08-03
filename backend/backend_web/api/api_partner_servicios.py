@@ -19,7 +19,7 @@ class ServicioPayload(BaseModel):
 class ServicioEstadoPayload(BaseModel):
     is_active: bool
 
-# Lista el catálogo de servicios del partner autenticado (excluye los eliminados lógicamente).
+# lista el catalogo de servicios del partner autenticado excluyendo los eliminados logicamente/ pausaods
 @router.get("/api/v1/partner/servicios")
 def listar_servicios(partner_id: str = Depends(verify_partner)):
     try:
@@ -36,7 +36,7 @@ def listar_servicios(partner_id: str = Depends(verify_partner)):
         print(f"[ERROR LISTAR SERVICIOS] {e}")
         raise HTTPException(status_code=500, detail="Error interno al obtener el catálogo de servicios.")
 
-# Crea un nuevo servicio en el catálogo, siempre asociado al partner_id del token autenticado.
+# crea un nuevo servicio, asociandolo al partner_id del token autenticado
 @router.post("/api/v1/partner/servicios")
 def crear_servicio(body: ServicioPayload, partner_id: str = Depends(verify_partner)):
     try:
@@ -49,7 +49,7 @@ def crear_servicio(body: ServicioPayload, partner_id: str = Depends(verify_partn
         print(f"[ERROR CREAR SERVICIO] {e}")
         raise HTTPException(status_code=500, detail="No se pudo guardar el servicio.")
 
-# Actualiza un servicio existente; el filtro por partner_id evita que un partner edite servicios ajenos.
+# actualiza un servicio que ya existe, el filtro por partner_id para evitar que un partner edite servicios ajenos
 @router.put("/api/v1/partner/servicios/{servicio_id}")
 def actualizar_servicio(servicio_id: int, body: ServicioPayload, partner_id: str = Depends(verify_partner)):
     try:
@@ -71,7 +71,7 @@ def actualizar_servicio(servicio_id: int, body: ServicioPayload, partner_id: str
         print(f"[ERROR ACTUALIZAR SERVICIO] {e}")
         raise HTTPException(status_code=500, detail="No se pudo actualizar el servicio.")
 
-# Activa o pausa un servicio (toggle rápido usado por el botón de la tabla del catálogo).
+# activa o pausa un servicio 
 @router.patch("/api/v1/partner/servicios/{servicio_id}/estado")
 def actualizar_estado_servicio(servicio_id: int, body: ServicioEstadoPayload, partner_id: str = Depends(verify_partner)):
     try:

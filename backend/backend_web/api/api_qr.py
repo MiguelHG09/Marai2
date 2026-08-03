@@ -18,13 +18,13 @@ class GenerarQrPayload(BaseModel):
 class ValidarQrPayload(BaseModel):
     qr_token: str
 
-# Genera un código corto alfanumérico (alternativa al token largo, útil si el cliente no puede mostrar el QR).
+# genera un cod corto alfanumérico 
 def generate_short_code(length=6):
     alphabet = string.ascii_uppercase + string.digits
     return ''.join(secrets.choice(alphabet) for _ in range(length))
 
-# Genera un "claim" de QR para un servicio: solo lo puede pedir un usuario final (verify_end_user).
-# Crea el token/short_code con 15 minutos de expiración y calcula la comisión según el tier del partner.
+# hace el "claim" de QR para un servicio, solo lo puede pedir un usuario final
+# y crea el token/codigo con 15 minutos
 @router.post("/api/v1/qr/generar")
 def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
     try:
@@ -42,7 +42,7 @@ def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
         if not servicio.get("is_active"):
             raise HTTPException(status_code=409, detail="El servicio no está disponible actualmente.")
 
-        # Obtener el tier del partner para la comisión (Porcentaje)
+        # plan de partner para comision
         partner_resp = (
             db_partners.table("partner_profiles")
             .select("partner_tier")
@@ -52,7 +52,6 @@ def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
         )
         partner_tier = partner_resp.data.get("partner_tier", "freemium") if partner_resp.data else "freemium"
         
-        # 2% para premium, 5% para regular/freemium (se guarda como 2.00 o 5.00)
         commission = 2.00 if partner_tier.lower() == "premium" else 5.00
 
         now = datetime.now(timezone.utc)
@@ -87,12 +86,12 @@ def generar_qr(body: GenerarQrPayload, user_id: str = Depends(verify_end_user)):
         print(f"[ERROR GENERAR QR] {e}")
         raise HTTPException(status_code=500, detail="No se pudo generar el código QR.")
 
-# Valida/canjea un código QR o short_code: solo lo puede ejecutar el partner dueño del servicio (verify_partner).
-# Verifica que el claim exista, pertenezca al partner, siga "pendiente" y no haya expirado antes de marcarlo "canjeado".
+# valida el qr o codigo, solo lo puede ejecutar el partner dueño del servicio 
+# verifica que el claim exista y que pertenece al partner, que siga "pendiente" y no haya expirado antes de canjearlo
 @router.post("/api/v1/qr/validar")
 def validar_qr(body: ValidarQrPayload, partner_id: str = Depends(verify_partner)):
     try:
-        # Buscar por token largo o código corto
+        # buscar por token largo o codigo corto
         claim_resp = (
             db_rewards.table("qr_claims")
             .select("*")
