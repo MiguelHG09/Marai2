@@ -49,7 +49,7 @@ class AMAI_TFT_Model:
 
     def predict(self, tensor_data: list) -> float:
         try:
-            # 1. Convertir a numpy array FORZANDO TIPO NUMÉRICO (Evita errores de Strings de Supabase)
+            # 1. Convertir a numpy array forzando lo numerico
             datos_np = np.array(tensor_data, dtype=float).reshape(1, -1)
             
             # 2. Escalar los datos
@@ -62,7 +62,7 @@ class AMAI_TFT_Model:
             with torch.no_grad():
                 prediccion = self.modelo(tensor).item()
             
-            # === NUEVO DIAGNÓSTICO DE IA ===
+      
             print(f"[IA RAW PREDICCION]: {prediccion}")
                 
             # Comentamos la línea del techo para ver el número real
