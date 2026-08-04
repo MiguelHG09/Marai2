@@ -9,6 +9,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
+  Modal,
 } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
@@ -68,6 +69,7 @@ export default function OnboardingPersonalScreen({ navigation }: Props) {
   const [apellido, setApellido] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showTerms, setShowTerms] = useState(false);
   const [region, setRegion] = useState('');
 
   // Date Picker states
@@ -120,6 +122,11 @@ export default function OnboardingPersonalScreen({ navigation }: Props) {
 
   const handleNext = () => {
     if (!validate()) return;
+    setShowTerms(true);
+  };
+
+  const handleAcceptTerms = () => {
+    setShowTerms(false);
     navigation.navigate('OnboardingHealth', {
       nombre,
       apellido,
@@ -271,6 +278,38 @@ export default function OnboardingPersonalScreen({ navigation }: Props) {
           <MaraiButton title="Siguiente →" onPress={handleNext} variant="primary" />
         </MaraiCard>
       </ScrollView>
+
+      {/* Modal de Términos y Condiciones */}
+      <Modal visible={showTerms} transparent={true} animationType="fade">
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalTitle}>Privacidad y Salud Mental</Text>
+            
+            <ScrollView style={styles.modalScroll} showsVerticalScrollIndicator={false}>
+              <Text style={styles.modalText}>
+                MARAI procesa información sensible relacionada a tu bienestar emocional y salud mental para poder personalizar sus recomendaciones y análisis.
+                {'\n\n'}
+                Al continuar, aceptas que:
+                {'\n'}• Tus datos serán almacenados de forma segura y encriptada.
+                {'\n'}• MARAI no sustituye la atención médica ni psicológica profesional.
+                {'\n'}• Tus datos no serán vendidos a terceros.
+                {'\n\n'}
+                Al hacer clic en "Aceptar", confirmas que has leído y aceptas nuestros Términos y Condiciones y Política de Privacidad.
+              </Text>
+            </ScrollView>
+
+            <View style={styles.modalActions}>
+              <TouchableOpacity style={styles.modalCancel} onPress={() => setShowTerms(false)}>
+                <Text style={styles.modalCancelText}>Cancelar</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.modalAccept} onPress={handleAcceptTerms}>
+                <Text style={styles.modalAcceptText}>Acepto</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
     </View>
   );
 }
@@ -391,5 +430,66 @@ const styles = StyleSheet.create({
   },
   buttonSpacing: {
     height: Theme.spacing.md,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: Theme.spacing.lg,
+  },
+  modalContainer: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: Theme.radius.xl,
+    padding: Theme.spacing.xl,
+    width: '100%',
+    maxHeight: '80%',
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.1,
+    shadowRadius: 20,
+    elevation: 10,
+  },
+  modalTitle: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.lg,
+    color: Colors.textPrimary,
+    marginBottom: Theme.spacing.md,
+    textAlign: 'center',
+  },
+  modalScroll: {
+    marginBottom: Theme.spacing.lg,
+  },
+  modalText: {
+    fontFamily: Theme.fonts.regular,
+    fontSize: Theme.fontSize.sm,
+    color: Colors.textMuted,
+    lineHeight: 22,
+  },
+  modalActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: Theme.spacing.md,
+  },
+  modalCancel: {
+    paddingVertical: Theme.spacing.sm,
+    paddingHorizontal: Theme.spacing.md,
+    borderRadius: Theme.radius.full,
+  },
+  modalCancelText: {
+    fontFamily: Theme.fonts.medium,
+    fontSize: Theme.fontSize.base,
+    color: Colors.textMuted,
+  },
+  modalAccept: {
+    backgroundColor: '#1D9E75',
+    paddingVertical: Theme.spacing.sm,
+    paddingHorizontal: Theme.spacing.lg,
+    borderRadius: Theme.radius.full,
+  },
+  modalAcceptText: {
+    fontFamily: Theme.fonts.bold,
+    fontSize: Theme.fontSize.base,
+    color: '#FFFFFF',
   },
 });

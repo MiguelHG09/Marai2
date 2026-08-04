@@ -18,8 +18,8 @@ import { MaraiButton } from '../../components/common/MaraiButton';
 import { Colors } from '../../constants/colors';
 import { Theme } from '../../constants/theme';
 
-// Ccategorias
-const CATEGORIES = ['Yoga', 'Psicólogo', 'Nutrición', 'Gimnasio'];
+// Categorias
+const CATEGORIES = ['Todos', 'Yoga', 'Psicólogo', 'Nutrición', 'Gimnasio'];
 
 import { partnersService } from '../../services/partnersService';
 import { qrService } from '../../services/qrService';
@@ -94,7 +94,7 @@ export default function AfiliadosScreen({ navigation }: any) {
 
   const filtered = services.filter((s) => {
     const matchSearch = s.nombre.toLowerCase().includes(searchText.toLowerCase());
-    const matchCat = selectedCategory ? s.tipo.toLowerCase() === selectedCategory.toLowerCase() : true;
+    const matchCat = (selectedCategory && selectedCategory !== 'Todos') ? (s.tipo || '').toLowerCase() === selectedCategory.toLowerCase() : true;
     return matchSearch && matchCat;
   });
 

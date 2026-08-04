@@ -99,7 +99,7 @@ function TabHostScreen({ navigation }: any) {
   return (
     <View style={styles.tabContainer}>
       <View style={styles.screenArea}>
-        {activeTab === 'Home' && <HomeScreen onNavigateProfile={() => handleTabPress('Perfil')} />}
+        {activeTab === 'Home' && <HomeScreen navigation={perfilNavigation} onNavigateProfile={() => handleTabPress('Perfil')} />}
         {activeTab === 'Historial' && <HistorialScreen />}
         {activeTab === 'Afiliados' && <AfiliadosScreen navigation={perfilNavigation} />}
         {activeTab === 'Perfil' && <PerfilScreen navigation={perfilNavigation} />}

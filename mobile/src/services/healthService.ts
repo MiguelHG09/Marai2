@@ -38,6 +38,7 @@ export const healthService = {
       const data = await response.json();
       return { data: [data] }; // Envolvemos en array para compatibilidad con la UI actual
     } catch (e) {
+      console.error("fetchVibrancyLogs ERROR:", e);
       return { data: null, error: e };
     }
   },

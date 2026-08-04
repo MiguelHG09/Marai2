@@ -14,11 +14,14 @@ export const vibrancyService = {
       console.log(`fetchLatestVibrancy: Calling backend for ${userId}...`);
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 seconds timeout
+      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 seconds timeout
 
-      const response = await fetch(`${getBackendUrl()}/api/v1/vibrancy/${userId}`, {
+      // La ruta correcta del backend es /api/v1/predict/amai/{user_id} y es un POST
+      const response = await fetch(`${getBackendUrl()}/api/v1/predict/amai/${userId}`, {
+        method: 'POST',
         headers: {
-          'Authorization': `Bearer ${token}`
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
         },
         signal: controller.signal
       });
@@ -33,9 +36,9 @@ export const vibrancyService = {
       const data = await response.json();
       console.log('fetchLatestVibrancy: Backend data received:', data);
 
-
-      if (data && typeof data.vibrancy_score === 'number') {
-        data.vibrancy_score = Math.round(data.vibrancy_score);
+      // El backend devuelve 'vibrancy_index', pero el frontend móvil usa 'vibrancy_score'
+      if (data && typeof data.vibrancy_index === 'number') {
+        data.vibrancy_score = Math.round(data.vibrancy_index);
       }
 
       return { data };
@@ -59,7 +62,7 @@ export const vibrancyService = {
       .select('vibrancy_score, context_factors, calculated_at')
       .eq('user_id', userId)
       .gte('calculated_at', fromDate)
-      .order('calculated_at', { ascending: true });
+      .order('calculated_at', { ascending: false });
   },
 
   async fetchPredictiveInsights(userId: string) {

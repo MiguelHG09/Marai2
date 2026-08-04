@@ -40,7 +40,7 @@ const MOOD_OPTIONS = [
   { label: 'Genial', image: require('../../../assets/images/estadito1.png'), color: '#D4F0E5' },
 ];
 
-export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: () => void }) {
+export default function HomeScreen({ navigation, onNavigateProfile }: { navigation?: any; onNavigateProfile?: () => void }) {
   const { user, updateVibrancia } = useAuth();
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
 
@@ -289,6 +289,16 @@ export default function HomeScreen({ onNavigateProfile }: { onNavigateProfile?: 
           visible={cortexVisible}
           onClose={() => setCortexVisible(false)}
           cortexData={cortexData}
+          onRoutinePress={(type) => {
+            setCortexVisible(false);
+            Alert.alert('Próximamente', 'Las rutinas guiadas (respiración, estiramientos) estarán disponibles en la próxima actualización.');
+          }}
+          onPartnerPress={(partner) => {
+            setCortexVisible(false);
+            if (navigation) {
+              navigation.navigate('PartnerServicios', { partnerId: partner.user_id, partnerName: partner.commercial_name });
+            }
+          }}
         />
 
         <MaraiCard style={styles.recCard}>

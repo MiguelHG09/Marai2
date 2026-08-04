@@ -1,7 +1,7 @@
 // ============================================================
 // HistorialScreen — Historial de vibrancia con gráficas y UI pastel
 // ============================================================
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -13,6 +13,7 @@ import {
   Image,
 } from 'react-native';
 import { LineChart } from 'react-native-chart-kit';
+import { useFocusEffect } from '@react-navigation/native';
 import { MaraiCard } from '../../components/common/MaraiCard';
 import { MaraiHeader } from '../../components/common/MaraiHeader';
 import { Colors } from '../../constants/colors';
@@ -47,126 +48,133 @@ export default function HistorialScreen() {
   const [recentMood, setRecentMood] = useState<string>('');
   const [mostFrequentMood, setMostFrequentMood] = useState<{label: string, image: any} | null>(null);
 
-  React.useEffect(() => {
-    if (!user) return;
+  useFocusEffect(
+    useCallback(() => {
+      if (!user) return;
 
-    const loadData = async () => {
-      setLoading(true);
-      try {
-        const now = new Date();
-        let fromDate = new Date();
+      const loadData = async () => {
+        setLoading(true);
+        try {
+          const now = new Date();
+          let fromDate = new Date();
 
-        if (period === '7d') fromDate.setDate(now.getDate() - 7);
-        else if (period === '30d') fromDate.setDate(now.getDate() - 30);
-        else if (period === '3m') fromDate.setMonth(now.getMonth() - 3);
+          if (period === '7d') fromDate.setDate(now.getDate() - 7);
+          else if (period === '30d') fromDate.setDate(now.getDate() - 30);
+          else if (period === '3m') fromDate.setMonth(now.getMonth() - 3);
 
-        const [moodResponse, vibrancyResponse] = await Promise.all([
-          healthService.fetchMoodHistory(user.id, fromDate.toISOString()),
-          healthService.fetchVibrancyLogs(user.id, fromDate.toISOString())
-        ]);
+          const [moodResponse, vibrancyResponse] = await Promise.all([
+            healthService.fetchMoodHistory(user.id, fromDate.toISOString()),
+            healthService.fetchVibrancyLogs(user.id, fromDate.toISOString())
+          ]);
 
-        if (moodResponse.error) throw moodResponse.error;
-        const data = moodResponse.data;
+          if (moodResponse.error) throw moodResponse.error;
+          const data = moodResponse.data;
+          console.log("VIBRANCY RESPONSE:", JSON.stringify(vibrancyResponse, null, 2));
 
-        if (data && data.length > 0) {
-          let sum = 0;
-          let bestScore = -1;
-          let bestDate = '';
+          if (data && data.length > 0) {
+            let sum = 0;
+            let bestScore = -1;
+            let bestDate = '';
 
-          const dayGroups: Record<string, { date: Date, vals: number[] }> = {};
-          const moodFrequencies: Record<number, number> = {};
+            const dayGroups: Record<string, { date: Date, vals: number[] }> = {};
+            const moodFrequencies: Record<number, number> = {};
 
-          data.forEach((d: any) => {
-            const v = d.mood_score * 20;
-            sum += v;
-            
-            // Count mood frequencies
-            if (d.mood_score >= 1 && d.mood_score <= 5) {
-              moodFrequencies[d.mood_score] = (moodFrequencies[d.mood_score] || 0) + 1;
-            }
+            data.forEach((d: any) => {
+              const v = d.mood_score * 20;
+              sum += v;
+              
+              // Count mood frequencies
+              if (d.mood_score >= 1 && d.mood_score <= 5) {
+                moodFrequencies[d.mood_score] = (moodFrequencies[d.mood_score] || 0) + 1;
+              }
 
-            const rawDateStr = d.recorded_at.endsWith('Z') ? d.recorded_at : d.recorded_at + 'Z';
-            const dDate = new Date(rawDateStr);
-            const dateStr = `${dDate.getFullYear()}-${dDate.getMonth() + 1}-${dDate.getDate()}`;
+              const rawDateStr = d.recorded_at.endsWith('Z') ? d.recorded_at : d.recorded_at + 'Z';
+              const dDate = new Date(rawDateStr);
+              const dateStr = `${dDate.getFullYear()}-${dDate.getMonth() + 1}-${dDate.getDate()}`;
 
-            if (!dayGroups[dateStr]) {
-              dayGroups[dateStr] = { date: dDate, vals: [] };
-            }
-            dayGroups[dateStr].vals.push(v);
-          });
+              if (!dayGroups[dateStr]) {
+                dayGroups[dateStr] = { date: dDate, vals: [] };
+              }
+              dayGroups[dateStr].vals.push(v);
+            });
 
-          const aggregated = Object.values(dayGroups).map(group => {
-            const avg = group.vals.reduce((a, b) => a + b, 0) / group.vals.length;
-            if (avg > bestScore) {
-              bestScore = avg;
-              bestDate = group.date.toLocaleDateString('es-ES', { weekday: 'long' });
-            }
-            return {
-              date: group.date,
-              val: Math.round(avg)
-            };
-          });
-
-          const finalData = aggregated.slice(0, 7).reverse();
-
-          setChartData({
-            days: finalData.map(g => g.date.toLocaleDateString('es-ES', { weekday: 'short' }).substring(0, 3)),
-            values: finalData.map(g => g.val)
-          });
-
-          let maxCount = 0;
-          let mostFrequent = 3;
-          Object.keys(moodFrequencies).forEach(scoreStr => {
-            const score = Number(scoreStr);
-            if (moodFrequencies[score] > maxCount) {
-              maxCount = moodFrequencies[score];
-              mostFrequent = score;
-            }
-          });
-          setMostFrequentMood(MOODS[mostFrequent]);
-
-          setStats({
-            promedio: Math.round(sum / data.length),
-            mejorDia: bestDate.charAt(0).toUpperCase() + bestDate.slice(1),
-            peorHora: '-'
-          });
-        } else {
-          setChartData({ days: [], values: [] });
-          setStats({ promedio: 0, mejorDia: '-', peorHora: '-' });
-          setMostFrequentMood(null);
-        }
-
-        if (vibrancyResponse.data && vibrancyResponse.data.length > 0) {
-          // Extraemos los factores del registro más reciente (o del día actual)
-          const latestLog = vibrancyResponse.data[0];
-          if (latestLog.context_factors) {
-            setRecentMood(latestLog.context_factors.selected_mood || '');
-            const factors: string[] = latestLog.context_factors.factors || [];
-            
-            // Asignar colores/iconos mock dependiendo del factor, para mantener la estética visual
-            const mappedFactors = factors.map(f => {
-              const isBoost = f.toLowerCase().includes('ejercicio') || f.toLowerCase().includes('saludable');
+            const aggregated = Object.values(dayGroups).map(group => {
+              const avg = group.vals.reduce((a, b) => a + b, 0) / group.vals.length;
+              if (avg > bestScore) {
+                bestScore = avg;
+                bestDate = group.date.toLocaleDateString('es-ES', { weekday: 'long' });
+              }
               return {
-                label: f,
-                value: isBoost ? '+10' : '-10',
-                color: isBoost ? Colors.success : Colors.danger
+                date: group.date,
+                val: Math.round(avg)
               };
             });
-            setRecentFactors(mappedFactors);
-          } else {
-            setRecentFactors([]);
-            setRecentMood('');
-          }
-        }
-      } catch (err) {
-        console.error("Error cargando historial", err);
-      } finally {
-        setLoading(false);
-      }
-    };
 
-    loadData();
-  }, [user, period]);
+            const finalData = aggregated.slice(0, 7).reverse();
+
+            setChartData({
+              days: finalData.map(g => g.date.toLocaleDateString('es-ES', { weekday: 'short' }).substring(0, 3)),
+              values: finalData.map(g => g.val)
+            });
+
+            let maxCount = 0;
+            let mostFrequent = 3;
+            Object.keys(moodFrequencies).forEach(scoreStr => {
+              const score = Number(scoreStr);
+              if (moodFrequencies[score] > maxCount) {
+                maxCount = moodFrequencies[score];
+                mostFrequent = score;
+              }
+            });
+            setMostFrequentMood(MOODS[mostFrequent]);
+
+            setStats({
+              promedio: Math.round(sum / data.length),
+              mejorDia: bestDate.charAt(0).toUpperCase() + bestDate.slice(1),
+              peorHora: '-'
+            });
+          } else {
+            setChartData({ days: [], values: [] });
+            setStats({ promedio: 0, mejorDia: '-', peorHora: '-' });
+            setMostFrequentMood(null);
+          }
+
+          if (vibrancyResponse.data && vibrancyResponse.data.length > 0) {
+            // Extraemos los factores del registro más reciente (o del día actual)
+            const latestLog = vibrancyResponse.data[0];
+            if (latestLog.context_factors) {
+              let contextFactors = latestLog.context_factors as any;
+              if (typeof contextFactors === 'string') {
+                try { contextFactors = JSON.parse(contextFactors); } catch (e) {}
+              }
+              setRecentMood(contextFactors?.selected_mood || '');
+              let factors: string[] = contextFactors?.factors || [];
+              
+              // Asignar colores/iconos mock dependiendo del factor, para mantener la estética visual
+              const mappedFactors = factors.map(f => {
+                const isBoost = f.toLowerCase().includes('ejercicio') || f.toLowerCase().includes('saludable');
+                return {
+                  label: f,
+                  value: isBoost ? '+10' : '-10',
+                  color: isBoost ? Colors.success : Colors.danger
+                };
+              });
+              setRecentFactors(mappedFactors);
+            } else {
+              setRecentFactors([]);
+              setRecentMood('');
+            }
+          }
+        } catch (err) {
+          console.error("Error cargando historial", err);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      loadData();
+    }, [user, period])
+  );
 
   const chartConfig = {
     backgroundColor: '#ffffff',
@@ -443,7 +451,7 @@ const styles = StyleSheet.create({
     fontFamily: Theme.fonts.semiBold,
     fontSize: Theme.fontSize.sm,
     color: Colors.textSecondary,
-    width: 70,
+    flex: 1,
   },
   factorBar: {
     flex: 1,
@@ -458,7 +466,7 @@ const styles = StyleSheet.create({
   factorValue: {
     fontFamily: Theme.fonts.bold,
     fontSize: Theme.fontSize.sm,
-    width: 60,
+    width: 70,
     textAlign: 'right',
   },
 });

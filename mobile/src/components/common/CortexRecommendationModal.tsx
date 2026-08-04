@@ -21,12 +21,16 @@ interface CortexRecommendationModalProps {
   visible: boolean;
   onClose: () => void;
   cortexData: any;
+  onRoutinePress?: (type: string) => void;
+  onPartnerPress?: (partner: any) => void;
 }
 
 export const CortexRecommendationModal: React.FC<CortexRecommendationModalProps> = ({
   visible,
   onClose,
   cortexData,
+  onRoutinePress,
+  onPartnerPress,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedCard, setSelectedCard] = useState<number | null>(null);
@@ -199,7 +203,7 @@ export const CortexRecommendationModal: React.FC<CortexRecommendationModalProps>
                   <Text style={styles.finalCardTitle}>Tu Tip del Día</Text>
                   <Text style={styles.finalCardText}>{cortexData?.routine?.text}</Text>
                   {cortexData?.routine?.action_label && (
-                    <MaraiButton title={cortexData.routine.action_label} onPress={() => { }} style={{ marginTop: 16 }} />
+                    <MaraiButton title={cortexData.routine.action_label} onPress={() => onRoutinePress && onRoutinePress(cortexData.routine.action_type)} style={{ marginTop: 16 }} />
                   )}
                 </View>
 
@@ -208,14 +212,14 @@ export const CortexRecommendationModal: React.FC<CortexRecommendationModalProps>
                     <Text style={{ fontFamily: Theme.fonts.bold, fontSize: 16, marginBottom: 10, color: Colors.textPrimary }}>Especialistas Recomendados</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ paddingBottom: 15 }} contentContainerStyle={{ paddingHorizontal: 4 }}>
                       {cortexData.partners.map((p: any, i: number) => (
-                        <View key={i} style={{ backgroundColor: Colors.surface, padding: 12, borderRadius: 12, marginRight: 12, width: 160, elevation: 3, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, marginBottom: 5 }}>
+                        <TouchableOpacity key={i} activeOpacity={0.8} onPress={() => onPartnerPress && onPartnerPress(p)} style={{ backgroundColor: Colors.surface, padding: 12, borderRadius: 12, marginRight: 12, width: 160, elevation: 3, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, marginBottom: 5 }}>
                           <Text style={{ fontFamily: Theme.fonts.bold, color: Colors.textPrimary }} numberOfLines={1}>{p.commercial_name}</Text>
                           <Text style={{ fontFamily: Theme.fonts.regular, color: Colors.textMuted, fontSize: 12 }}>{p.business_category}</Text>
                           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
                             <Ionicons name="star" size={12} color="#F59E0B" />
                             <Text style={{ fontSize: 12, marginLeft: 4 }}>{p.rating || "5.0"}</Text>
                           </View>
-                        </View>
+                        </TouchableOpacity>
                       ))}
                     </ScrollView>
                   </View>

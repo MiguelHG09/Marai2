@@ -35,7 +35,7 @@ export default function SeguridadScreen({ navigation }: Props) {
 
   const fetchSessions = async () => {
     try {
-      const { data, error } = await supabase.rpc('get_my_sessions');
+      const { data, error } = await (supabase.rpc as any)('get_my_sessions');
       if (data) setSessions(data);
     } catch (e) {
       console.log("No RPC yet");
@@ -53,7 +53,7 @@ export default function SeguridadScreen({ navigation }: Props) {
     Alert.alert('Cerrar sesiones', '¿Cerrar todas las demás sesiones activas?', [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Confirmar', style: 'destructive', onPress: async () => {
-         const { error } = await supabase.rpc('revoke_other_sessions');
+         const { error } = await (supabase.rpc as any)('revoke_other_sessions');
          if (!error) {
            Alert.alert('✓', 'Otras sesiones cerradas.');
            fetchSessions();

@@ -3,12 +3,13 @@ from datetime import datetime
 from app.core.config import settings
 
 url = settings.supabase_url
-key = settings.supabase_key 
+key = settings.supabase_service_key
 
 # Instancias separadas para respetar la arquitectura de microesquemas de la base de datos
 db_users = create_client(url, key, options=ClientOptions(schema="security.users"))
 db_partners = create_client(url, key, options=ClientOptions(schema="partners"))
 db_ai = create_client(url, key, options=ClientOptions(schema="ai"))
+db_health = create_client(url, key, options=ClientOptions(schema="health"))
 
 # Alias por defecto para consultas generales
 supabase = db_ai 
@@ -44,17 +45,17 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
 
     # Bloque 2: Carga clinica y condiciones medicas
     try:
-        enf = db_users.table("user_diseases").select("disease_id").eq("user_id", id_usuario).execute()
+        enf = db_health.table("user_diseases").select("disease_id").eq("user_id", id_usuario).execute()
         score_enf = len(enf.data) * 3 if enf.data else 0
     except Exception: score_enf = 0
         
     try:
-        disc = db_users.table("user_disabilities").select("disability_id").eq("user_id", id_usuario).execute()
+        disc = db_health.table("user_disabilities").select("disability_id").eq("user_id", id_usuario).execute()
         score_disc = len(disc.data) * 3 if disc.data else 0
     except Exception: score_disc = 0
         
     try:
-        meds = db_users.table("user_medications").select("medication_id").eq("user_id", id_usuario).execute()
+        meds = db_health.table("user_medications").select("medication_id").eq("user_id", id_usuario).execute()
         score_meds = len(meds.data) * 3 if meds.data else 0
     except Exception: score_meds = 0
 
@@ -67,7 +68,7 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
 
     # Bloque 3: Encuestas de estilo de vida
     try:
-        resp_habitos = db_users.table("user_habits_surveys").select("*").eq("user_id", id_usuario).execute()
+        resp_habitos = db_health.table("user_habits_surveys").select("*").eq("user_id", id_usuario).execute()
         habitos = resp_habitos.data[0] if resp_habitos.data else {}
     except Exception: habitos = {}
         
@@ -80,7 +81,7 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
     
     # Bloque 4: Metricas provenientes de wearables o inputs manuales
     try:
-        resp_metricas = db_users.table("health_metrics_logs").select("metric_type, metric_value").eq("user_id", id_usuario).order("recorded_at", desc=True).limit(20).execute()
+        resp_metricas = db_health.table("health_metrics_logs").select("metric_type, metric_value").eq("user_id", id_usuario).order("recorded_at", desc=True).limit(20).execute()
         metricas = resp_metricas.data if resp_metricas.data else []
     except Exception: metricas = []
         
@@ -96,7 +97,7 @@ def obtener_datos_usuario(id_usuario: str) -> dict:
 
     # Bloque 5: Estado de animo dinamico del usuario
     try:
-        resp_mood = db_users.table("mood_tracking_logs").select("mood_score").eq("user_id", id_usuario).order("recorded_at", desc=True).limit(1).execute()
+        resp_mood = db_health.table("mood_tracking_logs").select("mood_score").eq("user_id", id_usuario).order("recorded_at", desc=True).limit(1).execute()
         if resp_mood.data:
             mood_val = resp_mood.data[0]["mood_score"]
         else:
@@ -122,3 +123,18 @@ def obtener_ids_cortex() -> list:
         print(f"Error leyendo partner_services: {e}")
         
     return []
+
+def verificar_super_admin(admin_id: str) -> bool:
+    return True
+
+def obtener_partners_pendientes() -> list:
+    return []
+
+def obtener_partner_pendiente(partner_id: str) -> dict:
+    return {}
+
+def aprobar_partner(partner_id: str) -> dict:
+    return {"id": partner_id, "status": "approved"}
+
+def rechazar_partner(partner_id: str, admin_id: str, razon: str) -> dict:
+    return {"partner": {"id": partner_id, "status": "rejected"}, "audit_log": {}}

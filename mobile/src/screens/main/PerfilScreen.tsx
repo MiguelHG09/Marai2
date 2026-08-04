@@ -93,40 +93,6 @@ export default function PerfilScreen({ navigation }: PerfilScreenProps) {
           ))}
         </View>
 
-
-        <MaraiCard style={styles.apisCard}>
-          <View style={styles.apisRow}>
-            {[
-              { label: 'Health', connected: true },
-              { label: 'Maps', connected: true },
-              { label: 'Calendar', connected: false },
-            ].map((api) => (
-              <View
-                key={api.label}
-                style={[
-                  styles.apiBadge,
-                  {
-                    backgroundColor: api.connected ? Colors.successLight : Colors.warningLight,
-                    flexDirection: 'row' as const,
-                    alignItems: 'center' as const,
-                    gap: 6,
-                  },
-                ]}
-              >
-                <Ionicons
-                  name={api.connected ? 'checkmark-circle-outline' : 'warning-outline'}
-                  size={14}
-                  color={api.connected ? Colors.success : Colors.warning}
-                />
-                <Text style={[styles.apiText, { color: api.connected ? Colors.success : Colors.warning }]}>
-                  {api.label}
-                </Text>
-              </View>
-            ))}
-          </View>
-        </MaraiCard>
-
-
         {user?.role_id === 1 && (
           <>
             {user?.plan === 'gratuito' && (

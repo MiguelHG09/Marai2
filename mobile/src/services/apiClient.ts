@@ -6,6 +6,10 @@ export function getBackendUrl(port: number = 8000) {
   const debuggerHost = Constants.expoConfig?.hostUri;
   if (debuggerHost) {
     const ip = debuggerHost.split(':')[0];
+    // Si estamos en un túnel de Expo, forzamos la IP local para no romper el backend
+    if (ip.includes('ngrok') || ip.includes('exp.direct')) {
+      return `http://10.202.31.77:${port}`;
+    }
     return `http://${ip}:${port}`;
   }
 
