@@ -165,10 +165,10 @@ def predict_cortex(user_id: str, payload: dict = Depends(verify_jwt)):
         except Exception:
             vibrancia = 80.0
 
-        # Lógica de tip o rutina basada en la vibrancia
+        # Logica de tip o rutina basada en la vibrancia
         if vibrancia < 40:
             cortex_routine = {
-                "text": "Tu energía está inusualmente baja. Recomendamos una sesión de respiración profunda de 3 minutos para estabilizarte.",
+                "text": "Tu energia esta inusualmente baja. Recomendamos una sesion de respiración profunda de 3 minutos para estabilizarte.",
                 "action_label": "Hacer ejercicio de respiración",
                 "action_type": "breathing"
             }
