@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  middleware_ia:
+    build:
+      context: ./backend/middleware
+    container_name: marai_middleware
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/middleware/.env
+    restart: unless-stopped
+
+  backend_web:
+    build:
+      context: ./backend/backend_web
+    container_name: marai_backend_web
+    ports:
+      - "8001:8001"
+    env_file:
+      - ./backend/backend_web/.env
+    restart: unless-stopped
+
+  frontend_web:
+    build:
+      context: ./web
+    container_name: marai_frontend_web
+    ports:
+      - "5173:5173"
+    env_file:
+      - ./web/.env
+    environment:
+      - VITE_API_URL=https://api.marai.app
+    restart: unless-stopped
