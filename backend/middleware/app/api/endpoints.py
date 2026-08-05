@@ -28,7 +28,6 @@ app.add_middleware(
 
 security = HTTPBearer()
 
-#NUEVO: Clase para rechazar un partner con una razón administrativa
 class RejectPartnerRequest(BaseModel):
     reason: str = Field(
         ...,
@@ -58,7 +57,7 @@ def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
         print(f"\n[SEGURIDAD] Token rechazado: {str(e)}\n")
         raise HTTPException(status_code=401, detail="Token no autorizado o expirado.")
     
-#NUEVO: Comprobacion de permisos de super admin para administracion de negocios y partners
+#Comprobacion de permisos de super admin para administracion de negocios y partners
 def verify_super_admin(
     payload: dict = Depends(verify_jwt)) -> dict:
 
@@ -143,7 +142,7 @@ def predict_amai(user_id: str, request_data: Optional[AmaiPredictPayload] = Body
 
 # Ruta para consultar el historial de vibrancia
 @app.get("/api/v1/vibrancy/{user_id}")
-def get_vibrancy_history(user_id: str):
+def get_vibrancy_history(user_id: str, payload: dict = Depends(verify_jwt)): # <-- Aquí se agregó la seguridad
     try:
         resp = supabase.table("ai_vibrancy_logs").select("*").eq("user_id", user_id).order("calculated_at", desc=True).limit(1).execute()
         if not resp.data:
