@@ -3,6 +3,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import List, Optional
+from datetime import datetime, timedelta
 import random
 
 from app.services.db_client import obtener_datos_usuario, obtener_ids_cortex, verificar_super_admin, db_partners, supabase
@@ -28,14 +29,6 @@ app.add_middleware(
 
 security = HTTPBearer()
 
-#NUEVO: Clase para rechazar un partner con una razón administrativa
-class RejectPartnerRequest(BaseModel):
-    reason: str = Field(
-        ...,
-        min_length=3,
-        max_length=500,
-        description="Razón administrativa por la que se rechaza al partner"
-    )
 
 # Middleware de seguridad para interceptar todas las peticiones
 def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
@@ -58,25 +51,6 @@ def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(security)):
         print(f"\n[SEGURIDAD] Token rechazado: {str(e)}\n")
         raise HTTPException(status_code=401, detail="Token no autorizado o expirado.")
     
-#NUEVO: Comprobacion de permisos de super admin para administracion de negocios y partners
-def verify_super_admin(
-    payload: dict = Depends(verify_jwt)) -> dict:
-
-    admin_id = payload.get("sub")
-
-    if not admin_id:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="No fue posible identificar al usuario autenticado."
-        )
-
-    if not verificar_super_admin(admin_id):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="No tienes permisos de Super Admin para realizar esta acción."
-        )
-
-    return payload
 
 from fastapi import Body
 
@@ -141,17 +115,7 @@ def predict_amai(user_id: str, request_data: Optional[AmaiPredictPayload] = Body
     
     return {"user_id": user_id, "vibrancy_index": vibrancy_index, "status": "success", "debug_request": request_data.dict() if request_data else None}
 
-# Ruta para consultar el historial de vibrancia
-@app.get("/api/v1/vibrancy/{user_id}")
-def get_vibrancy_history(user_id: str):
-    try:
-        resp = supabase.table("ai_vibrancy_logs").select("*").eq("user_id", user_id).order("calculated_at", desc=True).limit(1).execute()
-        if not resp.data:
-            return {}
-        return resp.data[0]
-    except Exception as e:
-        print(f"Error fetching vibrancy history: {e}")
-        return {}
+
 
 # Ruta para microservicios de recomendacion
 @app.post("/api/v1/predict/cortex/{user_id}")
@@ -209,3 +173,20 @@ def predict_cortex(user_id: str, payload: dict = Depends(verify_jwt)):
             },
             "recommended_partners": []
         }
+
+
+
+
+@app.get("/api/v1/vibrancy/{user_id}")
+def get_vibrancy_history(user_id: str):
+    try:
+
+        rango_dias = (datetime.now() - timedelta(days=1)).isoformat()
+
+        resp = supabase.table("ai_vibrancy_logs").select("*").eq("user_id", user_id).gte("calculated_at", rango_dias).order("calculated_at", desc=True).execute()
+        if not resp.data:
+            return {}
+        return resp.data
+    except Exception as e:
+        print(f"Error retornando el historial de vibrancia  {e}")
+        return {}
